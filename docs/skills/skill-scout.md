@@ -4,7 +4,7 @@
 
 Mines your past agent sessions for repeated work and ranks which tasks are worth turning into skills.
 
-Category: Research · Version 1.0.1 · Provenance: WROTE
+Category: Research · Version 1.0.2 · Provenance: WROTE
 
 ## What it needs
 
@@ -33,5 +33,6 @@ Or copy `skills/skill-scout/` into `~/.claude/skills/`. The folder is complete o
 
 ## Changes
 
+- **1.0.2** (2026-12-16): Scripts split into smaller sibling modules inside scripts/; no change in behaviour or output.
 - **1.0.1** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.0** (2026-12-14): First release.
