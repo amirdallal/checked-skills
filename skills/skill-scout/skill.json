@@ -20,8 +20,9 @@
     "evidence": "Written by the pack's author (first commit 2026-10-19) and generalised for this pack on 2026-12-14; its scripts were rewritten in Python. A web search for its most distinctive rule found no outside source.",
     "checked": "2026-12-14"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "changelog": [
+    {"version": "1.0.2", "date": "2026-12-16", "notes": "Scripts split into smaller sibling modules inside scripts/; no change in behaviour or output."},
     {"version": "1.0.1", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
     {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
   ]

@@ -21,7 +21,9 @@ best candidate into a skill once they choose it. It mines what already exists: n
 - **Lesson notes** (`notes`): optional. A folder of the user's own feedback or lesson notes in Markdown. A note that
   matches a candidate counts as evidence the task goes wrong.
 - **Python 3** for the two scripts in this skill's folder, `scripts/extract.py` and `scripts/digest.py`. They use
-  the standard library only.
+  the standard library only. They share four helpers in the same folder: `scripts/scout_redact.py` (redaction),
+  `scripts/scout_commands.py` (command templates), `scripts/scout_text.py` (word and skill matching) and
+  `scripts/scout_git.py` (commit prefixes).
 
 ## Rules
 

@@ -20,104 +20,14 @@ import re
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # no __pycache__ inside the installed skill
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # this skill's own helpers
+from scout_commands import command_heads  # noqa: E402,F401
+from scout_redact import redact, strip_noise, text_of  # noqa: E402,F401
+
 PROMPT_MAX = 400
 IDLE_CAP_S = 5 * 60  # a gap longer than this counts as idle, not work
 DEFAULT_TRACK = "CHANGELOG.md,TODO.md,NOTES.md,STATUS.md,CLAUDE.md,AGENTS.md"
-
-SECRETS = [
-    r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)",
-    r"\b(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{8,}", r"\bsk-[A-Za-z0-9_-]{16,}", r"\bgh[pousr]_[A-Za-z0-9]{20,}",
-    r"\bgithub_pat_[A-Za-z0-9_]{20,}", r"\bAKIA[0-9A-Z]{16}\b", r"\bxox[abposr]-[A-Za-z0-9-]{10,}",
-    r"https://hooks\.slack\.com/\S+", r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}",
-    r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{8,}", r"\b[0-9a-fA-F]{32,}\b",
-    # long runs mixing letters and digits (keys, AWS secrets); paths and slugs have separators, so they survive
-    r"(?<![\w/])(?=[A-Za-z0-9+/_-]*\d)(?=[A-Za-z0-9+/_-]*[A-Za-z])[A-Za-z0-9+/_-]{40,}={0,2}",
-]
-SECRETS = [re.compile(p, re.S) for p in SECRETS]
-URL_CREDS = re.compile(r"(\b[a-z][a-z0-9+.-]*://)[^\s/:@]+:[^\s/@]+@", re.I)
-ASSIGNED = re.compile(r"((?:password|passwd|pwd|passphrase|secret|token|api[_-]?key|auth)[\"']?\s*[=:]\s*)"
-                      r"(\"[^\"]*\"|'[^']*'|[^\n,;}]+)", re.I)
-EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
-PHONE = re.compile(r"(?<![\w.-])\+?\d[\d ().-]{7,}\d(?![\w.-])")
-IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
-
-
-def redact(s):
-    s = URL_CREDS.sub(r"\1[REDACTED]@", s)
-    s = ASSIGNED.sub(lambda m: m.group(1) + "[REDACTED]", s)
-    for rx in SECRETS:
-        s = rx.sub("[REDACTED]", s)
-    s = EMAIL.sub("[email]", s)
-    s = IPV4.sub("[ip]", s)
-    return PHONE.sub("[phone]", s)
-
-
-NOISE = [re.compile(r"<system-reminder>.*?</system-reminder>", re.S),
-         re.compile(r"<pasted_content[^>]*>.*?</pasted_content[^>]*>", re.S)]
-
-
-def strip_noise(s):
-    for rx in NOISE:
-        s = rx.sub(" ", s)
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def text_of(content):
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        return " ".join(c.get("text") or "" for c in content if isinstance(c, dict) and c.get("type") == "text")
-    return ""
-
-
-CLI2 = {"git", "gh", "npm", "pnpm", "yarn", "npx", "docker", "kubectl", "terraform", "cargo", "go", "make", "uv",
-        "pip", "poetry", "aws", "gcloud", "az", "vercel", "supabase", "fly", "heroku"}
-DEEP = {"gh", "supabase", "kubectl", "aws", "gcloud", "az"}
-COMMON_LIBS = {"os", "sys", "re", "json", "fs", "path", "pathlib", "datetime", "child_process", "subprocess",
-               "readline", "glob", "shutil", "collections", "itertools", "typing"}
-INLINE = re.compile(r"\b(python3?|py|node)\b[^\n|;&]*?(?:\s-\s*<<|\s<<|\s-e\b|\s-c\b|\s--eval\b)")
-IMPORTS = re.compile(r"(?:^|[;'\"])\s*(?:import|from)\s+([A-Za-z_]\w*)|require\(\s*['\"]([\w:@/-]+)['\"]|"
-                     r"\bfrom\s+['\"]([\w:@/-]+)['\"]", re.M)
-HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n.*?\n\s*\1\b", re.S)
-SCRIPT_EXT = re.compile(r"\.(?:py|mjs|js|sh|ps1|ts|rb)$")
-RUNNERS = re.compile(r"^(?:python3?|py|node|bash|sh|tsx|pwsh|powershell|ruby|deno|bun)$")
-
-
-def command_heads(cmd):
-    """Turn a shell command into templates: 'gh pr merge', 'script:release.sh', 'inline:python:openpyxl'."""
-    heads = []
-    m = INLINE.search(cmd)
-    if m:
-        libs = []
-        for g in IMPORTS.finditer(cmd):
-            lib = re.split(r"[./]", (g.group(1) or g.group(2) or g.group(3)).replace("node:", ""))[0]
-            if lib not in COMMON_LIBS and lib not in libs:
-                libs.append(lib)
-        runner = "python" if m.group(1).startswith("py") else "node"
-        heads.append(f"inline:{runner}" + (":" + "+".join(libs[:2]) if libs else ""))
-    body_free = HEREDOC.sub("<<HEREDOC", cmd)  # commit messages and script bodies are not commands
-    for seg in re.split(r"&&|\|\||;|\||\n", body_free):
-        seg = re.sub(r"^(?:\s*(?:cd\s+\S+|export\s+\S+|[A-Z_]+=\S+)\s*)+", "", seg.strip())
-        words = seg.split()
-        if not words:
-            continue
-        exe = re.sub(r"\.exe$", "", re.sub(r"^.*[\\/]", "", words[0]))
-        script = next((w for w in words[1:] if SCRIPT_EXT.search(w) and not w.startswith("-")), None)
-        if RUNNERS.match(exe) and script:
-            heads.append("script:" + re.sub(r"^.*[\\/]", "", script))
-        elif exe in CLI2:
-            rest, k = [], 1
-            while k < len(words):
-                if re.match(r"^-[Cc]$", words[k]):
-                    k += 2
-                    continue
-                if not re.match(r"^[a-z][a-z-]*$", words[k]):
-                    break
-                rest.append(words[k])
-                k += 1
-            depth = 2 if exe in DEEP or (rest and rest[0] in ("worktree", "remote", "stash", "run", "exec")) else 1
-            heads.append(" ".join([exe] + rest[:depth]))
-    return heads
 
 
 def project_of(cwd):
