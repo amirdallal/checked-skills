@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "the contractor says the migration project is done and wants final payment. here's their report and the repo, is it actually done?",
+    "sanity check this plan before I approve it",
+    "my agent reported '14 PRs merged, all green, deployed'. I'm about to tell the client it shipped. can you verify that against CI and the live site first?",
+    "is this recommendation right? pasted below, it says we should switch payment providers, and the data it cites is in the attached csv. I have to say yes or no tomorrow",
+    "pressure-test the vendor's rollout summary against the tickets and logs, one answer: do I sign or not"
+  ],
+  "should_not_trigger": [
+    "the report says 3 tests are failing, go fix them",
+    "approve and merge PR 88 for me",
+    "can you look over the diff on my feature branch and point out any logic errors before I open a PR?",
+    "write a project plan for moving our store to a new platform",
+    "is this ALTER TABLE going to lock my users table in production?"
+  ]
+}

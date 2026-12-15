@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Is our site accessible? Check it against WCAG 2.2 AA",
+    "Can someone book a class using only a keyboard?",
+    "How does the checkout work on a small phone, and are the forms easy to use?",
+    "Check our colour contrast and screen reader labels on the sign-up flow",
+    "Review the empty states and error messages across the app"
+  ],
+  "should_not_trigger": [
+    "Our pages take 5 seconds to load on mobile",
+    "Does the homepage headline explain what we sell?",
+    "Are our product pages showing up in Google?",
+    "Fix the aria-label on this one button component",
+    "Run the full audit suite on our site"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "should_trigger": [
+    "We burned through our GitHub Actions minutes again. Can our CI run on the Linux box under my desk instead?",
+    "Set up two self-hosted runners for our private repo on my WSL Ubuntu and make the workflow use them",
+    "My self-hosted runners show offline in GitHub since I rebooted the PC, how do I bring them back?",
+    "playwright install --with-deps fails on our new self-hosted runner because sudo asks for a password",
+    "Tear down the self-hosted runners on my machine and move the repo back to GitHub-hosted runners",
+    "Can I put a self-hosted runner on my home server for our open-source project's CI?"
+  ],
+  "should_not_trigger": [
+    "Speed up our GitHub Actions workflow on ubuntu-latest by caching node_modules between runs",
+    "Write a GitHub Actions workflow that runs pytest on ubuntu-latest for every pull request",
+    "Deploy Actions Runner Controller on our Kubernetes cluster with autoscaling ephemeral runners",
+    "Set up a macOS self-hosted runner on my Mac mini for iOS builds",
+    "Should we switch to GitHub's larger hosted runners with 16 cores?",
+    "git worktree remove says permission denied on Windows and the folder will not delete"
+  ]
+}

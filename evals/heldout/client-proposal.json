@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "write up a quote for the Acme bathroom refit from my notes",
+    "I run a two-person landscaping business. Just walked a job for a new client: 40m of fencing, a patio and some planting. Can you turn my call notes into something I can send them with my usual rates and terms?",
+    "can you put together a statement of work for the 3-month retainer we agreed with Acme? deliverables and my hour estimates are below",
+    "a prospect sent us an RFP for a website rebuild and wants our response by friday, I have our services sheet and day rates, help me get a response document together",
+    "quick one - what should I send the client now the kitchen job is finished so they know how to look after everything? need the actual doc for them"
+  ],
+  "should_not_trigger": [
+    "email the proposal to the client at Acme and cc me",
+    "what's a typical day rate for a freelance web developer in the UK?",
+    "rewrite my resume so it fits this project manager job posting",
+    "find me 30 cafes and salons around town with bad websites I could pitch to",
+    "is the limitation of liability clause in this contract enforceable in california?"
+  ]
+}

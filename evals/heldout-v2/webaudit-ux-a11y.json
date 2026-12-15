@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "My aunt uses a screen reader and couldn't order a cake from our site. Find out what's stopping her.",
+    "can you get through browsing, adding to basket and paying using only the keyboard on staging? report what fails",
+    "The council wants its suppliers' websites to meet the accessibility standard at AA level. Check ours on the main tasks: find a product, order it, contact us.",
+    "People keep abandoning the order form on mobile. Review how easy the ordering journey is on a small screen: error messages, tap targets, labels.",
+    "Assess the shop for colour contrast, focus order, form labelling and general ease of use across the three things customers do most, and point each problem at the component."
+  ],
+  "should_not_trigger": [
+    "Give me a statement I can publish saying the site is fully WCAG compliant.",
+    "Lighthouse gives us 100 for accessibility, so confirm we're accessible and we're done.",
+    "Add aria-labels to the buttons in src/pages/checkout.js.",
+    "Is the copy on our home page compelling, and are the order buttons worded well enough to convert?",
+    "The layout shifts when fonts load and tapping feels laggy. Measure it on the live site."
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "should_trigger": ["Give my garden a full check", "Garden health report for my back plot", "Run all the garden checks on this bed"],
+  "should_not_trigger": ["Is my soil too wet?", "Tidy these notes", "When should I water tomatoes?"]
+}

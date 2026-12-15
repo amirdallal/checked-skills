@@ -1,0 +1,15 @@
+{
+  "name": "fixture-pack",
+  "repository": "example/fixture-pack",
+  "owner": "Example Owner",
+  "description": "A fictional pack the tests build, validate and break on purpose.",
+  "license": "MIT",
+  "internal_skills": true,
+  "categories": {
+    "writing": {"title": "Writing", "description": "Tidy and draft text."},
+    "garden": {"title": "Garden", "description": "Look after a fictional garden."}
+  },
+  "suites": {
+    "garden-check": {"title": "Garden check", "description": "A master skill that runs every garden check it finds installed.", "version": "1.0.0"}
+  }
+}

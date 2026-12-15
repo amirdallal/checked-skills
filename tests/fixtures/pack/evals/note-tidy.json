@@ -1,0 +1,4 @@
+{
+  "should_trigger": ["Tidy these meeting notes", "What did we decide in this meeting? Notes below", "List the actions from these notes with owners"],
+  "should_not_trigger": ["Transcribe this recording", "Write a blog post about meetings", "Check my garden soil"]
+}

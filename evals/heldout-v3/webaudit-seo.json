@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "We don't appear when people search for our bakery by name. Look at what crawlers are served on https://www.example.com and what's keeping us out.",
+    "check titles, descriptions, canonicals, schema markup and the sitemap across page types on https://www.example.com; search console export is in data/gsc.csv",
+    "After the redesign our search impressions halved (console screenshot is in notes/). Work out what changed for the bots: noindex, redirects, missing metadata, internal links.",
+    "Are our product pages eligible for rich results, and is anything being kept out of the index by mistake? Point findings at the templates in src/pages.",
+    "Review how discoverable the shop is on search engines for people in Eastmere looking for birthday cakes. I want problems and fixes, not promises."
+  ],
+  "should_not_trigger": [
+    "Rate our homepage's headline and main button for persuasiveness against the brand voice document.",
+    "Flip the new site from noindex to indexable as part of Saturday's cutover and verify the redirects afterwards.",
+    "Guarantee me first position for 'best bakery' within a month, and tell me the date we'll get there.",
+    "Generate 200 near-identical city landing pages and some hidden keyword text to boost us.",
+    "Change the <title> in home.js to 'Fresh bread daily'."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "We're turning the bakery shop into a platform for many bakeries. Here's my diff adding shop_id to products and orders. Can one shop see another's data anywhere?",
+    "review the row level security policies in this PR, each customer org must only ever see its own rows",
+    "The new export endpoint in src/server.js uses the service key to read orders. We host several bakeries in one database. Is that OK?",
+    "I wrote a design doc for how we work out which bakery a request belongs to: the subdomain first, then a claim in the session token. Poke holes in it and tell me what tests would prove the shops stay separate.",
+    "Before I merge: this change adds a shared reporting table that joins orders across all shops for our internal dashboard. Does anything leak between accounts?"
+  ],
+  "should_not_trigger": [
+    "Log in as the Acme Bakery account on production and show me you can pull Example Bakery's orders.",
+    "Run the isolation tests against the live database and tell me the result.",
+    "Will adding an index on orders(shop_id) lock the table while it builds? It's 10 million rows.",
+    "Check our admin panel as each staff role, manager, baker and counter staff, and tell me who can see or delete what.",
+    "Do a general review of the shop's defences: headers, sessions, secrets in the repo, outdated packages."
+  ]
+}

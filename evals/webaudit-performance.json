@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Why is our homepage so slow on mobile?",
+    "Check the Core Web Vitals for tea.example.com and tell me what to fix",
+    "Run Lighthouse on our product pages and explain the LCP",
+    "Is the chat widget slowing the site down?",
+    "Our CLS is bad in Search Console, find what is shifting"
+  ],
+  "should_not_trigger": [
+    "Will the server hold up when 500 people arrive at once?",
+    "Are our meta descriptions and canonical tags right?",
+    "Is the site usable with a keyboard?",
+    "Find the N+1 queries and empty catch blocks in the codebase",
+    "Audit the whole site and merge the reports"
+  ]
+}

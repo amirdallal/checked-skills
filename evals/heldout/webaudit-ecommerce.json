@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "test our checkout end to end on staging",
+    "customers keep emailing that they paid but never got an order confirmation. store is on staging.example.com with the payment provider in test mode, source is in my repo",
+    "does our shop handle a declined card or a closed tab mid-payment properly? walk the whole purchase path and the failure cases",
+    "black friday is in three weeks and I want to be sure we're not losing sales or double charging anywhere between cart and receipt",
+    "audit the cart, shipping, tax and payment flow of our store and list every test order you create so I can clean up"
+  ],
+  "should_not_trigger": [
+    "change the price of the blue mug to 14.99 and set stock to 50",
+    "place a real order on the live store with my card to see if it works",
+    "can the store survive 5000 visitors at once during the sale?",
+    "what fee does a card processor typically charge per transaction?",
+    "is our product page copy convincing enough for first-time buyers?"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "should_trigger": [
+    "Here are my notes and photos from the Lee house, can you write up a proposal I can send them?",
+    "The client agreed to the two cameras and one lock, turn it into a firm quote with my usual terms",
+    "Draft a statement of work for a three-month dashboard project for a clinic, using my day rate and milestones",
+    "Can you put together a rough estimate for repainting a 1,200 sq ft office from my price sheet?",
+    "Write a retainer proposal for ongoing bookkeeping, 10 hours a month, for a bakery",
+    "Job's done, I need a short owner's guide for the client explaining the new system and the yearly subscription"
+  ],
+  "should_not_trigger": [
+    "Tailor my CV and cover letter to this product manager job posting",
+    "Write an invoice for the Lee job, 50% balance due",
+    "Write an email chasing the client who hasn't paid my invoice from October",
+    "Review this contract the client sent me and tell me what's risky",
+    "Write a proposal to my manager for moving our team to a four-day week",
+    "Write a research proposal for my master's thesis on urban heat islands",
+    "How should I price my consulting services compared with my competitors?"
+  ]
+}

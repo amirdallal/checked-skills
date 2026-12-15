@@ -1,0 +1,11 @@
+# Public install and troubleshooting paths that must stay in the docs.
+allow:~/.claude
+allow:/mnt/c/
+# A fictional worktree path inside a held-out eval prompt (evals/heldout/ is frozen, so it cannot be renamed there).
+allow:C:\\tmp\\feature-x
+# Fictional worktree paths inside held-out v3 prompts (measured once under protocol v2, so frozen).
+allow:C:/tmp/bakery-checkout-fix
+allow:C:/tmp/gift
+allow:C:/tmp/bakery-fix
+allow:C:/tmp/old-site-copy
+allow:C:/Users/me/cv.pdf

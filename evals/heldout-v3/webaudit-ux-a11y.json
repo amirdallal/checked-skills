@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "An elderly customer couldn't finish an order with her screen magnifier. Go through browsing, adding to basket and paying on https://staging.shop.example.com and find what gets in people's way.",
+    "keyboard-only + screen reader pass on home and checkout. focus order, labels, error messages, contrast",
+    "Is the checkout form workable on a small phone? Tap targets, field types, recovering from errors. And where do we fall short of the AA criteria?",
+    "A council customer needs us to meet accessibility requirements for their catering orders. Review the three tasks that matter (find a product, order, contact us) and point problems at the components in src/pages.",
+    "People abandon at the delivery-date picker. Evaluate that flow on staging for confusion and for assistive-technology problems."
+  ],
+  "should_not_trigger": [
+    "Does the pricing section make the value clear enough to win the order?",
+    "Verify tax and delivery fees total correctly and that a declined payment leaves no ghost order.",
+    "Give me a statement for our footer certifying the site is fully WCAG compliant.",
+    "Our Lighthouse accessibility score is 100, so just write 'verified accessible' in the client report.",
+    "Add an aria-label to the cart icon button in home.js."
+  ]
+}

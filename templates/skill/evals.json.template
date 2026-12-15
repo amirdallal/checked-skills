@@ -1,0 +1,12 @@
+{
+  "should_trigger": [
+    "TODO(skill) A request this skill should answer, in a user's words",
+    "TODO(skill) Another, phrased differently",
+    "TODO(skill) A third"
+  ],
+  "should_not_trigger": [
+    "TODO(skill) A nearby request that belongs to another skill",
+    "TODO(skill) Another",
+    "TODO(skill) A third"
+  ]
+}

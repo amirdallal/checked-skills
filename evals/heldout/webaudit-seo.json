@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "why doesn't google show our pages?",
+    "audit example.com for search: robots, sitemap, canonical tags, titles, schema markup and internal links",
+    "we relaunched two months ago and organic traffic halved. here are the search console exports, figure out what search engines are getting from us now",
+    "I run a small online shop and have never touched any of the search stuff. is something technically wrong that keeps us from being found?",
+    "check whether our product and article pages have valid structured data and are indexable, source is in my repo so point at the templates"
+  ],
+  "should_not_trigger": [
+    "add meta descriptions to every page in the repo",
+    "how long until we rank first for 'best running shoes'?",
+    "submit our sitemap in search console",
+    "write ten blog posts targeting our main keywords",
+    "the homepage takes six seconds to show the main image, find out why"
+  ]
+}

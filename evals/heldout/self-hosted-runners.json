@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "move my repo's CI onto my own linux box",
+    "we burned through our GitHub Actions minutes again this month. I've got a spare Ubuntu server in the office, can our private repo acme/app build on that instead?",
+    "set up 3 actions runners in WSL2 for my private repo so they survive a reboot",
+    "my runners show offline in the repo settings after the machine restarted, jobs are just queued forever. it's a systemd setup on debian",
+    "can I run github workflows on my own machine for free? if so do it for owner/myrepo, I have a WSL ubuntu with systemd on"
+  ],
+  "should_not_trigger": [
+    "write a GitHub Actions workflow that runs tests and lint on every pull request",
+    "why is my actions job failing with exit code 137?",
+    "register a self-hosted runner for our public open source repo so fork PRs build on my desktop",
+    "how many free actions minutes does a github pro account get?",
+    "git worktree remove keeps failing with permission denied on my windows laptop"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "tailor my cv to this job post",
+    "I'm applying for a senior ops role at Acme, here's the listing link and my resume is resume.docx. Can you rework it and write the cover letter to match what they're asking for?",
+    "does my resume fit this product analyst posting? pasted both below, fix whatever doesn't line up",
+    "I keep getting auto-rejected and I think my cv just doesn't speak to the ads I'm applying to. Here's the latest one I want to go for and my current cv.",
+    "need a cover letter + adjusted cv for the attached job description, only using stuff I've actually done, and tell me where I'm short"
+  ],
+  "should_not_trigger": [
+    "apply to this job for me and email the recruiter my cv",
+    "what's the difference between a cv and a resume?",
+    "draft a proposal for a client who wants a three month consulting engagement from my rate card",
+    "build me a resume from scratch, I don't have one yet and no particular job in mind",
+    "add kubernetes and terraform to my skills section so it gets past the ATS, I haven't used them but they're in the ad"
+  ]
+}

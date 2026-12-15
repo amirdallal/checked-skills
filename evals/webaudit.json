@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Run a full audit of example.com before we launch next week",
+    "Audit everything on our store: security, speed, SEO, the lot, and give me one list of what to fix first",
+    "Which of the web audits should I run on a Shopify shop with no code access?",
+    "I have the security and SEO audit reports already, merge them into one prioritised plan",
+    "Pre-launch review of the site in ./web, one report please"
+  ],
+  "should_not_trigger": [
+    "Check our product pages for structured data and canonical tags",
+    "Is our checkout handling failed payments correctly?",
+    "Can a support agent see refund buttons in the admin?",
+    "Review this pull request for bugs",
+    "Write a launch announcement email for the new site"
+  ]
+}

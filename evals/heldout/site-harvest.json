@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "grab everything off the old site before we rebuild it: https://www.example.com",
+    "we're replacing a client's ten year old wordpress site. I need all their text exactly as written, the original photos at full size and a list of every url so nothing 404s later",
+    "can you list all the pages on example.com? I need the copy and images saved too, for the redesign",
+    "the client's old web guy is shutting down hosting at the end of the month and I'm scared we'll lose their content. site is example.com, I also have a wordpress xml export",
+    "compare the new build in ./site against what the old website said and tell me which copy got dropped"
+  ],
+  "should_not_trigger": [
+    "point example.com at the new host and switch on indexing, we're going live today",
+    "log into the old wordpress admin and export the posts",
+    "audit example.com's metadata, sitemap and structured data for search",
+    "write fresh homepage copy for a bakery, they have no existing website",
+    "send the old hosting company an email asking for the domain transfer code"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "should_trigger": [
+    "git worktree remove keeps saying Permission denied on Windows even though I closed my editor",
+    "git worktree remove failed with Invalid argument and now it says is not a working tree, but the folder is still there",
+    "I can't delete my branch, git says it is used by worktree at a folder that does not exist any more",
+    "Before I force delete this worktree, make sure the node_modules junction in it won't wipe my main checkout",
+    "Clean up the 30 old git worktrees on my Windows laptop, some of them are locked",
+    "Git keeps asking 'Unlink of file failed. Should I try again? (y/n)' when I remove a worktree"
+  ],
+  "should_not_trigger": [
+    "How do I create a git worktree for a new feature branch?",
+    "git rebase stopped with a merge conflict in package.json, help me resolve it",
+    "Move our GitHub Actions jobs onto self-hosted runners on my PC",
+    "My Linux server says rm cannot remove the folder: Directory not empty",
+    "Explain the difference between git stash and git worktree"
+  ]
+}

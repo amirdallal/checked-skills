@@ -1,0 +1,10 @@
+{
+  "name": "",
+  "purpose": "",
+  "category": "",
+  "inputs": [],
+  "never": ["TODO(skill) One thing this skill never does, e.g. 'Sends or publishes anything'."],
+  "provenance": {"status": "WROTE", "evidence": "TODO(skill) How authorship was shown, e.g. the first commit or draft", "checked": ""},
+  "version": "1.0.0",
+  "changelog": [{"version": "1.0.0", "date": "", "notes": "First release."}]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "give example.com a full audit",
+    "I'm taking over a client's site next month and want one report covering everything: speed, security, search, accessibility, code. url is example.com and the source is in my repo",
+    "what's wrong with our website? check all of it and give me one prioritized fix list",
+    "we launch in two weeks. I don't know what I don't know, so look at the whole site from every angle and tell me what to fix first",
+    "run the security, seo and performance audits on staging.example.com and merge them into a single ranked report at audit.md"
+  ],
+  "should_not_trigger": [
+    "just check the homepage's LCP and tell me the number",
+    "fix everything the last audit report found",
+    "post the audit report in our team channel",
+    "review this one postgres migration for locking problems",
+    "capture all the copy and images from the old site before the rebuild"
+  ]
+}

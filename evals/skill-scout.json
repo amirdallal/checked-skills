@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "What do I keep doing over and over in Claude Code? Look at my last month of sessions",
+    "Find skill candidates from my session history and rank them",
+    "Which of my installed skills have I never actually used?",
+    "Which of the tasks I give my coding agent should I turn into skills?"
+  ],
+  "should_not_trigger": [
+    "Write a new skill that formats our changelog",
+    "Research how Linear does onboarding and what we should copy",
+    "Is this agent's report that it fixed all 30 tests actually true?",
+    "Find local businesses with broken websites",
+    "Summarise what I did in yesterday's session",
+    "Audit our GitHub Actions workflows for slow steps"
+  ]
+}

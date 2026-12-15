@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "review this RLS policy for cross-tenant leaks",
+    "we're a B2B SaaS, every customer is an org. I just added an admin export endpoint that uses the service role key. can you check that one org can never pull another org's rows?",
+    "can a user from company A ever see company B's data with this change? diff pasted below",
+    "I'm about to add a shared reports table and I'm worried about customers seeing each other's numbers. here's the schema and the query layer, tell me what tests would prove it's isolated",
+    "look over PR 212 in my repo, it changes how we read the workspace id from the JWT in middleware"
+  ],
+  "should_not_trigger": [
+    "run this query on prod and see if any rows have the wrong org_id",
+    "is it safe to add a NOT NULL org_id column to a 50M row table during business hours?",
+    "explain what row level security is in postgres",
+    "do a full security audit of example.com, headers, sessions, dependencies, the lot",
+    "check what each staff role can actually see and do in our admin panel on staging.example.com"
+  ]
+}

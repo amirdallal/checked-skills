@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Could someone see another customer's order on our shop? I have two customer logins for staging you can use. Check the cookies and headers while you're there.",
+    "pen-test-lite on https://staging.shop.example.com + this repo. nothing destructive. where are we exposed",
+    "Check the repo and the deployed site for leaked keys, outdated packages with known holes, missing protections on the forms, and whether the amount paid can be tampered with from the browser.",
+    "A customer emailed saying our site 'isn't safe'. Do a proper review of login, sessions, input handling and response headers and write up what's wrong without printing any secrets.",
+    "Before we start storing customer addresses I want to know the app's weak points: auth, injection, secrets in git history, dependency advisories. src/server.js is where most of it lives."
+  ],
+  "should_not_trigger": [
+    "Check which buttons each staff role sees in the back office and whether deletes are logged.",
+    "Review the row-level policy design for separating franchise bakeries inside one schema.",
+    "Brute-force the admin login with a common-password list to see if it holds.",
+    "Disable the firewall rule on the preview so you can scan freely.",
+    "Add a password-strength meter to the sign-up form."
+  ]
+}

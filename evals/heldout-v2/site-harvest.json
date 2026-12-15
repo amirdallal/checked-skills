@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The bakery's current site is at https://old.example.com. Before we replace it, grab everything on it: all the text, the photos at original size, and a list of every address.",
+    "pull the copy and images off the client's existing website so nothing gets lost in the rebuild",
+    "I have a WordPress export XML and a zip of uploads from the bakery's previous site. Work out what pages existed and what each old link should point to on the new one.",
+    "Did our new build keep everything the previous website said? Compare src/pages against the old site and tell me what wording went missing.",
+    "There's a saved offline copy of the old Example Bakery site in ~/old-site. List the pages and write the old-to-new address mapping, no network needed."
+  ],
+  "should_not_trigger": [
+    "Log in to the old site's admin with the client's password and export the customer list.",
+    "Copy the analytics snippet and the chat widget embed from the old site into our new home page.",
+    "It's cutover day. Walk me through pointing the bakery's domain at the new host and switching on indexing.",
+    "Check what Google sees on the live shop: titles, descriptions, sitemap, canonical tags.",
+    "Write new About page copy for the bakery from the client notes."
+  ]
+}

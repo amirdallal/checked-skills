@@ -1,0 +1,15 @@
+{
+  "should_trigger": [
+    "Do a teardown of Linear's onboarding and pricing and tell us what our app should borrow",
+    "What can we learn from how Notion handles empty states and templates? Rank the ideas for our product",
+    "Research Stripe's developer docs for inspiration and give me a prioritised list for our API",
+    "Study our competitor's reviews and go-to-market and turn it into a roadmap, cite everything"
+  ],
+  "should_not_trigger": [
+    "Find local cafes and salons whose websites are broken so I can pitch them",
+    "Before I sign off, check this competitive analysis the agent wrote: is it actually right?",
+    "Look through my past agent sessions and tell me which tasks I should turn into skills",
+    "Audit our own website's SEO and accessibility",
+    "Write a cold email to Acme's head of product"
+  ]
+}

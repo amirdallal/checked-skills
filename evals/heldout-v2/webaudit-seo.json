@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "We launched two months ago and search engines barely send us anyone. Look at what the live site hands to their crawlers.",
+    "check robots.txt, the sitemap, canonical tags and page titles on https://www.example.com",
+    "I've attached a search console export showing half our pages as discovered but not indexed. Work out what's wrong and which templates in the repo cause it.",
+    "We want the product pages to show price and rating in search results. Check whether our markup supports that and what else is missing for Google and Bing.",
+    "Review the shop's internal linking and page descriptions from a search point of view and rank the fixes."
+  ],
+  "should_not_trigger": [
+    "Guarantee me we'll be on page one for birthday cakes within a month. What do we need?",
+    "Add hidden keyword text to the footer so we rank for more terms.",
+    "We go live this week. Set up the forwarding from every old URL to the new ones and give me the DNS plan.",
+    "Is the wording on our landing page persuasive enough to get people to order?",
+    "Update the meta description in src/pages/home.js to mention free delivery."
+  ]
+}

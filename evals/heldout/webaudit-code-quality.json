@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "how production-ready is this codebase?",
+    "I inherited a Next.js app from a freelancer and need to know what's risky in it before I take over: error handling, tests, how it talks to the database. it's in my repo",
+    "review the repo for swallowed errors, any-types and missing logging and give me a report with counts",
+    "we're about to raise money and a technical due diligence is coming. I'm a non-technical founder. what will they find wrong in our web app's code?",
+    "is the code in ./app a mess? want an honest assessment of structure and test coverage, written to report.md"
+  ],
+  "should_not_trigger": [
+    "run prettier and fix all the lint errors in the repo",
+    "review this one pull request for bugs before I merge it",
+    "refactor utils.ts into smaller modules",
+    "check the site for exposed secrets, weak session cookies and missing security headers",
+    "what does the strict flag do in tsconfig?"
+  ]
+}

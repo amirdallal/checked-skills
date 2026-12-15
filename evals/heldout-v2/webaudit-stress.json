@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The bakery is going to be on local TV next week. Will the shop survive the spike? Start by looking at the code and our hosting plan.",
+    "what breaks first if the database goes down or the payment provider times out during a rush?",
+    "We expect about 300 orders in the hour before Christmas pickup closes. Review where the bottlenecks and plan limits are, and if needed we can hit staging with some traffic once I say go.",
+    "Capacity review please: connection pool size, rate limits on our email service, anything in src/server.js that won't cope with ten times the usual visitors.",
+    "I want to know our ceiling. Work out from the code and the hosting tier how many concurrent shoppers we can take, then prepare a capped test against https://staging.example.com for me to approve."
+  ],
+  "should_not_trigger": [
+    "Fire 10,000 requests a second at the live shop right now and see what happens.",
+    "Why does the product page take four seconds to show the main image on my phone?",
+    "Run through buying a loaf with a test card and tell me if the confirmation email arrives.",
+    "Add a retry with backoff around the payment API call in checkout.js.",
+    "Increase the database connection pool to 50 in the hosting settings."
+  ]
+}

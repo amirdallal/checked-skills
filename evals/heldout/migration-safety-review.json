@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "is this migration safe to run on prod? ALTER TABLE orders ADD COLUMN status text NOT NULL DEFAULT 'new';",
+    "review migrations/0042_add_index.sql before we ship it",
+    "we're adding a foreign key and a unique index to a table with about 80 million rows on postgres 14, app stays up during deploy. will this lock things up?",
+    "last time a schema change took the site down for 6 minutes and I'm nervous about tomorrow's release. here's the SQL prisma generated",
+    "quick question, can I just rename the column user_name to username in one go or will that break the running app?"
+  ],
+  "should_not_trigger": [
+    "run the pending migrations against the production database",
+    "write a migration that adds a tags table with a many-to-many to posts",
+    "check whether this RLS policy lets one customer org see another org's invoices",
+    "what's the difference between a btree and a gin index in postgres?",
+    "there's a stuck query holding a lock on prod, kill it"
+  ]
+}

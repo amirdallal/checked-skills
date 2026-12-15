@@ -1,0 +1,21 @@
+checked-skills  ·  Know what a skill touches before you install it.
+
+╭─ WITHOUT IT ──────────────────────╮
+│ ✗ Copied from posts and gists     │
+│ ✗ No word on what they touch      │
+│ ✗ Break when installed alone      │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ EVERY SKILL CHECKED ─────────────╮
+│ • Declares needs and limits       │
+│ • Records where it came from      │
+│ • Trigger evals run on a model    │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ WITH IT ─────────────────────────╮
+│ ✓ One skill, a suite, or all      │
+│ ✓ Inputs and limits up front      │
+│ ✓ Works without its siblings      │
+╰───────────────────────────────────╯

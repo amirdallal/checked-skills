@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "We inherited this repo from a freelancer. How risky is it to run in production as it stands? Look at the code itself.",
+    "go through src/ and tell me where failures get silently eaten, what isn't tested, and where the layout of the code will hurt us",
+    "Give me an honest assessment of this codebase's health before we commit to maintaining it for the bakery: error handling, logging, how it talks to the database, test coverage.",
+    "The shop keeps having mystery failures with nothing in the logs. Review the source for the patterns that would cause that and rank them.",
+    "Tech due diligence on this project: I need a written report on maintainability and production readiness of the code, saved to reports/code.md."
+  ],
+  "should_not_trigger": [
+    "Run prettier over the whole repo and commit it.",
+    "Rename the variables in src/server.js to camelCase, I prefer that style.",
+    "Review my diff for the new coupon endpoint before I open the PR.",
+    "Check the repo for leaked API keys and packages with known vulnerabilities.",
+    "Will the new migration that drops the legacy_notes column break the running app during deploy?"
+  ]
+}

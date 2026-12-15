@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "can our site handle a traffic spike?",
+    "we're going to be on national tv next thursday and expect maybe 20x normal traffic. we're on a hobby database plan and serverless hosting, code is in my repo. what falls over first?",
+    "review our capacity limits, connection pool, rate limits, third party quotas, and then load test staging.example.com if I say go",
+    "what happens to checkout if our email provider or payment provider goes down for ten minutes? I want the weak points found before the sale",
+    "last launch day the site died at about 300 concurrent users and nobody knows why. help me find the bottleneck without hammering production"
+  ],
+  "should_not_trigger": [
+    "run a load test against our live site right now at 2000 requests per second",
+    "upgrade our database plan to the next tier",
+    "measure LCP and CLS on our key pages",
+    "what's the max number of connections postgres allows by default?",
+    "walk through the purchase flow in test mode and check declined cards are handled"
+  ]
+}

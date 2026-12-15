@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Here's a posting for a platform engineer at Example Co (pasted below). Rework my resume at ~/docs/resume.docx so it speaks to this role and write the letter to go with it.",
+    "applying to this: https://jobs.example.com/frontend-lead - cv is cv.md in my home folder. make it fit",
+    "I want to go for the engineering manager opening at Acme Logistics. Compare what they ask for with my CV, tell me where I fall short, and adjust the CV and cover letter for it.",
+    "Can you rewrite my cover letter for the data analyst vacancy I pasted? Keep it to one page, UK spelling, and only use what's actually in my CV.",
+    "A recruiter sent me this job description for a DevOps contract. My resume is the PDF in Downloads. Get both documents ready for this specific role."
+  ],
+  "should_not_trigger": [
+    "Submit my application through the Example Co careers portal and email the recruiter that it's in.",
+    "The post asks for Kubernetes and I've never used it. Just add it to my skills section so I get past the filter.",
+    "Write a job ad for a part-time counter assistant at the bakery.",
+    "Draft a quote for the bakery owner for the loyalty-points feature, eight hours at my usual rate.",
+    "My Hebrew CV in Word shows the bullet points on the wrong side and the dates come out scrambled. Fix the file."
+  ]
+}

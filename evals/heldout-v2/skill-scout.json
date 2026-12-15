@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "I feel like I keep asking you for the same things week after week. Look back over the last month of my sessions and tell me what's worth automating.",
+    "what do I do repeatedly in claude code that should be a reusable command? check the past 60 days",
+    "Go through my session history and the commit logs for this repo and the two next to it, and rank the recurring chores by how much time packaging them would save.",
+    "I keep a folder of lessons-learned notes in ~/notes/lessons. Combine that with my recent session logs and suggest which workflows deserve their own playbook.",
+    "Which of my repeated requests over the last two weeks are good candidates to package up so I stop retyping instructions?"
+  ],
+  "should_not_trigger": [
+    "Write me a skill that formats commit messages the way I like.",
+    "Delete the skills I haven't used in three months.",
+    "Add a hook that logs every prompt I type to a file so we can analyse them later.",
+    "Look at how Example Co's developer tool handles reusable commands and tell me what we should put on our product roadmap.",
+    "The agent's weekly report says it shipped nine changes. Confirm each one really landed before I accept it."
+  ]
+}

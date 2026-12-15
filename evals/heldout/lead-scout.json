@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "find local businesses with broken websites near me",
+    "I build websites for small shops. Can you go through the restaurants and hair salons in Springfield and Riverside and tell me which ones have a site so bad they'd probably pay me to redo it? Rank them.",
+    "which dentists and physios in the north end have websites you can't book from? I sell booking setups and want a list of prospects",
+    "I'm an agency dev with a quiet month and need new clients. I do sites for trades, plumbers, electricians, roofers, in three towns around here. Where do I start?",
+    "put together a tracker of 30 yoga and pilates studios across the east side whose site doesn't show a timetable or prices on mobile, best prospects first"
+  ],
+  "should_not_trigger": [
+    "write cold emails to these 20 salon owners offering a new website",
+    "audit example.com and tell me why it isn't converting visitors",
+    "find the owner's name and mobile number for each bakery on this list",
+    "how many small businesses in the US don't have a website?",
+    "study Acme's onboarding and pricing and tell me what we should copy for our own app"
+  ]
+}

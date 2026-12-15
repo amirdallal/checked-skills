@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "check our site for accessibility problems",
+    "can someone using only a keyboard or a screen reader book an appointment on example.com? go through the booking and contact journeys",
+    "audit signup, checkout and account settings on staging.example.com against WCAG 2.2 AA, and note where the mobile experience is confusing",
+    "we got a complaint from a blind customer who couldn't complete the order form. I don't know where to start",
+    "is our site usable on a phone? the forms feel clunky and I suspect the error messages aren't announced either"
+  ],
+  "should_not_trigger": [
+    "add aria-labels to all the icon buttons in the repo",
+    "give me a statement that our site is WCAG compliant for the tender",
+    "what contrast ratio does AA require for body text?",
+    "redesign our settings page so it looks more modern",
+    "does our homepage copy make a convincing case to new visitors?"
+  ]
+}

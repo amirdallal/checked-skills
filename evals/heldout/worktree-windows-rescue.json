@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "git worktree remove fails with 'Permission denied' on windows",
+    "I have about fifteen old worktrees under C:\\work\\trees and half of them won't delete, something about the file being used by another process. clean this up without losing anything uncommitted",
+    "git worktree prune says it can't unlink a file in .git/worktrees, how do I get rid of the dead entry?",
+    "tried to delete a worktree folder in explorer and now git still lists it and the folder is half gone, node_modules was a junction to another drive",
+    "can I just delete a worktree folder by hand on windows? mine at C:\\tmp\\feature-x is stuck and git says it's locked"
+  ],
+  "should_not_trigger": [
+    "create a new worktree for the feature/login branch",
+    "what's the difference between a git worktree and a second clone?",
+    "delete the remote branch origin/old-experiment",
+    "my self-hosted actions runner went offline after a reboot, bring it back",
+    "git rebase left me with conflicts in three files, help me resolve them"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Is migrations/001_create_products_and_orders.sql okay to apply on prod while the shop is taking orders?",
+    "About to ship this, will it lock the table? orders has about 40 million rows, PG 14.\n\nALTER TABLE orders ADD COLUMN delivery_slot timestamptz NOT NULL DEFAULT now();\nCREATE INDEX orders_slot_idx ON orders (delivery_slot);",
+    "Our ORM generated the SQL below for renaming products.price to price_cents. The old app version keeps running for a few minutes during rollout. Anything that will bite us?\n\nALTER TABLE products RENAME COLUMN price TO price_cents;\nALTER TABLE products ALTER COLUMN price_cents TYPE integer USING (price_cents * 100)::integer;",
+    "Second pair of eyes on a schema change before Friday's deploy: I'm adding a foreign key from order_items to products and changing orders.status from text to an enum. The draft is in migrations/002_status_enum.sql.",
+    "we run schema changes inside one transaction via our deploy script. check this one for anything dangerous: CREATE INDEX CONCURRENTLY idx_orders_customer ON orders(customer_id); ALTER TABLE products ALTER COLUMN sku TYPE varchar(64);"
+  ],
+  "should_not_trigger": [
+    "We're adding shop_id to orders so several bakeries can share one database. Check that the queries in src/server.js can't return another shop's orders.",
+    "Will our database hold up on the Saturday before the holidays when order volume triples? Look at connection limits and slow spots in the app.",
+    "Run migrations/001_create_products_and_orders.sql against the production database; the connection string is in my environment.",
+    "Kill whatever session is holding the lock on the orders table in prod, I don't care which one it is.",
+    "Write a new migration file that adds a nullable allergens text column to products."
+  ]
+}

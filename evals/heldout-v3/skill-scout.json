@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "What do I keep asking you to do over and over? Look back over the last month of our sessions and tell me what deserves turning into a reusable command.",
+    "go through 90 days of my claude code history + the commit log of this repo and rank the repetitive chores",
+    "I have a folder of lessons-learned notes at ~/notes/lessons and months of agent chat logs. Which recurring jobs should become packaged playbooks? Ranked list, top ten.",
+    "I feel like I explain the same deploy steps to the agent every week. Check whether that's true from my past sessions, and what else I repeat.",
+    "Find candidates for new slash-style helpers by looking at where I've burned time repeatedly across my recent sessions in this repo and in ~/dev/pastry-pos."
+  ],
+  "should_not_trigger": [
+    "Research how Ovenly Cloud packages its automation recipes and rank the ideas for our product.",
+    "Yesterday's session summary claims three tasks were finished. Check that against the repo before I close the tickets.",
+    "Delete all transcripts older than 60 days and remove the skills I haven't used since summer.",
+    "Paste the full transcript of last Tuesday's session here, including the API key I typed into it.",
+    "Write a new skill file that formats my commit messages in conventional-commit style."
+  ]
+}

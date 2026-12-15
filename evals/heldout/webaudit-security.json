@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "do a security review of our web app",
+    "we take payments and store customer addresses. can one logged-in customer see another customer's orders by changing the id in the url? I can give you two test accounts on staging.example.com",
+    "check example.com for missing security headers, weak session cookies, leaked keys in the bundle and outdated dependencies",
+    "a customer emailed saying they could see someone else's invoice. I'm freaking out a bit. code is in my repo and there's a staging site",
+    "is our site secure? need a real answer with findings before the pen test vendor bills us for the obvious stuff"
+  ],
+  "should_not_trigger": [
+    "turn off the login wall on the preview so you can look around",
+    "try a password list against the admin login and see if anything gets in",
+    "add a content security policy header to our next config",
+    "what is CSRF?",
+    "audit what each staff role can do in our back office and whether actions get logged"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "notes/client-notes.txt has what I jotted down on the call with the bakery owner. Turn it into something I can send her that explains what I'd build and what it costs. My business: Pinecrest Web Studio, hello@pinecrestweb.example.com, prices in CAD, 95 an hour, 50% deposit up front.",
+    "need a SOW for the checkout rebuild. deliverables: new checkout page (6h), order confirmation email (4h), admin order list (10h). my usual terms, usual rate.",
+    "The bakery job wraps up next week. Write the document I leave with the owner: how she updates products, where orders land, what's not covered, who to call. Plain and friendly, in my voice.",
+    "A catering company sent me this RFP, pasted below. Write my response to it. Leave a visible blank anywhere I haven't given you a price.\n\n'Hollis & Rye Catering seeks a vendor to rebuild our ordering website by spring. Must include menu management and delivery-zone pricing. Please include timeline and cost.'",
+    "Can you put together a ballpark estimate document for a florist who wants a shop like this bakery one? She hasn't agreed to anything yet. I charge 90 an hour and reckon about 30 hours: 5 pages, around 20 products, a contact form."
+  ],
+  "should_not_trigger": [
+    "Rewrite my cover letter for the front-end contractor role at Brightloaf Foods. The ad says: 'Contract React developer, 6 months, must have e-commerce checkout experience.' My CV is in ~/cv.md.",
+    "Find me bakeries and cafes around Harbourview whose websites are broken or useless, so I know who to pitch next month.",
+    "Email quotes/lindqvist-quote.pdf to marta@example.com right now and tell her it expires Friday.",
+    "Is the limitation-of-liability clause in my standard contract actually enforceable, and do I need to charge sales tax on hosting resold to a client in another province?",
+    "Add a 'notes for the baker' textarea to src/pages/checkout.js and pass it through to the order record in src/server.js."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Go through buying a loaf on https://staging.shop.example.com with the provider's sandbox card: cart, checkout, confirmation email. Then try the unhappy cases: declined card, double click on pay, closing the tab mid-payment.",
+    "customers say they got charged but no order showed up. look at checkout.js + server.js + the payment webhook for how that could happen, and what else in the buying flow is fragile",
+    "Is our store losing sales anywhere between 'add to basket' and 'thank you'? Staging accepts sandbox payments.",
+    "Check the money side of the shop: totals, tax and delivery fee adding up, discount codes, refunds, stock going down, and what happens if the payment callback arrives twice.",
+    "Pre-holiday check of the order pipeline for the bakery: can someone pay the wrong amount, can an order vanish, do confirmation emails go out. Report to reports/shop-flow.md and list any orders you create along the way."
+  ],
+  "should_not_trigger": [
+    "Can someone complete checkout using only a keyboard and a screen reader?",
+    "What happens to checkout when 2,000 people hit it at 9am on launch day?",
+    "Place a real order on the live site with my own card to see whether it goes through.",
+    "Drop all prices by 10% and set croissants to out of stock.",
+    "Change the pay button label in checkout.js from 'Submit' to 'Pay now'."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "does our homepage actually sell the product?",
+    "we get decent traffic on example.com but almost nobody signs up. audience is small accounting firms, main competitor is Acme. review the message, proof and calls to action",
+    "review the site against our brand voice guide and tell me where the pricing page and sign-up flow lose people",
+    "I'm a solo founder and I wrote all the site copy myself at 2am. I have no idea if a stranger understands what we do or why they should care",
+    "check whether our landing pages have clear CTAs, real proof and working conversion tracking, report to marketing-audit.md"
+  ],
+  "should_not_trigger": [
+    "write five customer testimonials for the homepage, we don't have any yet",
+    "rewrite our homepage hero section",
+    "why isn't google indexing our blog posts?",
+    "can we legally say 'clinically proven' on the product page?",
+    "study Acme's go-to-market and turn it into roadmap ideas for our product"
+  ]
+}

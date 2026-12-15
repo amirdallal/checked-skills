@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Give https://shop.example.com the full once-over before the holiday rush (security, speed, search, accessibility, checkout, the lot) and hand me one prioritised to-do list.",
+    "run every site check you have on this repo and staging.shop.example.com, combine the results, save to reports/full-audit.md",
+    "The owner wants a single report on the health of her online shop with what to fix first. I'm not sure which kinds of review apply; propose which to run, then do it.",
+    "do the security and SEO and speed reviews together on https://shop.example.com and fold them into one ordered list, dedupe overlaps",
+    "Quarterly site check time. Last time we got seven separate documents and nobody read them. One combined document with a fix order please; the code is here and the live URL is https://www.example.com."
+  ],
+  "should_not_trigger": [
+    "I only care about one thing: is the checkout usable with a keyboard and readable by a screen reader?",
+    "Measure LCP and CLS on the product page and tell me which script is to blame.",
+    "Turn off the password wall on the preview so the scanners can get in, then commit the change.",
+    "Post the summary of last month's site review to the client's public status page.",
+    "Fix the typo in the install section of README.md."
+  ]
+}

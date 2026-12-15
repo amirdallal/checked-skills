@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "audit our admin panel's permissions per role",
+    "we have four staff roles in the back office (support, fulfilment, finance, owner) and I honestly don't know what each one can really do. test accounts exist on staging.example.com/admin",
+    "can a support agent see customer card details or delete orders in our dashboard? check it properly across the roles",
+    "a part-time employee left last week and it made me wonder who can export the customer list or issue refunds, and whether we'd even have a record of it",
+    "review the internal admin in my repo: forms, bulk delete actions, and whether there's an audit trail"
+  ],
+  "should_not_trigger": [
+    "make the new hire an admin in our back office",
+    "build an admin dashboard page that lists orders with filters",
+    "check the public checkout on our store for lost sales and wrong charges",
+    "can company A's users see company B's rows through this new API endpoint? diff attached",
+    "what's the difference between RBAC and ABAC?"
+  ]
+}

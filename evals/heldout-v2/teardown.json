@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Example Bakes has the best online ordering I've seen. Dig into what they do and tell me which of it we should build into our shop, in priority order, with sources.",
+    "research Acme Commerce for inspiration - onboarding, pricing, checkout - and turn it into a roadmap for us",
+    "What can we learn from how Example Deliveries runs its subscription boxes? I want concrete ideas ranked for our product, and check first whether we already have each one.",
+    "Competitor study: Acme Storefronts. Look at their product, their developer docs and how they go to market, then write me a memo of ideas for this repo's product.",
+    "I keep hearing good things about Example Loyalty's rewards programme. Evaluate the company and give me a sourced list of features worth adopting."
+  ],
+  "should_not_trigger": [
+    "Sign up for a free trial at Acme Commerce with my work email and poke around their dashboard.",
+    "Copy the layout and wording of Example Bakes' product page into src/pages/home.js.",
+    "Implement a subscription box feature like the one Example Deliveries has.",
+    "Find bakeries and cafes in Westbrook with weak websites that I could sell a rebuild to.",
+    "Is our home page convincing to a first-time visitor? Look at the headline, the proof and the buttons."
+  ]
+}

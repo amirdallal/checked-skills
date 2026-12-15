@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Can a user in one workspace see another workspace's invoices with this RLS policy?",
+    "Review this PR for tenant isolation, it adds an org_id column and a new /api/reports endpoint",
+    "Is our Django app multi-tenant safe? Every query is supposed to filter by account_id through a manager",
+    "Our Redis cache keys are just the record id. Could that leak data between customers on our SaaS?",
+    "Check this Supabase policy, we read the team id from the JWT user_metadata"
+  ],
+  "should_not_trigger": [
+    "Will adding an index on orders.tenant_id lock the table in production?",
+    "Design a pricing page for our multi-tenant SaaS with three tiers",
+    "Review this login form for XSS and CSRF",
+    "Write a migration that creates a tenants table with a slug column",
+    "Why is this query with a tenant_id filter slow? Here is the EXPLAIN output."
+  ]
+}

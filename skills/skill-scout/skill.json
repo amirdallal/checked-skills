@@ -1,0 +1,28 @@
+{
+  "name": "skill-scout",
+  "purpose": "Mines your past agent sessions for repeated work and ranks which tasks are worth turning into skills.",
+  "category": "research",
+  "inputs": [
+    {"name": "days", "kind": "text", "required": false, "description": "How many days back to look. Default 30."},
+    {"name": "transcripts", "kind": "text", "required": false, "description": "The Claude Code transcripts folder, if not the default for this machine."},
+    {"name": "repos", "kind": "text", "required": false, "description": "Repository folders whose commit subjects to count."},
+    {"name": "notes", "kind": "text", "required": false, "description": "A folder of the user's own lesson or feedback notes in Markdown."}
+  ],
+  "never": [
+    "Reads a transcript into the conversation, or quotes credentials or personal data from one.",
+    "Sends transcript content, prompts or the digest anywhere beyond the model running this session.",
+    "Builds, moves or archives a skill before the user picks it.",
+    "Deletes a skill, a transcript or any file.",
+    "Adds hooks or logging to capture new data."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "Written by the pack's author (first commit 2026-10-19) and generalised for this pack on 2026-12-14; its scripts were rewritten in Python. A web search for its most distinctive rule found no outside source.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.1",
+  "changelog": [
+    {"version": "1.0.1", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

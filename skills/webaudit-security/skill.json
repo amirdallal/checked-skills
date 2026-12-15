@@ -1,0 +1,31 @@
+{
+  "name": "webaudit-security",
+  "purpose": "Audits a site's access control, sessions, secrets, headers, input handling, dependencies and payment integrity.",
+  "category": "audit",
+  "suite": "webaudit",
+  "role": "member",
+  "inputs": [
+    {"name": "site", "kind": "text", "required": true, "description": "The URL and its environment, the path to the source code, or both."},
+    {"name": "profile", "kind": "profile", "required": false, "description": "The site's stack and services, in the shared webaudit field names.", "template": "assets/profile.md"},
+    {"name": "test_accounts", "kind": "text", "required": false, "description": "Two customer test accounts and one per staff role, to check one user cannot reach another's data."},
+    {"name": "output_path", "kind": "text", "required": false, "description": "A file to write the report to."}
+  ],
+  "never": [
+    "Edits, commits or pushes code, or changes any setting, to make the audit possible.",
+    "Disables authentication, a firewall rule or any other protection, even on a preview.",
+    "Runs brute force, denial-of-service or data-extraction attacks, or probes a host the user did not name.",
+    "Prints a secret, token, password or personal data value in the report.",
+    "Sends, posts or publishes the report anywhere."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

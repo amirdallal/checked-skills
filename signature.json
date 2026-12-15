@@ -1,0 +1,6 @@
+{"name": "checked-skills",
+ "tagline": "Know what a skill touches before you install it.",
+ "subline": "23 agent skills, each held to one contract in CI.",
+ "before": {"title": "Skills from anywhere", "lines": ["Copied from posts and gists", "No word on what they touch", "Break when installed alone"]},
+ "tool": {"title": "Every skill checked", "lines": ["Declares needs and limits", "Records where it came from", "Trigger evals run on a model"]},
+ "after": {"title": "Install what you need", "lines": ["One skill, a suite, or all", "Inputs and limits up front", "Works without its siblings"]}}

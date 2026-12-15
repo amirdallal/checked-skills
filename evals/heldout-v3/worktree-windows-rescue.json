@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "git worktree remove C:/tmp/bakery-checkout-fix fails with 'Directory not empty' and Explorer says a file is in use. Windows 11.",
+    "`git worktree prune` -> error: failed to delete '.git/worktrees/hotfix-2': Permission denied. help",
+    "I have eight leftover worktree folders under C:/tmp from old branches; a couple contain a node_modules that is a junction back into the main checkout. Get rid of them without wrecking the main repo.",
+    "I deleted a worktree folder by hand in Explorer last week and now git still lists it and won't let me check the branch out elsewhere: fatal: 'feature/gift-cards' is already used by worktree at 'C:/tmp/gift'.",
+    "Something is holding on to my secondary checkout at D:/work/shop-wt2 on this Windows machine: can't remove it, can't rename it. Work out what, and clear it up safely."
+  ],
+  "should_not_trigger": [
+    "The service in WSL that picks up our Actions jobs has been offline since a Windows update; bring it back.",
+    "The CI job on my own Linux build machine fails cleaning its workspace: 'EACCES: permission denied, rmdir _work/bakery-shop'.",
+    "Just rm -rf the whole C:/tmp folder from Git Bash and run git gc --prune=now.",
+    "Delete the remote branch origin/feature/old-menu and every local branch that isn't merged.",
+    "Create a new worktree for branch feature/gift-cards next to this repo."
+  ]
+}

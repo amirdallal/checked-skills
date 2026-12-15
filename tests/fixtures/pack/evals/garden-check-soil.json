@@ -1,0 +1,4 @@
+{
+  "should_trigger": ["My soil is grey and sticky, is that bad?", "Why are plants in this bed struggling? The soil stays wet", "Check this soil description"],
+  "should_not_trigger": ["Full garden health report please", "How do I get rid of aphids?", "Tidy these notes"]
+}

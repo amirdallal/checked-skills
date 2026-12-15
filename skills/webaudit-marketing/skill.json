@@ -1,0 +1,32 @@
+{
+  "name": "webaudit-marketing",
+  "purpose": "Reviews whether a site persuades its audience: message, voice, proof, calls to action, pricing, capture, tracking.",
+  "category": "audit",
+  "suite": "webaudit",
+  "role": "member",
+  "inputs": [
+    {"name": "site", "kind": "text", "required": true, "description": "The URL."},
+    {"name": "profile", "kind": "profile", "required": true, "description": "Audience, brand voice, competitors, conversion goals and channels, in the shared webaudit field names.", "template": "assets/profile.md"},
+    {"name": "brand_guide", "kind": "file", "required": false, "description": "A style guide or past campaigns to judge voice against."},
+    {"name": "metrics", "kind": "text", "required": false, "description": "Conversion and sign-up numbers the user has, with their source."},
+    {"name": "output_path", "kind": "text", "required": false, "description": "A file to write the report to."}
+  ],
+  "never": [
+    "Writes fake reviews, testimonials, numbers or credentials, or suggests the site show any.",
+    "Gives a legal verdict on claims; it flags them for the owner to check with someone qualified.",
+    "Signs up to lists, submits lead forms or triggers emails on production without the user's go.",
+    "Claims a conversion effect in numbers without the user's own data.",
+    "Sends, posts or publishes the report anywhere."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

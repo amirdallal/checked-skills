@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "we're going live friday, walk me through cutover",
+    "the new site for Acme is on a preview url and noindexed. the domain is at a registrar the client controls and their email runs on the same domain. what exactly do I give them to enter, and in what order do we flip things?",
+    "can you check everything's ready to switch example.com over to the new build? I have redirects.csv from the old site",
+    "launched an hour ago and the www version shows a certificate warning, and I'm not sure the old urls redirect. verify what's actually live and tell me how to roll back if needed",
+    "need a go-live checklist and a short note for the client for tomorrow's domain switch, new domain becomes main and the old one just redirects"
+  ],
+  "should_not_trigger": [
+    "update the A record for example.com in the registrar to the new IP",
+    "set up SPF and DKIM for our new mail provider",
+    "crawl the old site and build me a list of every url it has",
+    "what is DNS propagation and how long does it take?",
+    "check our live site's core web vitals on the homepage and product pages"
+  ]
+}

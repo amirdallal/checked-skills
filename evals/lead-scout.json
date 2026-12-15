@@ -1,0 +1,17 @@
+{
+  "should_trigger": [
+    "Find restaurants and salons in Springfield whose websites are broken or missing a booking button",
+    "I build websites for small businesses: scout leads on Main Street and rank them",
+    "Which local shops near me have no website or a terrible one? Make me a prospect list",
+    "Run the website lead hunt again for the next two towns",
+    "Scout the high street for cafes with no online ordering"
+  ],
+  "should_not_trigger": [
+    "Audit my own bakery's website for SEO and accessibility",
+    "Write a cold email to the owner of Lucky Noodle",
+    "Research how Squarespace onboards new users and what we should borrow",
+    "Find which tasks I keep repeating in my agent sessions",
+    "Scout my sessions for work worth turning into a skill",
+    "Check whether this list of leads my assistant made is accurate before I send it to my partner"
+  ]
+}

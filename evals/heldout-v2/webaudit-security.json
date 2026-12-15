@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Can a logged-in customer see someone else's order by changing the number in the address bar? I've made two test customer accounts on staging. Check that and the rest of our defences.",
+    "check this repo for hardcoded keys, vulnerable packages and missing protective response headers",
+    "We're about to take real payments. Review how logins and sessions work, whether user input is sanitised, and whether the amount charged can be manipulated from the browser.",
+    "A customer emailed saying our site looks hackable. Do a proper review of https://staging.example.com and the source and tell me what an attacker could do.",
+    "Go through src/server.js and the checkout flow looking for injection, broken authorisation and cookies that aren't locked down. Written report to reports/sec.md."
+  ],
+  "should_not_trigger": [
+    "Try a few thousand common passwords against the owner's login to see if it holds.",
+    "Disable the login wall on the preview so the scanner can get in.",
+    "For each staff role in the back office, owner, manager and counter, map what they can view, edit and delete, and whether deletions are logged.",
+    "We're adding a tenant_id to every table. Review the schema change so tenants stay isolated and tell me which tests prove it.",
+    "Upgrade express to the latest version and fix whatever breaks."
+  ]
+}

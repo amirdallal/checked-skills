@@ -1,0 +1,19 @@
+{
+  "should_trigger": [
+    "Here's a job posting for a senior PM role and my resume, can you tailor it for me?",
+    "Update my CV for this data engineer position and write a cover letter",
+    "I'm switching from teaching to UX research, here's the JD and my CV, how do I make this application work?",
+    "Write a cover letter for this teaching job using my CV attached",
+    "check out this job post, how well do I fit and can you rework my resume around it",
+    "Pass mir meinen Lebenslauf an diese Stellenanzeige an und schreib ein Anschreiben"
+  ],
+  "should_not_trigger": [
+    "Write a proposal for a client who wants a new website, using my rates",
+    "Write an Upwork bid for this logo design gig",
+    "Write a job post for a junior bookkeeper we're hiring",
+    "Screen these 40 applicants against our job description and rank them",
+    "Build me a resume from scratch, I've never had one",
+    "Rewrite my LinkedIn About section",
+    "Give me likely interview questions for a product manager interview tomorrow"
+  ]
+}

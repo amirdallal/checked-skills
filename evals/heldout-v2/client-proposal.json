@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The bakery owner wants a written offer for adding gift cards to the shop. My business details are in profile.md and what she asked for is in notes/client-notes.txt. Draft it for me to send.",
+    "need a quote for Example Co - 3 landing pages and a contact form, I reckon 6 hours per page and 4 for the form. rates are in my profile",
+    "We agreed the scope with the bakery on yesterday's call: wholesale ordering page, delivery slots, invoice emails. Turn that into an SOW I can have them sign.",
+    "The bakery project wraps up Friday. Write the document I give the owner explaining how to update products, where everything lives and who to call when something breaks.",
+    "Acme Dental sent me an RFP for a new booking site, it's in ~/Downloads/acme-rfp.pdf. Put together my response in my usual house style."
+  ],
+  "should_not_trigger": [
+    "Email the finished quote to the bakery owner now and cc her accountant.",
+    "What should I charge per hour for web work in my area? Pick a fair rate for me and tell me what tax to add.",
+    "Tailor my CV for the senior frontend role at Example Co, the post is pasted below.",
+    "Find me twenty cafes and bakeries around Northfield with broken ordering pages so I have someone to pitch.",
+    "Add a section to the README explaining how to run the shop locally."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "I build websites for small shops. Go through the hairdressers and nail salons in Millbrook and Eastgate and tell me which ones have sites that don't let you book, best prospects first.",
+    "find me local restaurants in Harborview whose menu or ordering page is broken on a phone. want a ranked list, don't reach out to any of them",
+    "I need new clients. Cover the high street in Oakfield, any kind of independent shop, and build me a tracker of the ones whose website is letting them down. Skip chains. Stop at 20 good ones.",
+    "Which yoga and pilates studios around Riverside have a website where you can't actually find the class timetable or sign up? Rank them by how good a prospect they'd be for me.",
+    "Prospecting run: plumbers, electricians and locksmiths in the three towns nearest me. Check each one's site does what a customer needs and list the weakest as potential customers."
+  ],
+  "should_not_trigger": [
+    "Write a cold email to each of the 30 bakeries on my prospect list offering a free site review.",
+    "Look up who owns Acme Hair Studio and get me her mobile number and personal email.",
+    "Study how Example Bookings handles onboarding and pricing and tell me what we should borrow for our product.",
+    "Run every check you have on the bakery's live shop and give me a single prioritised report.",
+    "Fill in the contact form on each salon's website with my pitch."
+  ]
+}

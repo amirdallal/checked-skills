@@ -1,0 +1,18 @@
+{
+  "should_trigger": [
+    "Is our checkout solid? Test it end to end on staging",
+    "What happens to an order if the payment fails or the customer closes the tab?",
+    "Can two people buy the last item at the same time on our shop?",
+    "Check our subscription renewals and cancellations handle failures",
+    "Walk the Shopify purchase flow and tell me where we lose sales"
+  ],
+  "should_not_trigger": [
+    "Does our product page copy sell the benefits well enough?",
+    "Is the payment webhook vulnerable to forged requests? Just the security side",
+    "Can the warehouse role see customer card details in the admin?",
+    "Our product pages load slowly on mobile",
+    "Write product descriptions for our new teas",
+    "Will the shop survive 20,000 visitors arriving after Friday's email?",
+    "Visitors browse but don't buy. Is our homepage message clear enough?"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The new bakery shop is approved. Take me through going live on examplebakery.example step by step, including what to do if it goes wrong.",
+    "what DNS records do I need to enter at the registrar to switch the domain over to the new site? client controls DNS, mail must keep working",
+    "We launch Thursday. The preview is currently hidden from search engines and we have a redirects.csv from the old site. Plan and run the switch with me.",
+    "The owner also has a second domain and wants it to forward to the main one when the site goes public. Handle that as part of the cutover.",
+    "We flipped the domain an hour ago. Confirm certificates, old links and the sitemap are all right, and tell me how to back out if not."
+  ],
+  "should_not_trigger": [
+    "Log into the registrar and change the nameservers for me, the password is in the client notes.",
+    "Mail is bouncing. Fix the MX and SPF records on the bakery's domain.",
+    "List every URL on the bakery's old website and map each to its new page.",
+    "How fast does the live home page load on a phone, and what's dragging it down?",
+    "Deploy the latest commit to the preview environment."
+  ]
+}

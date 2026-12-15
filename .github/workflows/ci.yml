@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Public repos never use self-hosted runners.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The full history, so validate.py can compare each changed skill's version with the base branch.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # No rsvg-convert here: with it, readme-check also demands the two PNGs byte for byte, and they are not
+      # committed yet (they are rendered at the publish gate). readme-check still compares the SVGs and text.
+      - name: README follows the standard
+        run: python scripts/readme_check.py
+
+      # The private blocklist never lives in a public repo: names and hosts are scanned by scrub export before
+      # every publish. In public CI, scrub checks for secrets only.
+      - name: No secrets in the tree
+        run: PYTHONDONTWRITEBYTECODE=1 python scripts/scrub.py check . --secrets-only --allow .scrub-allow
+
+      - name: Every skill meets the contract, and the catalog is current
+        run: python tools/validate.py
+
+      - name: Every changed skill has a new version
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tools/validate.py --base "origin/$BASE_REF"
+
+      - name: Generated files are current (CATALOG.md, marketplace, skill pages, shared copies)
+        run: python tools/build_catalog.py --check
+
+      - name: Project tests
+        working-directory: tests
+        run: python -m unittest -v

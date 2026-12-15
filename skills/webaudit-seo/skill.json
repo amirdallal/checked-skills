@@ -1,0 +1,32 @@
+{
+  "name": "webaudit-seo",
+  "purpose": "Audits what search engines receive: crawling, indexing signals, metadata, structured data, sitemaps, links.",
+  "category": "audit",
+  "suite": "webaudit",
+  "role": "member",
+  "inputs": [
+    {"name": "site", "kind": "text", "required": true, "description": "The production URL."},
+    {"name": "profile", "kind": "profile", "required": false, "description": "Markets, audience, competitors and goals, in the shared webaudit field names.", "template": "assets/profile.md"},
+    {"name": "search_console", "kind": "file", "required": false, "description": "Exports or screenshots from the site's search console."},
+    {"name": "code", "kind": "text", "required": false, "description": "Path to the source, to point findings at templates."},
+    {"name": "output_path", "kind": "text", "required": false, "description": "A file to write the report to."}
+  ],
+  "never": [
+    "Promises or predicts a ranking, traffic number or position.",
+    "Crawls the whole site at speed or ignores robots rules; it samples each page type.",
+    "Recommends tactics search engines publish as spam (hidden text, doorway pages, fake reviews, link schemes).",
+    "Edits, commits or pushes code, or changes CMS or search console settings.",
+    "Sends, posts or publishes the report anywhere."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

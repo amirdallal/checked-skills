@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use checked-skills in your work, please cite it as below."
+type: software
+title: checked-skills
+abstract: >-
+  23 agent skills for audits, research, writing and engineering, each with a contract CI checks: inputs, limits,
+  provenance and evals.
+authors:
+  - given-names: Amir
+    family-names: Dallal
+repository-code: "https://github.com/amirdallal/checked-skills"
+url: "https://github.com/amirdallal/checked-skills"
+license: MIT
+keywords:
+  - agent-skills
+  - claude-code
+  - skills
+  - evals

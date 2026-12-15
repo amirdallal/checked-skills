@@ -1,0 +1,4 @@
+# make_signature.py leaves this behind when rsvg-convert is missing; CI renders the PNGs.
+.github/_social.svg
+__pycache__/
+*.pyc

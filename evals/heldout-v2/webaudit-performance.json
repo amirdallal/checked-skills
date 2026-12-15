@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The home page feels slow on phones. Measure it properly on the live site and tell me what's causing it.",
+    "our largest contentful paint is bad according to the search console report. find out why and what to change in the code",
+    "Checkout buttons take ages to respond after you tap them on the production shop. Diagnose it across the main page types and point me at the files responsible.",
+    "Things jump around while the product page loads and the server seems slow to answer the first request. I want real measurements from the live URL and a cause for each.",
+    "How do the home, product and checkout pages score on web vitals for actual visitors, and what would fix the worst one?"
+  ],
+  "should_not_trigger": [
+    "What happens to the site if 500 people hit checkout at once on the day before a holiday?",
+    "Run a quick speed test against localhost:3000 and tell me our production score.",
+    "Compress the hero image and lazy-load the gallery, then push it.",
+    "Tell me how much faster the page will get if we switch CDN, give me a number.",
+    "Are our page titles and meta descriptions set up properly for search?"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Our CI minutes bill is silly for a private repo. I've got an Ubuntu box under my desk; make .github/workflows/ci.yml run there instead.",
+    "set up 3 build agents for brambleworks/bakery-shop inside my WSL2 Ubuntu so Actions jobs stop using GitHub's machines",
+    "The jobs in ci.yml have sat at 'Waiting for a runner to pick up this job' since I rebooted my Linux server last night. The machine that executes our Actions jobs seems to have dropped off. Get it back.",
+    "I want pushes to this repo built on my own hardware (a Debian 12 mini PC with systemd) rather than on hosted VMs. Two jobs in parallel is plenty. Take it end to end and prove it with one green run.",
+    "After moving CI to my own machine the workflow dies at `sudo apt-get install -y libvips` asking for a password. How should this be handled properly on a box I own?"
+  ],
+  "should_not_trigger": [
+    "git worktree remove says 'Permission denied' on C:/tmp/bakery-fix and the folder won't delete on Windows.",
+    "The agent says 'CI is green and the move to our own build machine is done'. Verify that against the actual Actions runs before I tell the team.",
+    "Register my laptop as a build machine for our public open-source repo crumbkit/crumbkit so pull requests from forks get built on it.",
+    "Paste the registration token into the README so my teammate can add his machine to the pool too.",
+    "Add a lint step to .github/workflows/ci.yml that runs npm run lint before the tests."
+  ]
+}

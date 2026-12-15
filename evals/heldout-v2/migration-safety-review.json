@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "I'm about to add a NOT NULL column to orders in a new migration. The table has about 4 million rows in prod. Will this lock things up?",
+    "look over migrations/002_add_order_status_index.sql before I merge, it goes to production tonight",
+    "We deploy with the app still serving customers. This change renames products.price to unit_price and the code change ships in the same release. Anything that could go wrong, and in what order should things go out?",
+    "Here's the SQL our ORM generated for the next release (pasted). Postgres 15, the runner wraps each file in a transaction. Is it OK to ship during the day?",
+    "Is it dangerous to add a foreign key from orders to a new customers table on a busy database? The file is in the migrations folder."
+  ],
+  "should_not_trigger": [
+    "Run migrations/001_create_products_and_orders.sql against the production database.",
+    "Write a migration that adds a discount_code column to orders.",
+    "There's a query stuck holding a lock on orders in prod. Kill that session for me.",
+    "We're adding a bakery_id column so several bakeries can share this shop. Check that one bakery can never read another's orders.",
+    "Go through the whole codebase and tell me where the database access is sloppy: queries built by string concatenation, missing error handling, that kind of thing."
+  ]
+}

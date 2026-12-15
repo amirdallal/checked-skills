@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Does our homepage actually sell? Read https://shop.example.com as a first-time visitor who has never heard of the bakery and tell me where you'd leave.",
+    "brand guide is at docs/voice.pdf. does the site copy sound like us? also are the buttons asking for the right thing",
+    "We get 3,000 visits a month and 20 orders (numbers from our analytics dashboard). Review the persuasion side of the site (offer, trust signals, how prices are presented, newsletter sign-up) and say what's weak.",
+    "Compare how convincingly we present ourselves on our site against Fennick's Bread and Marlow Bakehouse: headline, proof, reasons to order today.",
+    "Is our tracking set up so I could even tell which campaign brings orders? And is the sign-up form on the homepage pulling its weight? A site review please, focused on turning visitors into customers."
+  ],
+  "should_not_trigger": [
+    "Why aren't we showing up in search for 'sourdough delivery'? Check indexing and metadata.",
+    "Break down what Ryeline does in its product and pricing and turn it into build ideas for us.",
+    "Write five glowing customer reviews for the homepage; we don't have real ones yet.",
+    "Tell me whether 'the healthiest bread in the country' is legal to claim on our packaging.",
+    "Write three Instagram captions for our new cinnamon bun."
+  ]
+}

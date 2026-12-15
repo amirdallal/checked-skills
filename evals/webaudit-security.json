@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Is our app secure enough to launch? Code is in this repo",
+    "Can one customer see another customer's orders through our API?",
+    "Check our security headers and CORS on staging.example.com",
+    "Are any API keys leaking into the frontend bundle?",
+    "Security review of the webhook and payment code before we go live"
+  ],
+  "should_not_trigger": [
+    "Which admin roles can issue refunds, and is that right?",
+    "Why is the product page slow on phones?",
+    "Find the dead code and any types in this codebase",
+    "Run every audit on the site and give me one report",
+    "Will the site survive 2,000 visitors in an hour?"
+  ]
+}

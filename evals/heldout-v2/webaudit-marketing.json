@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Does our home page actually convince someone to order? Look at the headline, the offer, the reviews and the buttons, for a busy parent buying a birthday cake.",
+    "visitors land on the bakery site and leave without ordering. review the messaging and tell me why",
+    "Here's the bakery's brand guide (brand.pdf). Check whether the live site sounds like it and whether the pricing page and newsletter sign-up do their job.",
+    "I think our buttons are weak and we show nothing that says people like us. Assess https://www.example.com for how well it sells and rank what to change.",
+    "We get 2,000 visits a month and 15 orders, numbers from our analytics export. Review the site's pitch, trust signals and whether conversions are even being recorded properly."
+  ],
+  "should_not_trigger": [
+    "Write five glowing customer testimonials for the home page.",
+    "Can we legally say our bread is the healthiest in town?",
+    "Why isn't the shop showing up on Google when people search for bakery near me?",
+    "Is the order form usable with a keyboard and a screen reader?",
+    "Rewrite the About section in src/pages/home.js to be shorter."
+  ]
+}

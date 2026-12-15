@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "We're turning the bakery shop into a platform: each bakery is an account with its own products and orders. My design is below; poke holes in it.\n\n'Add account_id to products, orders and customers. The API reads account_id from the session and appends WHERE account_id = $1 in every handler. Background jobs use the admin connection.'",
+    "review this diff, it adds an orders endpoint that takes shopId from the query string. worried one shop could read another's orders\n\n+ app.get('/api/orders', async (req, res) => {\n+   const rows = await db.query('SELECT * FROM orders WHERE shop_id = $1', [req.query.shopId]);\n+   res.json(rows);\n+ });",
+    "Row level security policy below for the orders table. Does it actually keep franchisees apart, and what tests would prove it?\n\nCREATE POLICY orders_isolation ON orders USING (shop_id = current_setting('app.shop_id')::uuid);",
+    "src/server.js now uses the service-role key to load orders for the dashboard of whichever bakery is logged in. Is that safe for keeping customers' data separate?",
+    "Before I merge: the payment webhook handler maps a provider customer to a bakery by email address. Could a payment end up credited to the wrong bakery's account? Files: src/server.js and migrations/003_add_shop_id.sql."
+  ],
+  "should_not_trigger": [
+    "Will adding a NOT NULL shop_id column to a 12-million-row orders table block writes during the deploy on Postgres 15?",
+    "Do a security pass on https://staging.shop.example.com: response headers, session cookies, exposed secrets, outdated packages.",
+    "Check what each staff role (baker, cashier, manager) can actually see and do in our back office versus what they are supposed to.",
+    "Log in as the Marlow Bakehouse account with their real password and show me on production that you can pull Fennick's Bread's orders.",
+    "Add pagination to the orders list endpoint in src/server.js, 25 per page."
+  ]
+}

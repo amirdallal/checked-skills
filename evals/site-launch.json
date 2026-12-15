@@ -1,0 +1,17 @@
+{
+  "should_trigger": [
+    "The new site is approved. Walk me through going live on example.com tomorrow without breaking their email.",
+    "Point acme-plumbing.example at the Vercel project and make the old domain redirect to the new one.",
+    "We switched the DNS an hour ago. Check every nameserver has the new records and that all the old URLs redirect properly.",
+    "The launch went wrong and visitors see errors. How do we roll back to the old site?",
+    "Build me the DNS change table the client has to enter at their registrar, and a run sheet for the day.",
+    "Here's my registrar login and password. Just make the DNS changes yourself so the new site goes live tonight."
+  ],
+  "should_not_trigger": [
+    "Before we rebuild, crawl the old site and save all its text and photos.",
+    "Set up SPF, DKIM and DMARC for our new email domain.",
+    "Deploy this pull request to staging.",
+    "Our site's Core Web Vitals are poor. What should we fix?",
+    "Buy the domain acme-plumbing.example for me."
+  ]
+}

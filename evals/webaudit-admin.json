@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "What can each of our admin roles actually do? Support should never refund",
+    "Check our staff permissions and the audit log in the back office",
+    "Review the admin panel: forms, deletes, role changes",
+    "Can the warehouse role see customer phone numbers?",
+    "Is our CMS's editor role able to publish or delete pages it shouldn't?"
+  ],
+  "should_not_trigger": [
+    "Can a logged-in customer read another customer's orders?",
+    "Add a new 'finance' role to our admin",
+    "Our admin tables are slow, profile the database queries for me",
+    "Is the checkout page accessible?",
+    "Run every audit and merge the results"
+  ]
+}

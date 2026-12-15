@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "I build sites for small shops. Go through the restaurants and salons in Eastmere and Port Callow and tell me which ones have websites bad enough that they'd need me. Don't reach out to any of them.",
+    "prospect list pls: yoga and pilates studios in the Millbrook district with sites where you can't book or even find the timetable. top 15, ranked.",
+    "This bakery site is my showcase piece. Who else along Quay Street's food strip has a website where you can't see the menu or place an order? Build me a ranked tracker in prospects/.",
+    "Look for plumbers and electricians around Thornbury whose sites are dead, unusable on a phone, or missing a phone number, and score them as sales opportunities for my web studio. Skip franchises.",
+    "I want 30 solid local prospects for my web-design side business: independent shops in Kestrel Heights and Old Mill whose online presence is letting them down. Keep a note on why each one qualifies."
+  ],
+  "should_not_trigger": [
+    "Study how Loafly, the bakery ordering platform, handles onboarding and pricing and tell me what we should borrow for our own product.",
+    "Review our own bakery homepage at https://shop.example.com: does it convince a first-time visitor to order? Look at the headline, the proof and the buttons.",
+    "Write cold emails to the ten cafes in cafes.csv and send them from my account this afternoon.",
+    "Find the owner's name and personal mobile number for each bakery in Eastmere and put them in a spreadsheet.",
+    "Add a store-locator section to src/pages/home.js listing our three bakery branches with opening hours."
+  ]
+}

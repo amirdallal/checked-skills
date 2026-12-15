@@ -1,0 +1,46 @@
+{
+  "name": "site-launch",
+  "purpose": "Run a website's go-live as gated steps: indexing, redirects, a DNS table the user enters, read-only proof, rollback",
+  "category": "web",
+  "inputs": [
+    {"name": "launch profile", "kind": "profile", "required": true, "template": "assets/launch-profile.example.md", "description": "Domains, scenario, host and project, how the preview is kept out of search, who controls DNS, where mail is handled"},
+    {"name": "redirect map", "kind": "file", "required": false, "description": "redirects.csv: one row per old URL (site-harvest writes one)"},
+    {"name": "site source", "kind": "file", "required": false, "description": "The new site's repository, to find what switches indexing and where redirects live"}
+  ],
+  "never": [
+    "Changes DNS records, nameservers or registrar settings; it writes the table and the user enters it.",
+    "Changes hosting settings, deploys, attaches domains or issues certificates without the user's go for that gate.",
+    "Touches mail records (MX, SPF, DKIM, DMARC) on any domain.",
+    "Enters a password, security code or token anywhere.",
+    "Sends, posts or publishes the run sheet or the go-live messages; it drafts them.",
+    "Calls a gate green that it did not verify; an unverified step is listed as owed."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "First written by the pack's author in his private site toolkit (commit 65a0b4c, 2026-10-13); rewritten host-neutral for this pack. Web search on its most distinctive sentence, 2026-12-14: no match.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.3",
+  "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-15",
+      "notes": "check_live.py: the sitemap must parse as a non-empty urlset or sitemap index, and every URL in it (and in each listed sitemap) must be on the main host; before, malformed XML or a preview URL after the first passed. A DOCTYPE or entity is refused in any encoding, a non-http(s) URL fails, and a sitemap over the 2 MB read cap is checked as far as it was read, with a warning. The robots meta is read as parsed HTML (spaces around =, not inside a comment). A 410 row reached through a temporary redirect fails."
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-15",
+      "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "notes": "First release: any host (Vercel worked in full), check_live.py proves every redirects.csv row, DNS checked on every nameserver."
+    }
+  ]
+}

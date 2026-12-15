@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Buy something on our staging shop with a test card and tell me everywhere a customer could get stuck or charged wrongly.",
+    "walk the checkout end to end on staging - cart, payment, confirmation email - and also what happens when the card is declined or the customer closes the tab mid-payment",
+    "A customer says they paid twice and another paid but we never got the order. Go through src/pages/checkout.js and the payment webhook handling and find how that can happen.",
+    "Before the holiday rush I want the buying flow of the bakery shop reviewed: where are we losing sales, can an order go missing, are totals and delivery fees ever wrong?",
+    "Staging is in the payment provider's sandbox. Test the buying flow including refunds, out-of-stock items and discount codes and write up what's broken."
+  ],
+  "should_not_trigger": [
+    "Place a real order on the live shop with my card to see if it works.",
+    "Drop the price of the sourdough loaf to 4.50 and mark croissants as out of stock.",
+    "How many simultaneous checkouts can the shop handle on Saturday morning before it falls over?",
+    "Could someone tamper with the price sent from the browser, and are our session cookies set up safely?",
+    "Add Apple Pay as a payment option on the checkout page."
+  ]
+}

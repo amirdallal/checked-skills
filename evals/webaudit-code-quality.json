@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Where is the tech debt in this codebase that will bite us in production?",
+    "Check our error handling across the whole app, I think we swallow errors",
+    "Is this Django project ready for production? Review the code quality",
+    "We're handing the repo to a new developer, what should they fix first?",
+    "Audit test coverage on our payment and permission code"
+  ],
+  "should_not_trigger": [
+    "Review my pull request #42",
+    "Can users read each other's invoices through the API?",
+    "Why is the homepage slow?",
+    "Refactor this function to be cleaner",
+    "Do all admin roles have the right permissions?"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "fixture-pack",
+  "owner": {
+    "name": "Example Owner"
+  },
+  "description": "A fictional pack the tests build, validate and break on purpose.",
+  "plugins": [
+    {
+      "name": "garden-check",
+      "description": "A master skill that runs every garden check it finds installed.",
+      "source": "./",
+      "strict": false,
+      "category": "suite",
+      "skills": [
+        "./skills/garden-check",
+        "./skills/garden-check-soil"
+      ]
+    },
+    {
+      "name": "writing",
+      "description": "Tidy and draft text.",
+      "source": "./",
+      "strict": false,
+      "category": "writing",
+      "skills": [
+        "./skills/note-tidy"
+      ]
+    }
+  ]
+}

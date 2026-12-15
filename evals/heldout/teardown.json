@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "what can we learn from Acme for our app?",
+    "do a deep study of Acme's onboarding, pricing and AI features and give me a prioritized list of what we should build, with sources. our product is a scheduling tool for clinics, code is in my repo",
+    "a competitor just raised a big round and everyone says their product is great. I want to understand what they do well and which of those things we're actually missing",
+    "research Acme for inspiration and rank the ideas for our roadmap",
+    "is Acme's developer platform better than ours? look into it properly and turn it into roadmap items, checking our code before saying we lack something"
+  ],
+  "should_not_trigger": [
+    "sign up for a trial of Acme and connect it to our stripe account so we can see how it works",
+    "copy Acme's pricing page layout and text into our site",
+    "who is the CEO of Acme?",
+    "find local gyms with weak websites I could sell a redesign to",
+    "review whether our own homepage message and calls to action persuade our audience"
+  ]
+}

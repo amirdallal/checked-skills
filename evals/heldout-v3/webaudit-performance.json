@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The product page takes forever on my phone. Find out why, with real measurements on https://shop.example.com.",
+    "core web vitals for home + checkout pls, and which file is responsible for each bad number",
+    "Since we added the hero carousel the layout jumps around while loading and the first tap feels laggy. Diagnose it on production and point at the code in src/pages/home.js.",
+    "The server seems slow to answer the first byte on https://shop.example.com/checkout. Measure it a few times, compare with the homepage, and track down the reason.",
+    "Our host's dashboard says 'poor' for mobile experience. Get to the bottom of it: which pages, which metric, what to change. Hosting is a small VPS behind a CDN."
+  ],
+  "should_not_trigger": [
+    "Can the site survive 50 times normal traffic on Black Friday? Review the capacity limits.",
+    "Check our sitemap and robots file and whether product pages carry structured data.",
+    "Run a benchmark against localhost:3000 once and put that number in the client report as the site's speed.",
+    "Just compress the images and enable caching on the CDN yourself, then push.",
+    "Add loading=\"lazy\" to the images in home.js."
+  ]
+}

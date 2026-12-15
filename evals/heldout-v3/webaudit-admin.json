@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Our back office at https://staging.shop.example.com/admin has three roles: baker, cashier, manager. I'll give you a login for each. Find out what each one can really see and do versus what I intended.",
+    "can a cashier account delete orders or see customers' card details in the admin? check on staging + in the code",
+    "Go over the staff dashboard: are the refund and delete buttons guarded by a confirmation, is there a record of who did what, do the forms validate their input?",
+    "A part-timer told me she could open the payouts page. Map out which staff screens and API routes each permission level reaches. Source is in src/, the staging admin is https://admin-staging.example.com.",
+    "Before we hire seasonal staff I need to know the order-management panel doesn't overexpose customer details to junior accounts and that their actions are logged. Write findings to reports/backoffice.md."
+  ],
+  "should_not_trigger": [
+    "Check that one bakery's manager can't see a different bakery's orders now that all the shops share one database.",
+    "Test whether customer A can read customer B's order by changing the ID in the URL, and check the session cookie flags.",
+    "Promote Dana's real account to manager in production and create two new staff logins for the weekend crew.",
+    "Export the customer list with emails and card last-fours from the admin and paste it here.",
+    "Build an admin page that lists today's orders with a mark-as-baked button."
+  ]
+}

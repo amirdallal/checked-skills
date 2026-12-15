@@ -1,0 +1,18 @@
+{
+  "name": "checked-skills",
+  "repository": "amirdallal/checked-skills",
+  "owner": "Amir Dallal",
+  "description": "Agent skills that each pass one contract: what they need, what they never do, checked in CI.",
+  "license": "MIT",
+  "categories": {
+    "audit": {"title": "Audits", "description": "Check a website or codebase against a standard and report what to fix, in order."},
+    "research": {"title": "Research", "description": "Gather, weigh and cite evidence about a company, a market or a claim."},
+    "writing": {"title": "Writing", "description": "Draft documents a person sends under their own name, from facts they supply."},
+    "career": {"title": "Career", "description": "Prepare job applications and the material around them."},
+    "engineering": {"title": "Engineering", "description": "Review database, tenancy and CI changes before they reach production, and recover when tooling breaks."},
+    "web": {"title": "Web delivery", "description": "Move a client website safely: capture the old site, then cut over the new one."}
+  },
+  "suites": {
+    "webaudit": {"title": "Web audit", "description": "Nine website audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and a master that merges them into one ranked report.", "version": "1.0.0"}
+  }
+}

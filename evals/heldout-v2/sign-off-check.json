@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The contractor's report says all 12 tickets are done and deployed. Before I pay the invoice, check that against the repo and the live site.",
+    "is this actually finished? agent summary pasted below says the checkout fix landed and tests pass",
+    "I'm about to approve this plan to move the shop to a new payment provider. Pressure-test it and give me a straight yes, no or not yet.",
+    "Reality check on this memo before I take it to the bakery owner: it claims page load halved and abandoned carts dropped. The CI runs and the analytics export are where you can look.",
+    "Here's the handover summary from last night's session. Accepting it is hard to undo, so go through each claim and tell me which ones hold up."
+  ],
+  "should_not_trigger": [
+    "The summary says the checkout fix is done but the test fails. Fix the test so it's actually done.",
+    "Looks good to me, go ahead and merge the PR and deploy.",
+    "Review migrations/003_drop_legacy_columns.sql for anything that could take the shop down when it runs.",
+    "Read through src/ and report where the code is fragile: untyped data, missing tests, errors that vanish.",
+    "Summarise what changed in the last ten commits."
+  ]
+}

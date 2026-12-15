@@ -1,0 +1,17 @@
+{
+  "should_trigger": [
+    "Does our homepage actually explain what we do? Be harsh",
+    "Review our site copy against our brand voice and tell me what's off",
+    "Why aren't visitors booking calls? Look at our CTAs and proof",
+    "How does our positioning compare with these three competitors' sites?",
+    "Check whether our purchase and sign-up events are tracked properly"
+  ],
+  "should_not_trigger": [
+    "Are our title tags and structured data correct?",
+    "Write a new homepage for us",
+    "Does checkout handle a declined card?",
+    "Draft a newsletter announcing our spring range",
+    "Is our contrast high enough for WCAG?",
+    "Customers say the payment step errors out. Test the checkout"
+  ]
+}

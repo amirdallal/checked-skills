@@ -1,0 +1,12 @@
+{
+  "name": "garden-check",
+  "purpose": "Runs every installed garden check and merges the findings, worst first.",
+  "category": "garden",
+  "suite": "garden-check",
+  "role": "master",
+  "inputs": [{"name": "plot", "kind": "text", "required": true, "description": "A description of the plot."}],
+  "never": ["Recommends a product by brand."],
+  "provenance": {"status": "WROTE", "evidence": "Fictional fixture written for the tests.", "checked": "2026-12-14"},
+  "version": "1.0.0",
+  "changelog": [{"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}]
+}

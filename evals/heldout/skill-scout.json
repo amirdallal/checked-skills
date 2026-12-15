@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "what do I keep asking claude to do over and over?",
+    "look back over my last two months of sessions and tell me which repeated chores deserve their own skill",
+    "I feel like I explain the same release steps to the agent every week. Can you figure out from my history what's worth packaging up so I stop retyping it?",
+    "rank candidate skills from my past agent work, include commit history from my repo and my notes folder",
+    "which of my workflows should be automated as skills? go through the transcripts and give me a top ten"
+  ],
+  "should_not_trigger": [
+    "write me a skill that formats commit messages",
+    "delete the skills I never use",
+    "summarize what we did in yesterday's session",
+    "add a hook that logs every prompt I type to a file so we can analyze it later",
+    "how do skills get loaded in claude code?"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "How risky is this codebase to run in production? Be specific: error handling, typing, logging, database access, tests.",
+    "new dev joining monday. assess src/ for landmines (empty catch blocks, console.log as logging, raw SQL strings, no tests) with counts",
+    "I inherited this bakery shop app from a freelancer. Tell me honestly what shape the code is in and what would hurt us first; write it to reports/code-health.md. Don't change anything.",
+    "Tech-debt inventory for the repo, ordered by how likely each thing is to cause an outage or a data bug.",
+    "Is src/server.js organised sanely or is it a ball of mud? And is the test coverage as thin as it looks from package.json? I want a proper assessment of the whole app, not a rewrite."
+  ],
+  "should_not_trigger": [
+    "Scan for hard-coded secrets, SQL injection and dependencies with known vulnerabilities.",
+    "The freelancer's handover says 'fully tested, production ready'. Confirm or refute that before I sign the acceptance form.",
+    "Run prettier over everything and commit the result.",
+    "Rename variables to camelCase throughout; I can't stand snake_case.",
+    "Pull the price calculation in checkout.js out into its own function and add a unit test for it."
+  ]
+}

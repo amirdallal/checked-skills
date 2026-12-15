@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Is this migration safe to run on prod? It adds a NOT NULL column to our orders table, about 30M rows.",
+    "Review 0042_add_index_on_events.sql before I merge, we run Postgres 15 with rolling deploys",
+    "This Alembic migration worked fine locally but I'm nervous about the users table in production, can you check it?",
+    "Will ALTER TABLE invoices ALTER COLUMN amount TYPE numeric(12,2) lock the table?",
+    "Our deploy hung for 10 minutes on a migration that just renamed a column. What went wrong and how should it have been written?"
+  ],
+  "should_not_trigger": [
+    "Write me a migration that creates a projects table with an owner_id foreign key",
+    "Does this RLS policy stop tenant A from reading tenant B's invoices?",
+    "Why is this SELECT with three joins slow? Here is the EXPLAIN ANALYZE output.",
+    "Review this pull request for bugs, it touches the checkout controller",
+    "How do I set up a GitHub Actions job that runs our migrations against a test database?"
+  ]
+}

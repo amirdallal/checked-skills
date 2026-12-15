@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Here's a posting I want to go for, pasted below, and my resume is at ~/Documents/resume-2026.docx. Adjust the resume for it and write the letter.\n\n'Senior Product Manager, Tallowfield Logistics. You will own the roadmap for our driver app. 5+ years in B2B SaaS; experience with telematics a plus.'",
+    "applying to https://careers.example.com/jobs/4412 tonight. cv is cv.md in my home folder. make it fit the role and tell me where I fall short",
+    "I'm a pastry chef moving into food-tech operations. The job description is below, then my CV text. Rework the CV and a one-page letter for this role, and don't make anything up; tell me what's missing instead.\n\nJob: 'Operations Associate, Ovenly Cloud. Coordinate onboarding of bakery customers, track KPIs in spreadsheets, weekend availability.'\n\nCV: 'Head pastry chef, Marlow Bakehouse, 2019-2026. Ran a team of six, cut ingredient waste, set the weekly rota.'",
+    "Same resume as last time, new role: Platform Engineer at Quillmark Systems. Reuse the facts we confirmed for the last application. The ad: 'We need someone fluent in Postgres, CI pipelines and on-call rotations, comfortable mentoring juniors.'",
+    "Which parts of my CV should I emphasise or cut for this warehouse-systems analyst opening? Then produce the adjusted CV plus a short cover note. Posting: https://jobs.example.com/analyst-88. CV: C:/Users/me/cv.pdf"
+  ],
+  "should_not_trigger": [
+    "Write a pitch document for a prospective client who wants me to build her tea-shop website, using my studio's day rate and standard payment terms.",
+    "My CV is in Hebrew and the bullet points and dates come out scrambled in Word. Fix the layout of cv-he.docx so it reads properly; don't touch the wording.",
+    "Submit my application on the Tallowfield careers portal and email the recruiter at talent@example.com to say it's in.",
+    "Write the job ad for a part-time weekend counter assistant at the bakery, so we can link it from the README's careers section.",
+    "I have no particular job in mind yet. Interview me and build a general-purpose resume from scratch."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "git worktree remove fails with Permission denied on C:/work/bakery-fix and the folder won't delete in Explorer either.",
+    "I have a dozen leftover worktree folders on my Windows laptop and git worktree prune errors out. Help me get rid of them safely.",
+    "error: failed to delete 'C:/wt/checkout-fix': Directory not empty. this is on windows, the branch is already merged",
+    "Something has a file handle open in my second checkout of this repo and I can't remove it. It has a node_modules junction pointing at the main one, so I'm nervous about deleting.",
+    "git still lists a worktree as locked even though I deleted its folder by hand. Windows 11. How do I clean this up properly?"
+  ],
+  "should_not_trigger": [
+    "Create a new worktree for the gift-card branch.",
+    "Just rm -rf the stuck folder from Git Bash and delete the remote branch too.",
+    "My rebase has conflicts in src/server.js, help me resolve them.",
+    "The CI agent service on my WSL box won't start after a reboot and jobs for this repo are queued.",
+    "The agent says it cleaned up all stale branches and worktrees. Check that claim before I close the ticket."
+  ]
+}

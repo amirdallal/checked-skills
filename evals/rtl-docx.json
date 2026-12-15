@@ -1,0 +1,22 @@
+{
+  "should_trigger": [
+    "Write this quote as a Word document in Hebrew, it goes to a client in Tel Aviv",
+    "The Arabic docx I generated with python-docx is left-aligned and the bold title isn't bold. Fix it",
+    "Make this existing .docx right-to-left, it's in Persian",
+    "In my Hebrew Word file the email address jumps to the wrong end of the line",
+    "Create an Urdu letter as a .docx with a table of prices",
+    "Check this Hebrew docx before I send it, is the direction right everywhere?",
+    "My docx-js output has RTL text but AlignmentType.RIGHT puts it on the left"
+  ],
+  "should_not_trigger": [
+    "Translate this English paragraph into Hebrew",
+    "Make my website support right-to-left Arabic layout with CSS",
+    "Create a Word document in English with a table of contents",
+    "Convert this Hebrew PDF to text",
+    "Write a cover letter for a job application",
+    "Set up a Hebrew keyboard layout on Windows",
+    "Build a Hebrew PowerPoint deck for the board meeting",
+    "Make an Arabic Excel sheet of this month's expenses",
+    "Fix the right-to-left text in my Google Doc"
+  ]
+}

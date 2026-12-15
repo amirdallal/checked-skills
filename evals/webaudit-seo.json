@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Will Google find our new product pages? Check tea.example.com",
+    "Check our meta titles, canonicals and schema markup",
+    "Why are half our pages excluded from the index?",
+    "Review our sitemap and robots.txt before launch",
+    "Are our hreflang tags right for the French and German sites?"
+  ],
+  "should_not_trigger": [
+    "Rewrite our homepage headline so it converts better",
+    "Our LCP is 4 seconds, what is causing it?",
+    "Write five blog posts about green tea for SEO",
+    "Is the site usable with a screen reader?",
+    "Audit the whole site, every area"
+  ]
+}

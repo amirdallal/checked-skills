@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "why is our site so slow on phones?",
+    "measure core web vitals on the homepage, a product page and checkout at example.com and tell me what's causing the bad ones",
+    "our LCP went from 2s to 5s after the redesign. source is in my repo, find which change did it",
+    "search console is flagging 'poor urls' for page experience and my boss wants to know what to fix first",
+    "is example.com fast enough? check the main page types properly, not just one run"
+  ],
+  "should_not_trigger": [
+    "compress all the images in /public and convert them to webp",
+    "will the site hold up if 10,000 people hit it at launch?",
+    "what counts as a good INP score?",
+    "turn on caching in our CDN settings",
+    "check our pages for missing meta descriptions and broken canonical tags"
+  ]
+}

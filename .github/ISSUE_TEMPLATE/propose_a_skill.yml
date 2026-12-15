@@ -1,0 +1,51 @@
+name: Propose a skill
+description: Suggest a skill for the pack, before anyone writes it.
+labels: [skill-proposal]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Lowercase letters, digits and hyphens, at most 64 characters. For a suite member, `<suite>-<member>`.
+      placeholder: invoice-check
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What it does, in one line
+      description: At most 120 characters. This becomes `purpose` in skill.json and the catalog row.
+    validations:
+      required: true
+  - type: textarea
+    id: triggers
+    attributes:
+      label: Three requests that should pick it, and three nearby ones that should not
+      description: In a user's own words. These become `evals/<name>.json`.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: What it needs
+      description: Inputs the user supplies (text, a file, or a profile such as a stack or a business description).
+  - type: textarea
+    id: never
+    attributes:
+      label: What it never does
+      description: At least one limit, said plainly (for example, "sends or publishes anything").
+    validations:
+      required: true
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Who wrote it
+      options:
+        - I wrote it myself
+        - I adapted it from a source with a licence that allows it (link it below)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source and licence, if adapted

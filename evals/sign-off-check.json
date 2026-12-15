@@ -1,0 +1,20 @@
+{
+  "should_trigger": [
+    "The agent says all 14 tickets in the batch are done and deployed. Before I approve, can you check that's actually true?",
+    "Here's the migration plan the team wrote. Review it before I sign off on starting next week.",
+    "Is this recommendation to switch vendors actually supported by the numbers in the appendix? I have to approve it today.",
+    "Reality check this status report: 'search is 40% faster and no regressions'. Did we really ship that?",
+    "Before I say yes to this proposal, check its claims against the benchmarks it cites, and tell me which objections actually matter."
+  ],
+  "should_not_trigger": [
+    "Review this pull request diff for bugs and style issues.",
+    "Research how a competitor handles onboarding and give me ranked ideas for our product.",
+    "Find local restaurants with bad websites I could pitch my design services to.",
+    "Look through my past agent sessions and tell me which repeated tasks should become skills.",
+    "Write a project plan for migrating our database next quarter.",
+    "Fix the failing tests in the batch so I can merge it.",
+    "Check this PR before I approve it.",
+    "Design the architecture for our new billing service.",
+    "Rank the ideas in this competitor teardown memo for our roadmap."
+  ]
+}

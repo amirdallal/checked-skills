@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Regenerate everything that comes from the skills' metadata.
+
+  python tools/build_catalog.py           write CATALOG.md, .claude-plugin/marketplace.json, docs/skills/*.md
+                                          and each suite skill's references/_shared/ copies
+  python tools/build_catalog.py --check   write nothing; exit 1 if any of those files is out of date
+
+Standard library only. tools/validate.py runs the same --check as part of the contract.
+"""
+import argparse, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from skillpack import generate, model  # noqa: E402
+
+
+def run(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--root", default=".", help="the pack's root folder (default: .)")
+    ap.add_argument("--check", action="store_true", help="report stale files instead of writing them")
+    a = ap.parse_args(argv)
+    pack = model.load(Path(a.root))
+    if a.check:
+        stale = generate.stale(pack)
+        for rel, why in stale:
+            print(f"{rel}: {why}")
+        print(f"build_catalog: {len(stale)} stale file(s)" if stale else "build_catalog: up to date",
+              file=sys.stderr if stale else sys.stdout)
+        return 1 if stale else 0
+    for p in pack.problems:
+        print(f"build_catalog: skipping a skill that does not load: {p[0]}: {p[1]}", file=sys.stderr)
+    changed = generate.write(pack)
+    for line in changed:
+        print(line)
+    print(f"build_catalog: {len(changed)} file(s) changed, {len(pack.skills)} skills")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(run())

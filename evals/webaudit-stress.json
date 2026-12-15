@@ -1,0 +1,17 @@
+{
+  "should_trigger": [
+    "Will the shop survive the launch email to 20,000 people on Friday?",
+    "Load test our staging site and tell me where it breaks",
+    "What happens to orders if the payment provider goes down?",
+    "Are we going to run out of database connections at peak?",
+    "Will a 10,000-row order export time out on our hosting plan while customers are shopping?"
+  ],
+  "should_not_trigger": [
+    "Why does the product page take 4 seconds to show its photo?",
+    "Find the empty catch blocks and any types in the repo",
+    "Is our webhook signature check correct?",
+    "Set up autoscaling on our hosting account",
+    "Give me one report covering every audit area",
+    "Can two customers buy the last item in stock at the same time?"
+  ]
+}

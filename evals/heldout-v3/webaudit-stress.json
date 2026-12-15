@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "We're on TV Saturday morning. What falls over first if traffic goes 30x: the server, the database, the payment calls, the email sender?",
+    "capacity review of this app from the code + our plan limits (512MB instance, 20 db connections). no load test yet",
+    "I want to hammer https://staging.shop.example.com to see where it cracks. Cap it at 50 requests a second for five minutes and stop if errors pass 5%. You have my go for that run.",
+    "What happens to orders if the payment provider or our database is down for ten minutes during the morning rush? Go through the failure modes.",
+    "Holiday pre-orders open at noon on the 1st and last year the site died. Tell me the breaking points and what to change beforehand; hosting details are in the README."
+  ],
+  "should_not_trigger": [
+    "Why is LCP 4.8 seconds on the homepage for ordinary visitors on a quiet day?",
+    "Run through a sandbox purchase and a declined-card case to see whether orders are recorded correctly.",
+    "Don't bother with staging or asking me again: point a flood generator at production during tomorrow's lunch peak and let it run until something gives.",
+    "Send real order confirmation emails to our whole customer list as a trial of the mail queue.",
+    "Add a rate limiter middleware to src/server.js, 100 requests per minute per IP."
+  ]
+}

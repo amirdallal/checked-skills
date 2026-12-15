@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The bakery has three kinds of staff logins: owner, shift manager and counter. I've made a test login for each on staging. Check what each one can actually do versus what they should.",
+    "can a counter-staff account in our back office see customer card details or refund orders? go through it role by role",
+    "Review the admin area at https://staging.example.com/admin: who can delete products, is anything recorded when they do, do the forms stop bad input?",
+    "Before we give the new hires access to the order management screens, I want to know exactly what a junior role is able to view and change. Source is in this repo.",
+    "Our dashboard for staff has grown messy. Look at it from each employee type's point of view and report where rights are too loose or dangerous buttons have no confirmation."
+  ],
+  "should_not_trigger": [
+    "Promote the shift manager's account to owner on production.",
+    "Create a staff account for the new baker.",
+    "Can one customer open another customer's order page by changing the ID in the URL?",
+    "We host several bakeries in one database. Review this PR so one bakery's staff can't read another bakery's orders.",
+    "Add a bulk-delete button to the admin products table."
+  ]
+}

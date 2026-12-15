@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "make a Word doc of this Hebrew letter",
+    "my arabic contract.docx has the punctuation and the english product names jumping to the wrong side of the line, can you fix it",
+    "I need a .docx price list in Persian with the model numbers in Latin letters and prices in digits, everything should line up on the right properly",
+    "why do the brackets and numbers come out backwards when I generate an Urdu document with python-docx? here's my script, please sort it out",
+    "turn the text below into a word file for our Tel Aviv office, it's mixed Hebrew and English with a table"
+  ],
+  "should_not_trigger": [
+    "translate this English letter into Arabic",
+    "make a Word document of this English meeting summary with a table of action items",
+    "add dir=rtl support to our React app's layout for Hebrew users",
+    "convert this Hebrew PDF into a searchable PDF with OCR",
+    "what unicode character is the right-to-left mark?"
+  ]
+}

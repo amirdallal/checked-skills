@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Before we rebuild acmeplumbing.example, can you pull every page's text and all the photos off their current site?",
+    "Crawl the old WordPress site and give me a list of every URL so we can work out the redirects.",
+    "The client's Wix site goes away next month. Save everything it says, verbatim, and grab the images at full size.",
+    "Did the new build actually keep the old site's copy? Compare the new repo against what the old site said.",
+    "I've got a wget mirror of the old site in a folder. Turn it into a page inventory and a redirect map."
+  ],
+  "should_not_trigger": [
+    "We're going live tomorrow: walk me through switching the domain's DNS to the new host without breaking email.",
+    "Audit our live site's SEO and tell me what to fix first.",
+    "Scrape competitor prices from these five shops every morning.",
+    "Write fresh About-page copy for a family plumbing business.",
+    "Check this site for WCAG accessibility problems."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Create a Word document with this Hebrew letter to the bakery's flour supplier. Text below.",
+    "The Arabic contract I generated with python-docx comes out with everything stuck to the left and the punctuation at the wrong end of each line. File is contract.docx, please fix.",
+    "need a docx of the bakery menu in Persian, prices in numbers and the product names in English mixed in",
+    "My Urdu report has English brand names and phone numbers in the middle of sentences and Word shuffles them into the wrong order. Can you sort out report.docx?",
+    "Write a script that produces the Hebrew version of our invoice as a .docx, with the table columns running the correct way."
+  ],
+  "should_not_trigger": [
+    "Translate the home page copy in src/pages/home.js into Arabic.",
+    "Add right-to-left support to the checkout page CSS so the Hebrew storefront lays out correctly.",
+    "Go through invoice.docx and change all the Western digits to Arabic-Indic numerals.",
+    "Adapt my CV to this product manager post and write a cover letter for it.",
+    "Write a proposal for the bakery owner for the redesign, from my business profile and the client notes."
+  ]
+}

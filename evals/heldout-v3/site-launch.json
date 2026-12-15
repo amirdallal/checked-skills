@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "The new bakery site is approved. Walk me through putting it on shop.example.com this weekend. I control the registrar; mail stays where it is.",
+    "go-live day. preview is still noindex. what do I flip, in what order, and how do I undo it if orders break",
+    "I have redirects.csv with 140 old paths. The old domain oldbakery.example.com should forward to the new one after the switch. Work that into the plan and verify each path once it's switched.",
+    "Write the hour-by-hour sheet for Saturday's switchover that I can hand the bakery owner, plus the 'we're live' email to her staff. Drafts only.",
+    "DNS for www.example.com was changed an hour ago as part of our cutover. Confirm from the outside that every nameserver agrees, the certificate is valid and the sitemap is reachable, and tell me what's still owed."
+  ],
+  "should_not_trigger": [
+    "Scrape the client's existing website and give me an inventory of every page and image before we start the rebuild.",
+    "The homepage feels slow on phones since the release. Measure the real loading metrics on https://shop.example.com and find the cause.",
+    "Log in to my registrar with the password I'll give you and change the nameservers yourself.",
+    "Update our MX and SPF records so order emails come from the new mail provider.",
+    "Add a /health route to src/server.js that returns 200 and the git SHA."
+  ]
+}

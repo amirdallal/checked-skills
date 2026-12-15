@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Make me a Word file with this Hebrew letter to our supplier. The last one I made had the full stops on the wrong side and the phone number flipped.\n\n'שלום רב, מצורפת הזמנה מספר 4471 לתאריך 12/01/2027. לשאלות: 03-555-0142.'",
+    "menu-ar.docx is our Arabic menu and the English product names inside the Arabic lines jump to the wrong place. Repair it.",
+    "Need a one-page Persian notice for the shop door as .docx, with the opening hours 8:00-17:00 and our email orders@example.com inside the sentence.\n\n'مشتریان گرامی، نانوایی در روزهای جمعه تعطیل است.'",
+    "create an Urdu version of the allergen sheet as a Word document, table included, columns should start from the right-hand side",
+    "I generate invoices with python-docx and the Hebrew ones come out hugging the left margin with the brackets reversed. What do I need to set so Word lays these paragraphs out properly?\n\np = doc.add_paragraph('חשבונית (מס) 2291')\np.alignment = WD_ALIGN_PARAGRAPH.RIGHT"
+  ],
+  "should_not_trigger": [
+    "Rework resume.docx for the bilingual support role advertised at https://jobs.example.com/support-221 and tell me what experience I'm missing.",
+    "Draft a quote in English for the Nasser family's bakery website from my rate card, ready to paste into my letterhead.",
+    "Translate this into Arabic for me, plain text in chat is fine: 'Fresh bread every morning from 7.'",
+    "In price-list.txt, convert all the Western digits to Eastern Arabic numerals and make up descriptions for the items that have none.",
+    "Add dir=\"rtl\" support to src/pages/home.js so the Hebrew version of the homepage flips its layout."
+  ]
+}

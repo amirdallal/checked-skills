@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Give the bakery shop a full health check before launch, everything you can check, and one report with what to fix first.",
+    "audit https://shop.example.com top to bottom and write the combined findings to reports/audit.md",
+    "The client wants to know the overall state of their site. Run the security, speed and search checks together and give me a single prioritised list.",
+    "We take over maintenance of this shop next month. I want one ranked write-up covering code, checkout, accessibility and whatever else matters, with a plan for fixing things.",
+    "Not sure which reviews this site needs. Look at the repo and the live URL, propose which ones to run, then run them and consolidate."
+  ],
+  "should_not_trigger": [
+    "Just check whether logged-in customers can see each other's orders, nothing else.",
+    "Measure the Core Web Vitals on the home and checkout pages.",
+    "Fix everything the last audit report flagged and push it.",
+    "Turn off the password protection on the preview so you can crawl it.",
+    "Post the audit report to the client's Slack channel."
+  ]
+}

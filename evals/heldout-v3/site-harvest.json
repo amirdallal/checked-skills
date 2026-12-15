@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Mrs Okafor's shop has had the same website since 2014 (https://www.oldbakery.example.com) and she has no backups of it. I'm rebuilding it in this repo. Without touching hers, make me a complete record of what's up there now, wording and pictures included, so I can work from that instead of asking her to retype it all.",
+    "client gave me a WordPress export (wp-export.xml) and a zip of uploads from her old site. pull out the pages, wording and pictures so I can rebuild from them",
+    "Did our new build lose anything? Compare what the old site at https://old.example.com says against src/pages and list the copy that went missing.",
+    "I saved the old site with a downloader into C:/tmp/old-site-copy. No internet needed: list the pages, extract the exact wording per page and map each old path to where it should point on the new site.",
+    "I need a note to the previous web host asking for the site files and the domain transfer code, and I need to know everything that currently lives at https://www.thecrustyloaf.example.com before they switch it off. Draft the note; I'll send it."
+  ],
+  "should_not_trigger": [
+    "We're switching the domain to the new site on Thursday. Give me the DNS records to enter and a checklist with a way back.",
+    "Check what search engines get from https://shop.example.com: titles, canonical tags, sitemap, structured data.",
+    "Log into the old site's WordPress admin with the client's password and export the customer list.",
+    "Copy the old site's analytics snippet, chat widget and newsletter subscriber emails straight into the new pages.",
+    "Write a small fetch helper in src/server.js that pulls today's specials from https://api.example.com/specials."
+  ]
+}

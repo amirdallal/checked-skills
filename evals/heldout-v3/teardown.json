@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Crumbcart is the ordering tool every bakery near us uses. Figure out what they do better than our shop app and give me a prioritised list of what to build, with sources.",
+    "what can we learn from Knead HQ's checkout and loyalty flow? compare to ours in src/pages/checkout.js",
+    "Competitor deep-dive: Flourstack (flourstack.example.com). Pricing, onboarding, integrations. I want build priorities out of it, not a book report, and check our code before saying we lack something.",
+    "I've got a trial login for Bakeboard that I created myself. Look around read-only and tell me which of their daily-workflow ideas are worth adopting for our product, ordered by effort against payoff.",
+    "An investor asked why we don't have subscriptions like Doughmatic does. Research how they do it and what it would mean for us, and cite everything."
+  ],
+  "should_not_trigger": [
+    "List independent bakeries in Wrenfield with outdated websites that might buy our shop app.",
+    "Judge our homepage messaging against our brand guide and tell me whether the pricing section persuades.",
+    "Sign up for a Crumbcart trial with my email address and accept their terms.",
+    "Copy Flourstack's pricing page text and icons into our home.js.",
+    "Add a loyalty-points field to the orders table and show the balance at checkout."
+  ]
+}

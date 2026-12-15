@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "Our CI minutes ran out again. I have a spare Ubuntu box under my desk. Make the workflow in .github/workflows/ci.yml run there instead.",
+    "set up my WSL Ubuntu so GitHub Actions for this private repo run on it, two jobs at a time",
+    "I don't want to pay for hosted Actions any more. Can the checks for acme/bakery-shop run on my own machine and survive a reboot?",
+    "The build agent on my Linux server shows offline in the repo settings and jobs sit queued forever. Get it back.",
+    "Move CI off GitHub's machines onto the mini PC in the office. It should start by itself as a background service under a locked-down account."
+  ],
+  "should_not_trigger": [
+    "Register a runner on my machine for our public open-source repo so contributors' pull requests build faster.",
+    "The test job in ci.yml fails on the lint step. Fix the workflow.",
+    "Add a caching step for node_modules to the CI workflow.",
+    "git worktree remove says the directory is in use and I can't delete it on Windows.",
+    "Before I approve it: the agent says CI is green and the deploy went out. Verify that claim."
+  ]
+}

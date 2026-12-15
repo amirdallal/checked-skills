@@ -1,0 +1,16 @@
+{
+  "should_trigger": [
+    "My contractor says the checkout rewrite is 'done, tested and deployed'. Before I pay the final invoice, find out whether that's true. The repo is here and the live site is https://shop.example.com.",
+    "plan below to move order storage from Postgres to a hosted document DB. I have to say yes or no tomorrow. Is it sound?\n\n'Step 1: dual-write for one week. Step 2: backfill. Step 3: cut reads over. Risk: low.'",
+    "An agent ran overnight and reported: '14 PRs merged, all checks passing, homepage 40% faster.' I don't believe the summary. Go confirm each of those.",
+    "I'm about to say yes to docs/hosting-recommendation.md (switch hosts to save money). It's a one-year contract, so hard to reverse. Give me a single go or no-go with reasons.",
+    "Reality check please: README.md says the app 'supports refunds and partial shipments'. Does it, going by what's in src/?"
+  ],
+  "should_not_trigger": [
+    "Look over this statement for lock problems before deploy: ALTER TABLE orders ALTER COLUMN total TYPE numeric(12,2);",
+    "Go through the codebase and tell me where errors are swallowed, where tests are missing and what else is risky for production.",
+    "The pull request looks fine to me. Approve it, merge it, then deploy.",
+    "Tests in the checkout flow are failing; fix them so we can call this finished.",
+    "Summarise notes/client-notes.txt into five bullet points."
+  ]
+}
