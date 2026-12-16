@@ -5,7 +5,9 @@
   "use strict";
   var controls = document.querySelector("[data-controls]");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  // A suite frame is a box of cards inside its category: hidden with its last matching card, like a category.
   var sections = Array.prototype.slice.call(document.querySelectorAll(".cat"));
+  var suites = Array.prototype.slice.call(document.querySelectorAll(".suite-group"));
   var input = document.getElementById("q");
   var count = document.getElementById("count");
   var empty = document.querySelector(".empty");
@@ -51,6 +53,7 @@
       if (ok) shown += 1;
     });
     var filtered = state.q || state.cat || state.below;
+    suites.forEach(function (g) { g.hidden = !g.querySelector(".card:not([hidden])"); });
     sections.forEach(function (s) {
       var n = s.querySelectorAll(".card:not([hidden])").length, badge = s.querySelector(".n");
       var total = badge.getAttribute("data-total");
@@ -116,7 +119,26 @@
     });
   });
 
+  // On a phone the categories scroll sideways (style.css): fade the side that has more, and keep the focused or
+  // pressed button in view. Smooth only when the reader has not asked for reduced motion.
+  var row = document.querySelector(".chips");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function edges() {
+    var more = [];
+    if (row.scrollLeft > 2) more.push("start");
+    if (row.scrollLeft + row.clientWidth < row.scrollWidth - 2) more.push("end");
+    row.setAttribute("data-more", more.join(" "));
+  }
+  row.addEventListener("scroll", edges, { passive: true });
+  window.addEventListener("resize", edges);
+  row.addEventListener("focusin", function (ev) {
+    if (row.scrollWidth > row.clientWidth && ev.target.scrollIntoView) {
+      ev.target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: still ? "auto" : "smooth" });
+    }
+  });
+
   controls.hidden = false;
+  edges();
   var start = window.URLSearchParams ? new URLSearchParams(window.location.search).get("q") : null;
   if (start) { input.value = start; state.q = start.trim(); }
   apply();

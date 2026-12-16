@@ -92,6 +92,15 @@ def cards(pack, skills):
     return out
 
 
+def suite_label(title, cards):
+    """The words a suite's frame is named with, on the map and on the page alike."""
+    masters = sum(c["master"] for c in cards)
+    if masters == 1:
+        n = len(cards) - 1
+        return f"{title} suite · 1 master + {n} member{'' if n == 1 else 's'}, each also works alone"
+    return f"{title} suite · {len(cards)} skills, each works alone"
+
+
 def legend(pack):
     res, note = measurement(pack)
     if not res:
