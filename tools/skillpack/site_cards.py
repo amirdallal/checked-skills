@@ -89,8 +89,9 @@ def group(sid, members):
     if not sid:
         return grid
     label = md.suite_label(members[0]["suite_title"], members)
-    return [f'<div class="suite-group" role="group" aria-labelledby="suite-{e(sid)}" data-suite="{e(sid)}">',
-            f'<p class="suite-label" id="suite-{e(sid)}">{e(label)}</p>', *grid, "</div>"]
+    hid = f'suite-{e(members[0]["category"])}-{e(sid)}'  # unique even if a suite ever spans two categories
+    return [f'<div class="suite-group" role="group" aria-labelledby="{hid}" data-suite="{e(sid)}">',
+            f'<p class="suite-label" id="{hid}">{e(label)}</p>', *grid, "</div>"]
 
 
 def sections(d):

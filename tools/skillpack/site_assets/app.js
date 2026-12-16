@@ -5,9 +5,9 @@
   "use strict";
   var controls = document.querySelector("[data-controls]");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
-  // A suite frame is a box of cards inside its category: hidden with its last matching card, like a category.
+  // A suite frame, or a plain grid, inside a category: hidden with its last matching card, like a category.
   var sections = Array.prototype.slice.call(document.querySelectorAll(".cat"));
-  var suites = Array.prototype.slice.call(document.querySelectorAll(".suite-group"));
+  var suites = Array.prototype.slice.call(document.querySelectorAll(".suite-group, .cat > .grid"));
   var input = document.getElementById("q");
   var count = document.getElementById("count");
   var empty = document.querySelector(".empty");
@@ -17,7 +17,10 @@
   var text = {};
 
   // Search text per card: from skills.json when it loads, else from the card itself.
-  cards.forEach(function (c) { text[c.id] = c.textContent.toLowerCase(); });
+  cards.forEach(function (c) {
+    var frame = c.closest && c.closest(".suite-group");  // a member's card no longer names its suite: its frame does
+    text[c.id] = (c.textContent + (frame ? " " + frame.querySelector(".suite-label").textContent : "")).toLowerCase();
+  });
   if (window.fetch) {
     fetch("skills.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
@@ -72,6 +75,7 @@
       state.cat = b.getAttribute("data-cat");
       catButtons.forEach(function (x) { press(x, x === b); });
       apply();
+      reveal(b);  // a tap does not focus a button in every browser
     });
   });
   belowButton.addEventListener("click", function () {
@@ -131,11 +135,12 @@
   }
   row.addEventListener("scroll", edges, { passive: true });
   window.addEventListener("resize", edges);
-  row.addEventListener("focusin", function (ev) {
-    if (row.scrollWidth > row.clientWidth && ev.target.scrollIntoView) {
-      ev.target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: still ? "auto" : "smooth" });
+  function reveal(b) {
+    if (row.scrollWidth > row.clientWidth && b.scrollIntoView) {
+      b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: still ? "auto" : "smooth" });
     }
-  });
+  }
+  row.addEventListener("focusin", function (ev) { reveal(ev.target); });
 
   controls.hidden = false;
   edges();

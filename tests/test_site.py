@@ -131,8 +131,9 @@ class SkillsPage(PackCase):
         self.assertIn("<span>no v3 result</span>", self.card(html, "garden-check-soil"))
 
     def frames(self, html):
-        return re.findall(r'<div class="suite-group" role="group" aria-labelledby="suite-([^"]+)" data-suite="\1">\n'
-                          r'<p class="suite-label" id="suite-\1">([^<]*)</p>\n(.*?)\n</ul>\n</div>', html, re.S)
+        return re.findall(r'<div class="suite-group" role="group" aria-labelledby="suite-garden-([^"]+)" '
+                          r'data-suite="\1">\n<p class="suite-label" id="suite-garden-\1">([^<]*)</p>\n(.*?)\n</ul>\n'
+                          r'</div>', html, re.S)
 
     def test_a_suite_is_one_named_frame_with_its_master_first(self):
         self.edit_json("pack.json", lambda p: p["suites"]["garden-check"].update(title="Yard check"))
