@@ -1,10 +1,12 @@
 """Everything generated from the skills' metadata: CATALOG.md, PROVENANCE.md, the plugin marketplace, one page per
-skill, and the shared files copied into every skill of a suite. `expected()` returns {relative path: text}.
+skill, the shared files copied into every skill of a suite, and the skills map (map_readme.py: four SVGs, and the
+README block between its markers). `expected()` returns {relative path: text}.
 
 Only skills whose metadata has the right shape are generated from; the validator reports the others.
 """
 import json
 
+from . import map_readme
 from .model import SHARED, SHARED_DIR, SKILLS
 
 CATALOG = "CATALOG.md"
@@ -168,6 +170,7 @@ def expected(pack):
     files = {CATALOG: catalog(pack, skills), PROVENANCE: provenance(pack, skills), MARKETPLACE: marketplace(pack, skills)}
     files.update({f"{PAGES}/{s.name}.md": page(pack, s) for s in skills})
     files.update(shared_files(pack, skills))
+    files.update(map_readme.files(pack, skills))
     return files
 
 
@@ -190,7 +193,7 @@ def stale(pack):
         elif p.read_bytes().replace(b"\r\n", b"\n") != text.encode("utf-8"):
             problems.append((rel, "out of date"))
     problems += [(rel, "not expected") for rel in sorted(owned(pack) - set(exp))]
-    return problems
+    return problems + map_readme.problems(pack)
 
 
 def write(pack):
