@@ -127,6 +127,17 @@ h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; }
 .badge.warn { color: var(--warn); background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
 .badge.none { color: var(--muted); border-style: dashed; }
 .suite { margin: -4px 0 0; color: var(--suite); font-size: 13px; font-weight: 600; }
+/* A suite, as on the map: one tinted frame, named once, master first and full width. */
+.suite-group {
+  padding: 14px; border: 1.5px solid color-mix(in srgb, var(--suite) 40%, var(--line)); border-radius: 18px;
+  background: var(--group);
+}
+.cat > :is(.grid, .suite-group):not([hidden]) ~ :is(.grid, .suite-group) { margin-top: 16px; }
+.suite-label { margin: 0 0 12px 4px; color: var(--suite); font: 700 12px/1.4 var(--mono); letter-spacing: 0.12em; }
+.suite-label { text-transform: uppercase; }
+.suite-group .is-master { grid-column: 1 / -1; }
+.is-master .purpose { max-width: 80ch; }
+.is-master .cmd { max-width: 640px; }
 .purpose { margin: 0; }
 .below-note {
   margin: 0; padding: 8px 12px; border-left: 3px solid var(--warn); border-radius: 4px; background: var(--warn-bg);
@@ -168,6 +179,23 @@ h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; }
 @media (prefers-reduced-motion: no-preference) {
   .chip, .copy, .card { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
   html { scroll-behavior: smooth; }
+}
+/* Phones: the categories are one row that scrolls sideways, edge to edge; a fade says there is more (app.js sets
+   data-more to start, end or both from the scroll position). */
+@media (max-width: 599px) {
+  .chips {
+    flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; margin: -6px -20px; padding: 6px 20px;
+    scroll-snap-type: x proximity; scroll-padding-inline: 20px 48px; scrollbar-width: none;
+    overscroll-behavior-x: contain; --l: 0px; --r: 0px;
+    --fade: linear-gradient(to right, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+    -webkit-mask-image: var(--fade); mask-image: var(--fade);
+  }
+  .suite-group { padding: 10px; }
+  .suite-label { letter-spacing: 0.08em; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .chip { flex: none; scroll-snap-align: start; }
+  .chips[data-more~="end"] { --r: 48px; }
+  .chips[data-more~="start"] { --l: 20px; }
 }
 @media (min-width: 760px) {
   .top { padding: 56px 0 36px; }

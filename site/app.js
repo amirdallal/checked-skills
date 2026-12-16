@@ -5,7 +5,9 @@
   "use strict";
   var controls = document.querySelector("[data-controls]");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  // A suite frame, or a plain grid, inside a category: hidden with its last matching card, like a category.
   var sections = Array.prototype.slice.call(document.querySelectorAll(".cat"));
+  var suites = Array.prototype.slice.call(document.querySelectorAll(".suite-group, .cat > .grid"));
   var input = document.getElementById("q");
   var count = document.getElementById("count");
   var empty = document.querySelector(".empty");
@@ -15,7 +17,10 @@
   var text = {};
 
   // Search text per card: from skills.json when it loads, else from the card itself.
-  cards.forEach(function (c) { text[c.id] = c.textContent.toLowerCase(); });
+  cards.forEach(function (c) {
+    var frame = c.closest && c.closest(".suite-group");  // a member's card no longer names its suite: its frame does
+    text[c.id] = (c.textContent + (frame ? " " + frame.querySelector(".suite-label").textContent : "")).toLowerCase();
+  });
   if (window.fetch) {
     fetch("skills.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
@@ -51,6 +56,7 @@
       if (ok) shown += 1;
     });
     var filtered = state.q || state.cat || state.below;
+    suites.forEach(function (g) { g.hidden = !g.querySelector(".card:not([hidden])"); });
     sections.forEach(function (s) {
       var n = s.querySelectorAll(".card:not([hidden])").length, badge = s.querySelector(".n");
       var total = badge.getAttribute("data-total");
@@ -69,6 +75,7 @@
       state.cat = b.getAttribute("data-cat");
       catButtons.forEach(function (x) { press(x, x === b); });
       apply();
+      reveal(b);  // a tap does not focus a button in every browser
     });
   });
   belowButton.addEventListener("click", function () {
@@ -116,7 +123,27 @@
     });
   });
 
+  // On a phone the categories scroll sideways (style.css): fade the side that has more, and keep the focused or
+  // pressed button in view. Smooth only when the reader has not asked for reduced motion.
+  var row = document.querySelector(".chips");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function edges() {
+    var more = [];
+    if (row.scrollLeft > 2) more.push("start");
+    if (row.scrollLeft + row.clientWidth < row.scrollWidth - 2) more.push("end");
+    row.setAttribute("data-more", more.join(" "));
+  }
+  row.addEventListener("scroll", edges, { passive: true });
+  window.addEventListener("resize", edges);
+  function reveal(b) {
+    if (row.scrollWidth > row.clientWidth && b.scrollIntoView) {
+      b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: still ? "auto" : "smooth" });
+    }
+  }
+  row.addEventListener("focusin", function (ev) { reveal(ev.target); });
+
   controls.hidden = false;
+  edges();
   var start = window.URLSearchParams ? new URLSearchParams(window.location.search).get("q") : null;
   if (start) { input.value = start; state.q = start.trim(); }
   apply();

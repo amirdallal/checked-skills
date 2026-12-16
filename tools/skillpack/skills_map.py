@@ -187,9 +187,7 @@ def render(pack, skills, theme, narrow):
             # A suite reads as one group: a tinted frame around its master and members, named once at the top.
             top, ip = y, f["pad"] * 0.8
             fr = len(body)
-            masters = sum(c["master"] for c in cards)
-            label = (f"{stitle} suite · {masters} master + {len(cards) - masters} members, each also works alone"
-                     if masters == 1 else f"{stitle} suite · {len(cards)} skills, each works alone").upper()
+            label = md.suite_label(stitle, cards).upper()
             lines = md.wrap(label, f["label"] * 1.25, W - 2 * M - 2 * ip)
             y += ip
             for line in lines:

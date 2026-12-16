@@ -116,7 +116,7 @@ class SkillsPage(PackCase):
             self.assertIn(f"<span>{s['label']}</span>", self.card(html, s["name"]))
 
     def test_a_false_load_is_named_as_the_reason(self):
-        from skillpack.site import why_below
+        from skillpack.site_cards import why_below
         self.assertEqual(why_below({"loaded": 5, "of": 5, "false": 1, "not_of": 5}),
                          "Loaded for 1 of the 5 that should not, where the bar allows none.")
         self.assertEqual(why_below({"loaded": 2, "of": 5, "false": 0, "not_of": 5}),
@@ -129,6 +129,40 @@ class SkillsPage(PackCase):
         self.assertIn("Of 3 skills, 2 met their bar on the held-out trigger prompts. 1 has no result.", html)
         self.assertNotIn("All 3 skills met", html)
         self.assertIn("<span>no v3 result</span>", self.card(html, "garden-check-soil"))
+
+    def frames(self, html):
+        return re.findall(r'<div class="suite-group" role="group" aria-labelledby="suite-garden-([^"]+)" '
+                          r'data-suite="\1">\n<p class="suite-label" id="suite-garden-\1">([^<]*)</p>\n(.*?)\n</ul>\n'
+                          r'</div>', html, re.S)
+
+    def test_a_suite_is_one_named_frame_with_its_master_first(self):
+        self.edit_json("pack.json", lambda p: p["suites"]["garden-check"].update(title="Yard check"))
+        html, _ = self.built()
+        frames = self.frames(html)
+        self.assertEqual([(sid, label) for sid, label, _ in frames],
+                         [("garden-check", "Yard check suite · 1 master + 1 member, each also works alone")],
+                         "one frame per suite, named from pack.json and counted from the skills, as on the map")
+        inside = re.findall(r'<li class="([^"]*)" id="skill-([^"]+)"', frames[0][2])
+        self.assertEqual(inside, [("card is-master", "garden-check"), ("card", "garden-check-soil")],
+                         "every member is inside, the master first and marked to span the row")
+        self.assertNotIn("note-tidy", frames[0][2], "a skill outside the suite stays outside the frame")
+        self.assertIn("Suite master · runs the members", self.card(html, "garden-check"))
+        self.assertNotIn('class="suite"', self.card(html, "garden-check-soil"), "the frame already names a member")
+
+    def test_a_member_without_the_suite_field_leaves_the_frame(self):
+        self.edit_json("skills/garden-check-soil/skill.json", lambda m: (m.pop("suite"), m.pop("role")))
+        html, _ = self.built()
+        inside = re.findall(r'id="skill-([^"]+)"', self.frames(html)[0][2])
+        self.assertEqual(inside, ["garden-check"], "the frame holds what the suite data says, not a name list")
+        self.assertIn('id="skill-garden-check-soil"', html, "the skill is still on the page, outside the frame")
+
+    def test_a_pack_with_no_suite_renders_no_frame(self):
+        for name in ("garden-check", "garden-check-soil"):
+            self.edit_json(f"skills/{name}/skill.json", lambda m: (m.pop("suite"), m.pop("role")))
+        html, _ = self.built()
+        self.assertEqual(self.frames(html), [])
+        self.assertNotIn("suite-group", html)
+        self.assertNotIn("is-master", html)
 
     def test_skill_text_is_escaped(self):
         hostile = '<script>alert("x")</script> & `code`'
