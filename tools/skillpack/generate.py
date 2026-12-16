@@ -1,12 +1,13 @@
 """Everything generated from the skills' metadata: CATALOG.md, PROVENANCE.md, the plugin marketplace, one page per
 skill, the shared files copied into every skill of a suite, and the skills map (map_readme.py: four SVGs, and the
-README block between its markers). `expected()` returns {relative path: text}.
+README block between its markers), and the marketplace page in site/ (site.py). `expected()` returns
+{relative path: text}.
 
 Only skills whose metadata has the right shape are generated from; the validator reports the others.
 """
 import json
 
-from . import map_readme
+from . import map_readme, site
 from .model import SHARED, SHARED_DIR, SKILLS
 
 CATALOG = "CATALOG.md"
@@ -171,13 +172,14 @@ def expected(pack):
     files.update({f"{PAGES}/{s.name}.md": page(pack, s) for s in skills})
     files.update(shared_files(pack, skills))
     files.update(map_readme.files(pack, skills))
+    files.update(site.files(pack, skills))
     return files
 
 
 def owned(pack):
     """Every file on disk that only the build may write: the build removes the ones it no longer expects."""
     root, out = pack.root, set()
-    for base in [root / PAGES] + [s.path / "references" / SHARED_DIR for s in pack.skills]:
+    for base in [root / PAGES, root / site.OUT] + [s.path / "references" / SHARED_DIR for s in pack.skills]:
         if base.is_dir():
             out |= {p.relative_to(root).as_posix() for p in base.rglob("*") if p.is_file()}
     return out | {f for f in (CATALOG, PROVENANCE, MARKETPLACE) if (root / f).is_file()}
