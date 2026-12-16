@@ -193,7 +193,7 @@ def stale(pack):
         elif p.read_bytes().replace(b"\r\n", b"\n") != text.encode("utf-8"):
             problems.append((rel, "out of date"))
     problems += [(rel, "not expected") for rel in sorted(owned(pack) - set(exp))]
-    return problems
+    return problems + map_readme.problems(pack)
 
 
 def write(pack):

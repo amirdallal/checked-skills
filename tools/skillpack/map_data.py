@@ -10,7 +10,8 @@ from .run_store import RESULTS
 from .triggers import RECALL_MIN, catalog_hash
 
 HEADLINE = "heldout-v3"  # the held-out set the map reports: measured once, never tuned against
-ROW = re.compile(r"^\| `([^`]+)` \| (\d+)/(\d+) \(\d+%\) \| (\d+)/(\d+) \(\d+%\) \| (pass|FAIL|incomplete) \|$")
+CELL = r"(?:(\d+)/(\d+) \(\d+%\)|-)"  # triggers.pct: "n/m (p%)", or "-" when a side has no prompts
+ROW = re.compile(rf"^\| `([^`]+)` \| {CELL} \| {CELL} \| (pass|FAIL|incomplete) \|$")
 
 
 def results(pack):
@@ -24,13 +25,16 @@ def results(pack):
     head = re.search(rf"^## {re.escape(SET_TITLES[HEADLINE][0])}, `([^`]+)`\n", text, re.M)
     if not h or not head:
         return None
-    rows = {}
+    rows, table = {}, 0
     for line in text[head.end():].split("\n## ", 1)[0].splitlines():
+        table += line.startswith("| `")
         m = ROW.match(line)
         if m:
             name, hit, of, fal, nof, verdict = m.groups()
-            rows[name] = {"loaded": int(hit), "of": int(of), "false": int(fal), "not_of": int(nof),
-                          "met": verdict == "pass", "verdict": verdict}
+            rows[name] = {"loaded": int(hit or 0), "of": int(of or 0), "false": int(fal or 0),
+                          "not_of": int(nof or 0), "met": verdict == "pass", "verdict": verdict}
+    if table != len(rows):  # a row in a shape this parser does not know: show nothing rather than part of it
+        return {"model": head.group(1), "hash": h.group(1), "rows": {}, "unread": table - len(rows)}
     return {"model": head.group(1), "hash": h.group(1), "rows": rows}
 
 
@@ -40,6 +44,8 @@ def measurement(pack):
     res = results(pack)
     if res is None:
         return None, "No held-out v3 trigger results saved yet."
+    if res.get("unread"):
+        return None, f"{res['unread']} row(s) of the held-out v3 results could not be read: no result shown."
     if res["hash"] != catalog_hash(pack.skills):
         return None, "Descriptions changed since the last trigger measurement: no result shown until it is re-run."
     return res, ""
@@ -49,7 +55,7 @@ def result_label(r):
     """'met its bar 5/5' or 'below its bar 2/5', plus any false loads; None when the skill has no complete result."""
     if not r or r["verdict"] == "incomplete":
         return None
-    text = f"{'met' if r['met'] else 'below'} its bar {r['loaded']}/{r['of']}"
+    text = f"{'met' if r['met'] else 'below'} its bar" + (f" {r['loaded']}/{r['of']}" if r["of"] else "")
     if r["false"]:
         text += f", {r['false']} false load{'s' if r['false'] > 1 else ''}"
     return text

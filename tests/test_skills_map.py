@@ -1,6 +1,6 @@
 """The skills map (four SVGs and the README block) is generated from skill.json and evals/RESULTS.md: deterministic,
 stale when either changes, and a skill below its bar is shown as below."""
-import sys, unittest
+import struct, sys, unittest, zlib
 
 from helpers import TOOLS, PackCase
 
@@ -31,6 +31,10 @@ class SkillsMap(PackCase):
         return catalog
 
     def test_map_is_generated_for_every_form(self):
+        for rel in SVGS:
+            self.path(rel).unlink()
+        self.assertEqual(self.build("--check")[0], 1)
+        self.build()
         for rel in SVGS:
             text = self.read(rel)
             self.assertTrue(text.startswith("<svg"), rel)
@@ -93,6 +97,45 @@ class SkillsMap(PackCase):
         text = self.read(SVGS[0])
         self.assertNotIn("ITS BAR", text)
         self.assertIn("Descriptions changed since the last trigger measurement", text)
+
+    def test_a_side_without_prompts_still_reads(self):
+        catalog = self.add_results()
+        self.replace("evals/RESULTS.md", "| `garden-check-soil` | 1/5 (20%) | 0/5 (0%) | FAIL |",
+                     "| `garden-check-soil` | 1/5 (20%) | - | FAIL |")
+        self.build()
+        self.assertIn("BELOW ITS BAR 1/5", self.read(SVGS[0]))
+        self.write("evals/RESULTS.md", results(catalog).replace("| 0/5 (0%) | pass |", "| 0 of 5 | pass |", 1))
+        self.build()
+        text = self.read(SVGS[0])
+        self.assertNotIn("ITS BAR", text, "a row the parser cannot read must not leave the others half shown")
+        self.assertIn("could not be read", text)
+
+    def test_broken_markers_are_stale(self):
+        self.write("README.md", "# fixture-pack\n\n<!-- skills-map:end -->\n<!-- skills-map:start -->\n")
+        code, out = self.build("--check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("skills-map markers must appear once each", out)
+        self.assertEqual(self.build()[0], 1)
+
+    def test_png_records_the_svg_it_came_from(self):
+        sys.path.insert(0, str(TOOLS))
+        from skillpack import map_readme
+        self.assertFalse(map_readme.png_current(self.root))
+        png = self.path(".github/skills-map-light.png")
+        ihdr = b"IHDR" + b"\0" * 13  # a stand-in for rsvg-convert's output: signature, IHDR, IEND
+        fake = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + ihdr + struct.pack(">I", zlib.crc32(ihdr)) \
+            + struct.pack(">I", 0) + b"IEND" + struct.pack(">I", zlib.crc32(b"IEND"))
+        png.write_bytes(map_readme.stamp(fake, map_readme.source_hash(self.root)))
+        self.assertTrue(map_readme.png_current(self.root))
+        self.edit_json("skills/note-tidy/skill.json", lambda m: m.update(purpose="Turns notes into a list of actions."))
+        self.build()
+        self.assertFalse(map_readme.png_current(self.root), "a changed map must leave the PNG marked stale")
+
+    def test_pack_without_a_repository_links_the_png_relatively(self):
+        self.edit_json("pack.json", lambda m: m.pop("repository"))
+        self.write("README.md", README)
+        self.build()
+        self.assertIn('<img src=".github/skills-map-light.png"', self.read("README.md"))
 
     def test_readme_block_carries_the_same_facts(self):
         self.add_results()

@@ -1,7 +1,10 @@
 """Where the skills map goes: the four SVGs in .github/, the README block between its markers (the picture and the
 same facts as a text table), and the PNG fallback, rendered only where rsvg-convert exists.
+
+The PNG records the SHA-256 of the SVG it was rendered from (a PNG tEXt chunk), so a build re-renders it whenever the
+SVG moved on, and `--check` warns about a stale one without failing: CI cannot render it.
 """
-import shutil, subprocess
+import hashlib, shutil, struct, subprocess, zlib
 from xml.sax.saxutils import escape
 
 from . import map_data as md
@@ -13,6 +16,11 @@ FILES = {("light", False): "skills-map-light.svg", ("dark", False): "skills-map-
 PNG = "skills-map-light.png"  # 2x raster of skills-map-light.svg, the <img> fallback
 README = "README.md"
 START, END = "<!-- skills-map:start", "<!-- skills-map:end -->"
+KEY = b"skills-map-source-sha256"
+
+
+def cell(text):
+    return escape(str(text)).replace("|", "\\|").replace("\n", " ")
 
 
 def table(pack, skills):
@@ -25,14 +33,15 @@ def table(pack, skills):
                 name = f"[`{c['name']}`](docs/skills/{c['name']}.md)"
                 if c["suite"]:
                     name += " (suite)" if c["master"] else f" (in `{c['suite']}`)"
-                purpose = c["purpose"].replace("|", "\\|")
-                lines.append(f"| {title if first else ''} | {name} | {purpose} | {c['label'] or 'no result'} |")
+                lines.append(f"| {cell(title) if first else ''} | {name} | {cell(c['purpose'])} | "
+                             f"{c['label'] or 'no result'} |")
                 first = False
     return lines
 
 
 def block(pack, skills):
-    raw = f"https://raw.githubusercontent.com/{pack.config.get('repository', '')}/main/{OUT}/{PNG}"
+    repo = str(pack.config.get("repository", ""))
+    img = f"https://raw.githubusercontent.com/{repo}/main/{OUT}/{PNG}" if repo else f"{OUT}/{PNG}"
     alt = escape(md.alt_text(pack, skills), {'"': "&quot;"})
     src = {k: f"{OUT}/{v}" for k, v in FILES.items()}
     return "\n".join([
@@ -43,7 +52,18 @@ def block(pack, skills):
         f'    <source media="(max-width: 700px)" srcset="{src["light", True]}">',
         f'    <source media="(prefers-color-scheme: dark)" srcset="{src["dark", False]}">',
         f'    <source media="(prefers-color-scheme: light)" srcset="{src["light", False]}">',
-        f'    <img src="{raw}" width="900" alt="{alt}">', "  </picture>", "</p>", "", *table(pack, skills), END])
+        f'    <img src="{img}" width="900" alt="{alt}">', "  </picture>", "</p>", "", *table(pack, skills), END])
+
+
+def markers(text):
+    """(start, end) of the map's block in README text, None when it has neither marker, or a problem message."""
+    a = text.find(START)
+    b = text.find(END, a + 1) if a >= 0 else -1
+    if a < 0 and END not in text:
+        return None
+    if a < 0 or b < 0 or text.count(START) > 1 or text.count(END) > 1:
+        return f"the skills-map markers must appear once each, start before end ({START} ... {END})"
+    return a, b
 
 
 def files(pack, skills):
@@ -52,22 +72,64 @@ def files(pack, skills):
     readme = pack.root / README
     if readme.is_file():
         text = readme.read_text(encoding="utf-8").replace("\r\n", "\n")
-        a, b = text.find(START), text.find(END)
-        if a >= 0 and b > a:
-            out[README] = text[:a] + block(pack, skills) + text[b + len(END):]
+        span = markers(text)
+        if isinstance(span, tuple):
+            out[README] = text[:span[0]] + block(pack, skills) + text[span[1] + len(END):]
     return out
 
 
+def problems(pack):
+    """(path, message) for a README whose markers are broken: generate.stale reports it, so --check goes red."""
+    readme = pack.root / README
+    span = markers(readme.read_text(encoding="utf-8")) if readme.is_file() else None
+    return [(README, span)] if isinstance(span, str) else []
+
+
 def shows_map(root):
-    """True when README.md has the map's markers: only then is the PNG fallback referenced, so only then rendered."""
+    """True when README.md has the map's block: only then is the PNG fallback referenced, so only then rendered."""
     readme = root / README
-    return readme.is_file() and START in readme.read_text(encoding="utf-8")
+    return readme.is_file() and isinstance(markers(readme.read_text(encoding="utf-8")), tuple)
+
+
+def source_hash(root):
+    svg = root / OUT / FILES["light", False]
+    return hashlib.sha256(svg.read_bytes()).hexdigest().encode() if svg.is_file() else None
+
+
+def png_source(path):
+    """The SVG hash recorded in the PNG, or None."""
+    data = path.read_bytes() if path.is_file() else b""
+    i = 8
+    while i + 8 <= len(data):
+        n, kind = struct.unpack(">I4s", data[i:i + 8])
+        if kind == b"tEXt" and data[i + 8:i + 8 + n].startswith(KEY + b"\0"):
+            return data[i + 8 + len(KEY) + 1:i + 8 + n]
+        i += 12 + n
+    return None
+
+
+def png_current(root):
+    return png_source(root / OUT / PNG) == source_hash(root)
 
 
 def render_png(root):
-    """Write the 2x PNG fallback from the light SVG with rsvg-convert. Returns a message; never fails a build."""
-    exe = shutil.which("rsvg-convert")
+    """Write the 2x PNG fallback from the light SVG with rsvg-convert, recording the SVG's hash in it. Returns a
+    message; never fails a build."""
+    exe, out = shutil.which("rsvg-convert"), root / OUT / PNG
     if not exe:
-        return f"skills map: rsvg-convert not found; {OUT}/{PNG} not re-rendered"
-    subprocess.run([exe, "-z", "2", "-o", str(root / OUT / PNG), str(root / OUT / FILES["light", False])], check=True)
+        return f"skills map: rsvg-convert not found; {OUT}/{PNG} is older than its SVG: render it where it exists"
+    try:
+        subprocess.run([exe, "-z", "2", "-o", str(out), str(root / OUT / FILES["light", False])], check=True,
+                       capture_output=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        return f"skills map: rsvg-convert failed ({e}); {OUT}/{PNG} not re-rendered"
+    out.write_bytes(stamp(out.read_bytes(), source_hash(root)))
     return f"wrote {OUT}/{PNG}"
+
+
+def stamp(png, sha):
+    """The PNG with a tEXt chunk recording the source SVG's hash, right after IHDR (8-byte signature + 25-byte
+    IHDR chunk)."""
+    body = KEY + b"\0" + sha
+    chunk = struct.pack(">I", len(body)) + b"tEXt" + body + struct.pack(">I", zlib.crc32(b"tEXt" + body))
+    return png[:33] + chunk + png[33:]

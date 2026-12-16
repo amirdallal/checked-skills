@@ -29,13 +29,17 @@ def run(argv=None):
             print(f"{rel}: {why}")
         print(f"build_catalog: {len(stale)} stale file(s)" if stale else "build_catalog: up to date",
               file=sys.stderr if stale else sys.stdout)
+        if map_readme.shows_map(pack.root) and not map_readme.png_current(pack.root):
+            print(f"build_catalog: warning: {map_readme.OUT}/{map_readme.PNG} was not rendered from the current "
+                  "map: run this tool where rsvg-convert exists (not checked: CI cannot render it)")
         return 1 if stale else 0
     for p in pack.problems:
         print(f"build_catalog: skipping a skill that does not load: {p[0]}: {p[1]}", file=sys.stderr)
+    for rel, why in map_readme.problems(pack):
+        print(f"build_catalog: {rel}: {why}", file=sys.stderr)
+        return 1
     changed = generate.write(pack)
-    light = f"{map_readme.OUT}/{map_readme.FILES['light', False]}"
-    if map_readme.shows_map(pack.root) and (f"wrote {light}" in changed
-                                            or not (pack.root / map_readme.OUT / map_readme.PNG).is_file()):
+    if map_readme.shows_map(pack.root) and not map_readme.png_current(pack.root):
         print(map_readme.render_png(pack.root))
     for line in changed:
         print(line)

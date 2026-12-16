@@ -136,17 +136,17 @@ def render(pack, skills, theme, narrow):
             y += h + gap
         return y
 
+    all_cards = [c for _, _, gs in md.cards(pack, skills) for _, _, cs in gs for c in cs]  # skills with a card
     # Header: the same mark, label and rule as the signature picture, then the key to the result labels.
     head = [f'<rect x="{M}" y="28" width="34" height="34" rx="9" fill="{th["brand"]}"/>',
             t(M + 17, 51, "ad", 16, "#ffffff", 800, anchor="middle"),
             t(M + 48, 50, f"{pack.config.get('name', '')} · the skills".upper(), f["label"], th["muted"], 600,
               mono=True, spacing="1.8"),
-            t(M, 112, f"{len(skills)} skills", f["title"] * 1.3, th["ink"], 800) if narrow else
-            t(W - M, 54, f"{len(skills)} skills", f["title"], th["ink"], 800, anchor="end")]
+            t(M, 112, f"{len(all_cards)} skills", f["title"] * 1.3, th["ink"], 800) if narrow else
+            t(W - M, 54, f"{len(all_cards)} skills", f["title"], th["ink"], 800, anchor="end")]
     y = 80 if not narrow else 136
     head.append(f'<line x1="{M}" y1="{y}" x2="{W - M}" y2="{y}" stroke="{th["line"]}" stroke-width="1"/>')
     y += f["ph"] * 0.6
-    all_cards = [c for _, _, gs in md.cards(pack, skills) for _, _, cs in gs for c in cs]
     met = sum(1 for c in all_cards if c["label"] and c["result"]["met"])
     below = sum(1 for c in all_cards if c["label"] and not c["result"]["met"])
     if met or below:  # the tally first, in the pills' own styles, so a below-bar skill is seen before scrolling
@@ -187,7 +187,9 @@ def render(pack, skills, theme, narrow):
             # A suite reads as one group: a tinted frame around its master and members, named once at the top.
             top, ip = y, f["pad"] * 0.8
             fr = len(body)
-            label = f"{stitle} suite · 1 master + {len(cards) - 1} members, each also works alone".upper()
+            masters = sum(c["master"] for c in cards)
+            label = (f"{stitle} suite · {masters} master + {len(cards) - masters} members, each also works alone"
+                     if masters == 1 else f"{stitle} suite · {len(cards)} skills, each works alone").upper()
             lines = md.wrap(label, f["label"] * 1.25, W - 2 * M - 2 * ip)
             y += ip
             for line in lines:
