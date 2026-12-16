@@ -2,8 +2,11 @@
 """Regenerate everything that comes from the skills' metadata.
 
   python tools/build_catalog.py           write CATALOG.md, .claude-plugin/marketplace.json, docs/skills/*.md
-                                          and each suite skill's references/_shared/ copies
-  python tools/build_catalog.py --check   write nothing; exit 1 if any of those files is out of date
+                                          and each suite skill's references/_shared/ copies, the skills map
+                                          (.github/skills-map-*.svg, and README.md between its markers), and
+                                          the map's PNG fallback when rsvg-convert is on PATH
+  python tools/build_catalog.py --check   write nothing; exit 1 if any of those files is out of date (the PNG
+                                          is not compared: CI cannot render it)
 
 Standard library only. tools/validate.py runs the same --check as part of the contract.
 """
@@ -11,7 +14,7 @@ import argparse, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from skillpack import generate, model  # noqa: E402
+from skillpack import generate, map_readme, model  # noqa: E402
 
 
 def run(argv=None):
@@ -30,6 +33,10 @@ def run(argv=None):
     for p in pack.problems:
         print(f"build_catalog: skipping a skill that does not load: {p[0]}: {p[1]}", file=sys.stderr)
     changed = generate.write(pack)
+    light = f"{map_readme.OUT}/{map_readme.FILES['light', False]}"
+    if map_readme.shows_map(pack.root) and (f"wrote {light}" in changed
+                                            or not (pack.root / map_readme.OUT / map_readme.PNG).is_file()):
+        print(map_readme.render_png(pack.root))
     for line in changed:
         print(line)
     print(f"build_catalog: {len(changed)} file(s) changed, {len(pack.skills)} skills")
