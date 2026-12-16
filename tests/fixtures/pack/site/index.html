@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fixture-pack: 3 agent skills, each checked</title>
+<meta name="description" content="A fictional pack the tests build, validate and break on purpose.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://example.github.io/fixture-pack/">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f6e5c%22/%3E%3Cpath d=%22M9 16.5l4.5 4.5L23 11%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fixture-pack: 3 agent skills, each checked">
+<meta property="og:description" content="A fictional pack the tests build, validate and break on purpose.">
+<meta property="og:url" content="https://example.github.io/fixture-pack/">
+<meta property="og:image" content="https://raw.githubusercontent.com/example/fixture-pack/main/.github/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#skills-h">Skip to the skills</a>
+<header class="top"><div class="wrap">
+<p class="eyebrow"><span class="mark" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 8.2 7.1 10.3 11 5.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Open source · MIT</p>
+<h1>fixture-pack</h1>
+<p class="lede">A fictional pack the tests build, validate and break on purpose.</p>
+<p class="summary">3 skills. No held-out v3 trigger results saved yet.</p>
+<p class="legend">No held-out v3 trigger results saved yet.</p>
+<p class="links"><a href="https://github.com/example/fixture-pack">Source on GitHub</a><a href="https://github.com/example/fixture-pack/blob/main/CATALOG.md">Catalog</a><a href="https://github.com/example/fixture-pack#does-each-skill-load-when-it-should-measured">How it is measured</a></p>
+</div></header>
+<main><div class="wrap">
+<section class="install" aria-labelledby="install-h"><h2 id="install-h">Install</h2>
+<p>One skill, with the <code>skills</code> installer: every card below has its command. Or add the pack as a Claude Code plugin marketplace, then install a plugin by the name on its card:</p>
+<div class="cmd"><code><span>claude</span> <span>plugin</span> <span>marketplace</span> <span>add</span> <span>example/fixture-pack</span></code><button type="button" class="copy" hidden data-copy="claude plugin marketplace add example/fixture-pack" aria-label="Copy the marketplace command">Copy</button></div>
+</section>
+<section class="skills" aria-labelledby="skills-h">
+<h2 id="skills-h" tabindex="-1">The skills</h2>
+<div class="controls" data-controls hidden>
+<div class="search"><label for="q">Search the skills</label>
+<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, task or input"></div>
+<div class="chips" role="group" aria-label="Category">
+<button type="button" class="chip" data-cat="" aria-pressed="true">All <span>3</span></button>
+<button type="button" class="chip" data-cat="garden" aria-pressed="false">Garden <span>2</span></button>
+<button type="button" class="chip" data-cat="writing" aria-pressed="false">Writing <span>1</span></button>
+</div>
+<button type="button" class="chip warn-chip" data-below aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6v4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="11.2" r="1" fill="currentColor"/></svg>Below its bar <span>0</span></button>
+</div>
+<p class="count" id="count" role="status">Showing all 3 skills.</p>
+<section class="cat" data-cat="garden" aria-labelledby="cat-garden">
+<h3 id="cat-garden">Garden <span class="n" data-total="2">2</span></h3>
+<p class="cat-desc">Look after a fictional garden.</p>
+<ul class="grid" role="list">
+<li class="card" id="skill-garden-check" data-cat="garden" data-below="0">
+<div class="card-head"><h4 class="name"><a href="https://github.com/example/fixture-pack/blob/main/docs/skills/garden-check.md">garden-check</a></h4><span class="badge none"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.2 8h5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>no v3 result</span></span></div><p class="suite">Garden check suite · the master: runs the members it finds installed</p><p class="purpose">Runs every installed garden check and merges the findings, worst first.</p><dl class="facts"><div><dt>Needs</dt><dd>plot</dd></div><div><dt>Plugin</dt><dd><code>garden-check</code></dd></div></dl><details class="never"><summary>What it never does</summary><ul><li>Recommends a product by brand.</li></ul></details><div class="cmd"><code><span>npx</span> <span>skills</span> <span>add</span> <span>example/fixture-pack</span> <span>--skill</span> <span>garden-check</span></code><button type="button" class="copy" hidden data-copy="npx skills add example/fixture-pack --skill garden-check" aria-label="Copy the install command for garden-check">Copy</button></div></li>
+<li class="card" id="skill-garden-check-soil" data-cat="garden" data-below="0">
+<div class="card-head"><h4 class="name"><a href="https://github.com/example/fixture-pack/blob/main/docs/skills/garden-check-soil.md">garden-check-soil</a></h4><span class="badge none"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.2 8h5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>no v3 result</span></span></div><p class="suite">Garden check suite · a member: works on its own</p><p class="purpose">Rates soil drainage, texture and acidity from a description.</p><dl class="facts"><div><dt>Needs</dt><dd>soil</dd></div><div><dt>Plugin</dt><dd><code>garden-check</code></dd></div></dl><details class="never"><summary>What it never does</summary><ul><li>Recommends a product by brand.</li></ul></details><div class="cmd"><code><span>npx</span> <span>skills</span> <span>add</span> <span>example/fixture-pack</span> <span>--skill</span> <span>garden-check-soil</span></code><button type="button" class="copy" hidden data-copy="npx skills add example/fixture-pack --skill garden-check-soil" aria-label="Copy the install command for garden-check-soil">Copy</button></div></li>
+</ul>
+</section>
+<section class="cat" data-cat="writing" aria-labelledby="cat-writing">
+<h3 id="cat-writing">Writing <span class="n" data-total="1">1</span></h3>
+<p class="cat-desc">Tidy and draft text.</p>
+<ul class="grid" role="list">
+<li class="card" id="skill-note-tidy" data-cat="writing" data-below="0">
+<div class="card-head"><h4 class="name"><a href="https://github.com/example/fixture-pack/blob/main/docs/skills/note-tidy.md">note-tidy</a></h4><span class="badge none"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.2 8h5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>no v3 result</span></span></div><p class="purpose">Turns rough meeting notes into decisions and actions with owners.</p><dl class="facts"><div><dt>Needs</dt><dd>notes; profile (optional)</dd></div><div><dt>Plugin</dt><dd><code>writing</code></dd></div></dl><details class="never"><summary>What it never does</summary><ul><li>Sends the result anywhere.</li><li>Invents an owner for an action that has none.</li></ul></details><div class="cmd"><code><span>npx</span> <span>skills</span> <span>add</span> <span>example/fixture-pack</span> <span>--skill</span> <span>note-tidy</span></code><button type="button" class="copy" hidden data-copy="npx skills add example/fixture-pack --skill note-tidy" aria-label="Copy the install command for note-tidy">Copy</button></div></li>
+</ul>
+</section>
+<div class="empty" hidden><p>No skill matches.</p><button type="button" class="chip" data-clear>Clear the filters</button></div>
+</section>
+<p class="sr-only" id="copy-status" role="status"></p>
+</div></main>
+<footer class="foot"><div class="wrap"><p>Generated from each skill.json and the saved trigger results by <code>python tools/build_catalog.py</code>, the same data as the README's skills map. <a href="https://github.com/example/fixture-pack">Source</a></p></div></footer>
+</body>
+</html>

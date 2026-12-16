@@ -3,8 +3,9 @@
 
   python tools/build_catalog.py           write CATALOG.md, .claude-plugin/marketplace.json, docs/skills/*.md
                                           and each suite skill's references/_shared/ copies, the skills map
-                                          (.github/skills-map-*.svg, and README.md between its markers), and
-                                          the map's PNG fallback when rsvg-convert is on PATH
+                                          (.github/skills-map-*.svg, and README.md between its markers), the
+                                          marketplace page (site/: the same data, searchable), and the map's
+                                          PNG fallback when rsvg-convert is on PATH
   python tools/build_catalog.py --check   write nothing; exit 1 if any of those files is out of date (the PNG
                                           is not compared: CI cannot render it)
 
