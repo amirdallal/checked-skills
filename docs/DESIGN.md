@@ -72,8 +72,8 @@ the same file, which means merge conflicts once there are fifty skills. The cata
 - `CATALOG.md`: one table per category, plus the suites.
 - `PROVENANCE.md`: one row per skill, with its status and evidence.
 - `.claude-plugin/marketplace.json`: the Claude Code plugin marketplace.
-- `plugins/<pack>-<plugin>/`: one self-contained folder per plugin (`.claude-plugin/plugin.json`, README, LICENSE and
-  byte copies of its skills), the form a plugin directory takes as one submission.
+- `plugins/<pack>-<plugin>/`: one self-contained folder per plugin (`.claude-plugin/plugin.json` and `icon.png`, README,
+  LICENSE and byte copies of its skills), the form a plugin directory takes as one submission.
 - `docs/skills/<name>.md`: each skill's page (what it needs, what it never does, install, changes). These pages are
   the short README per skill. They stay outside the skill folder, so installs carry only what the model uses.
 - `skills/<suite skill>/references/_shared/`: the shared copies.
@@ -88,9 +88,10 @@ the validator reports it.
 The marketplace has one plugin per suite, and one per category for the skills outside a suite. No skill appears in
 two plugins.
 
-Each entry points at its own generated folder, `plugins/<pack>-<plugin>/`, which holds a `plugin.json`, a README, the
-LICENSE and a byte copy of each of its skills. (Until v0.1.0 every entry used `"source": "./"`, `"strict": false` and
-a `skills` list; a plugin directory takes only a folder holding `plugin.json`, and installs only that folder.)
+Each entry points at its own generated folder, `plugins/<pack>-<plugin>/`, which holds a `plugin.json`, the pack's
+icon, a README, the LICENSE and a byte copy of each of its skills. (Until v0.1.0 every entry used `"source": "./"`,
+`"strict": false` and a `skills` list; a plugin directory takes only a folder holding `plugin.json`, and installs only
+that folder.)
 `skills/` stays the source: the copies are written by `python tools/build_catalog.py`, and `--check` fails on any byte
 that differs or any file left over. Copies, not symlinks: a plugin directory refuses links. The marketplace entry keeps
 the short name (`engineering`), so `claude plugin install engineering@checked-skills` still works; `plugin.json` carries
@@ -107,6 +108,13 @@ installed plugin is cached by version and updates only when it rises, so `python
 fails when a skill in a plugin changed, or a plugin gained or lost a skill, and the plugin's version did not go up.
 (Until v0.1.0 no entry set a version; Claude Code 2.1.328 listed such a plugin as version "unknown".)
 Each skill's own version is in its `skill.json`.
+
+Every plugin carries the same icon at `.claude-plugin/icon.png`: a byte copy of `assets/icon.png`, which `pack.json`
+names as `icon`. That file is drawn by `python tools/draw_icon.py` from `tools/skillpack/icon.py` (standard library
+only), and a test redraws it and compares pixels, so the icon is changed in code and never edited as a picture. One
+mark for all six, not one per plugin: the listing puts each plugin's name beside its icon, so the icon's job is to say
+"same pack", and six small pictograms would be stock clip-art at 32 px. It is a white checkbox whose check breaks out
+of the box, on the teal of the README card, opaque and square so any corner mask a directory applies keeps it whole.
 
 Each plugin's cache holds only its own folder (checked with Claude Code 2.1.328: `cache/checked-skills/<plugin>/
 <version>/skills/...`). No skill may depend on anything outside it: a skill reads only its own folder.
@@ -183,7 +191,7 @@ Some skills need a description the user supplies: their stack, their business, t
 - No `TODO(skill)` markers left from the template, no stray top-level files, and the whole folder is at most 2 MB.
 - `skill.json` meets the table above. Its inputs and `never` lines also appear in `SKILL.md`.
 - `pack.json` has exactly its known keys. Categories, suites and `shared/` folders agree with it, and a suite with
-  members has its master.
+  members has its master. Its optional `icon` is a square PNG of 512 to 2048 px, under 2 MB, inside the pack.
 - Evals exist, with at least three different prompts on each side. Generated files are current.
 - On a pull request, every skill whose folder changed since the base branch has a higher version. A change to its
   evals alone needs no new version, because evals are not installed.
