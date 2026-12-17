@@ -218,6 +218,11 @@ def write(pack):
     for rel in sorted(owned(pack) - set(exp)):
         (pack.root / rel).unlink()
         changed.append(f"removed {rel}")
+        if rel.startswith(plugin_dirs.OUT + "/"):  # a removed skill or plugin leaves no empty folder behind
+            d = (pack.root / rel).parent
+            while d != pack.root / plugin_dirs.OUT and d.is_dir() and not any(d.iterdir()):
+                d.rmdir()
+                d = d.parent
     for rel, data in sorted(exp.items()):
         p = pack.root / rel
         if p.is_file() and p.read_bytes() == encoded(data):

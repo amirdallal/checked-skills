@@ -17,7 +17,7 @@ a skill in the plugin changes, because an installed plugin updates only when its
 """
 import json
 
-from .model import SKILLS
+from .model import SHARED_DIR, SKILLS
 
 OUT = "plugins"
 MANIFEST = ".claude-plugin/plugin.json"
@@ -47,6 +47,8 @@ def skill_files(pack, name, generated):
         rel = p.relative_to(base)
         if not p.is_file() or SKIP_DIRS & set(rel.parts) or p.suffix in SKIP_SUFFIXES:
             continue
+        if rel.parts[:2] == ("references", SHARED_DIR):
+            continue  # build output: taken from `generated` below, so a removed shared file leaves no copy behind
         out[rel.as_posix()] = p.read_bytes()
     prefix = f"{SKILLS}/{name}/"
     for rel, text in generated.items():
@@ -69,7 +71,7 @@ def manifest(pack, plugin):
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
-def readme(pack, plugin, skills):
+def readme(pack, plugin, skills, has_license):
     c, entry = pack.config, info(pack, plugin)
     repo, market = str(c.get("repository", "")), str(c.get("name", ""))
     lines = [f"# {c.get('name', '')}: {entry.get('title', plugin)}", "",
@@ -87,9 +89,11 @@ def readme(pack, plugin, skills):
               f"claude plugin marketplace add {repo}",
               f"claude plugin install {plugin}@{market}", "```", "",
               "Each skill loads when a request matches its description. What each one needs and what it never does are "
-              f"on its page:https://github.com/{repo}/tree/main/docs/skills.",
+              f"on its page: https://github.com/{repo}/tree/main/docs/skills",
               "",
-              f"Source, tests and evals: https://github.com/{repo}. Licence: {c.get('license', '')} (see LICENSE)."]
+              f"Source, tests and evals: https://github.com/{repo}",
+              "",
+              f"Licence: {c.get('license', '')}" + (" (see LICENSE)." if has_license else ".")]
     return "\n".join(lines) + "\n"
 
 
@@ -101,7 +105,7 @@ def files(pack, groups, generated):
     for plugin, skills in groups.items():
         base = folder(pack, plugin)
         out[f"{base}/{MANIFEST}"] = manifest(pack, plugin)
-        out[f"{base}/README.md"] = readme(pack, plugin, skills)
+        out[f"{base}/README.md"] = readme(pack, plugin, skills, lic.is_file())
         if lic.is_file():
             out[f"{base}/LICENSE"] = lic.read_bytes()
         for s in skills:

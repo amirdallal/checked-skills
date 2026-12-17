@@ -24,6 +24,8 @@ claude plugin marketplace add example/fixture-pack
 claude plugin install garden-check@fixture-pack
 ```
 
-Each skill loads when a request matches its description. What each one needs and what it never does are on its page:https://github.com/example/fixture-pack/tree/main/docs/skills.
+Each skill loads when a request matches its description. What each one needs and what it never does are on its page: https://github.com/example/fixture-pack/tree/main/docs/skills
 
-Source, tests and evals: https://github.com/example/fixture-pack. Licence: MIT (see LICENSE).
+Source, tests and evals: https://github.com/example/fixture-pack
+
+Licence: MIT.

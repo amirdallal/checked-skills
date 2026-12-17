@@ -191,6 +191,28 @@ class PluginFolders(PackCase):
         self.build()
         self.assertFalse(self.path(f"{self.BASE}/skills/garden-check/extra.md").exists())
 
+    def test_a_removed_shared_file_leaves_no_copy_after_one_build(self):
+        self.write("shared/garden-check/extra.md", "# Extra\n")
+        self.build()
+        self.assertTrue(self.path(f"{self.BASE}/skills/garden-check/references/_shared/extra.md").is_file())
+        self.path("shared/garden-check/extra.md").unlink()
+        self.build()
+        code, out = self.build("--check")
+        self.assertEqual(code, 0, out)
+
+    def test_a_removed_skill_leaves_no_empty_folder(self):
+        shutil.rmtree(self.path("skills/garden-check-soil"))
+        self.path("evals/garden-check-soil.json").unlink()
+        self.build()
+        self.assertFalse(self.path(f"{self.BASE}/skills/garden-check-soil").exists())
+
+    def test_the_pack_licence_is_copied_into_each_folder(self):
+        self.write("LICENSE", "MIT License\n\nCopyright (c) 2026 Example Owner\n")
+        self.build()
+        for plugin in ("garden-check", "writing"):
+            self.assertEqual(self.read(f"plugins/fixture-pack-{plugin}/LICENSE"), self.read("LICENSE"))
+            self.assertIn("(see LICENSE)", self.read(f"plugins/fixture-pack-{plugin}/README.md"))
+
     def test_a_binary_copy_is_compared_exactly(self):
         png = b"\x89PNG\r\n\x1a\n" + bytes(range(256))
         self.path("skills/note-tidy/assets/pic.png").write_bytes(png)

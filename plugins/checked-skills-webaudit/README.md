@@ -32,6 +32,8 @@ claude plugin marketplace add amirdallal/checked-skills
 claude plugin install webaudit@checked-skills
 ```
 
-Each skill loads when a request matches its description. What each one needs and what it never does are on its page:https://github.com/amirdallal/checked-skills/tree/main/docs/skills.
+Each skill loads when a request matches its description. What each one needs and what it never does are on its page: https://github.com/amirdallal/checked-skills/tree/main/docs/skills
 
-Source, tests and evals: https://github.com/amirdallal/checked-skills. Licence: MIT (see LICENSE).
+Source, tests and evals: https://github.com/amirdallal/checked-skills
+
+Licence: MIT (see LICENSE).
