@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate everything that comes from the skills' metadata.
 
-  python tools/build_catalog.py           write CATALOG.md, .claude-plugin/marketplace.json, docs/skills/*.md
+  python tools/build_catalog.py           write CATALOG.md, .claude-plugin/marketplace.json, one self-contained
+                                          folder per plugin under plugins/ (byte copies of its skills), docs/skills/*.md
                                           and each suite skill's references/_shared/ copies, the skills map
                                           (.github/skills-map-*.svg, and README.md between its markers), the
                                           marketplace page (site/: the same data, searchable), and the map's

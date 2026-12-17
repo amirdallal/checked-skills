@@ -1,0 +1,12 @@
+{
+  "name": "fixture-pack-writing",
+  "displayName": "fixture-pack: Writing",
+  "version": "1.0.0",
+  "description": "Tidy and draft text.",
+  "author": {
+    "name": "Example Owner"
+  },
+  "homepage": "https://github.com/example/fixture-pack",
+  "repository": "https://github.com/example/fixture-pack",
+  "license": "MIT"
+}

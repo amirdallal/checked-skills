@@ -1,0 +1,12 @@
+{
+  "name": "fixture-pack-garden-check",
+  "displayName": "fixture-pack: Garden check",
+  "version": "1.0.0",
+  "description": "A master skill that runs every garden check it finds installed.",
+  "author": {
+    "name": "Example Owner"
+  },
+  "homepage": "https://github.com/example/fixture-pack",
+  "repository": "https://github.com/example/fixture-pack",
+  "license": "MIT"
+}

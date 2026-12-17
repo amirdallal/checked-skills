@@ -1,0 +1,29 @@
+{
+  "name": "self-hosted-runners",
+  "purpose": "Moves a private repo's GitHub Actions onto your own Linux or WSL machine as systemd runner services.",
+  "category": "engineering",
+  "inputs": [
+    {"name": "repository", "kind": "text", "required": true, "description": "owner/name of a private repository the user administers."},
+    {"name": "host", "kind": "text", "required": true, "description": "A Linux machine with systemd, or a WSL2 distribution with systemd on."},
+    {"name": "runner count", "kind": "text", "required": false, "description": "How many jobs may run at once (default 2)."},
+    {"name": "runner user", "kind": "text", "required": false, "description": "The Linux account the services run as (default a new account with no credentials)."}
+  ],
+  "never": [
+    "Registers a runner for a public repository or one whose forks can run workflows.",
+    "Prints, logs or stores a registration or removal token.",
+    "Adds sudo or apt steps to a workflow to make it pass.",
+    "Installs a service, creates a user or a scheduled task, or merges the workflow change without the user's explicit yes.",
+    "Deletes Docker volumes or runner folders while a runner reports busy."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "Written by the owner with Claude on 2026-09-29 while moving one of his private repositories' CI onto WSL runners; reviewed for this pack 2026-12-14. Web search 2026-12-14 on its most distinctive sentence: no match.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release: any private repo on Linux or WSL2, security and WSL isolation first, a dedicated runner user, workflow scanner with tests, sharing traps, operating and teardown."}
+  ]
+}

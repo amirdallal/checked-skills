@@ -37,8 +37,10 @@ def check_config(pack, out):
     ok = True
     for cid, info in cats.items():
         check_name(cid, f"pack.json: {cid}", out)
-        if not isinstance(info, dict) or not isinstance(info.get("title"), str) or not isinstance(info.get("description"), str):
-            out.append(("pack.json", f"category {cid!r} needs a title and a description"))
+        if not isinstance(info, dict) or not isinstance(info.get("title"), str) or not isinstance(info.get("description"), str) \
+                or version_tuple(info.get("version")) is None:
+            out.append(("pack.json", f"category {cid!r} needs a title, a description and a version (MAJOR.MINOR.PATCH): "
+                                     "the version of its plugin"))
             ok = False
     for sid, info in suites.items():
         check_name(sid, f"pack.json: {sid}", out)
@@ -129,7 +131,8 @@ def check_committed_caches(pack, out):
 
 def check_bumps(pack, base, out):
     """Every skill that exists on `base` and whose folder changed since must carry a higher version."""
-    code, diff = git(pack.root, "diff", "-z", "--name-only", "--relative", base, "--", SKILLS)
+    # --no-renames: a file moved from one skill to another changes both (with renames on, only the destination shows)
+    code, diff = git(pack.root, "diff", "-z", "--name-only", "--no-renames", "--relative", base, "--", SKILLS)
     if code:
         out.append(("git", f"cannot diff against {base!r}"))
         return
@@ -149,6 +152,69 @@ def check_bumps(pack, base, out):
         if new is not None and was is not None and new <= was:
             out.append((f"{SKILLS}/{name}/skill.json", f"the skill changed since {base}: its version must go above "
                                                          f"{old_version}, with a changelog entry"))
+    check_plugin_bumps(pack, base, changed, out)
+
+
+def plugin_entries(config):
+    """{plugin name: its pack.json entry}: categories, then suites, so a suite's entry wins a (refused) clash."""
+    out = {}
+    for key in ("categories", "suites"):
+        entries = config.get(key) if isinstance(config, dict) else None
+        for name, info in (entries.items() if isinstance(entries, dict) else ()):
+            if isinstance(info, dict):
+                out[name] = info
+    return out
+
+
+def shipped_text_changed(pack, base, now, was):
+    """Plugins whose generated plugin.json or README change without a skill changing: a new title or description in
+    pack.json, or (for every plugin) a new LICENSE or pack name, owner or repository."""
+    def strip(entry):
+        return {k: v for k, v in (entry or {}).items() if k != "version"}
+    out = {p for p in now if p in was and strip(now[p]) != strip(was[p])}
+    code, diff = git(pack.root, "diff", "--name-only", base, "--", "LICENSE")
+    _, old_pack = git(pack.root, "show", f"{base}:./pack.json")
+    try:
+        old_cfg = json.loads(old_pack)
+    except json.JSONDecodeError:
+        old_cfg = {}
+    if (not code and diff.strip()) or any(pack.config.get(k) != old_cfg.get(k)
+                                          for k in ("name", "owner", "repository", "license")):
+        out |= set(now)
+    return out
+
+
+def check_plugin_bumps(pack, base, changed, out):
+    """A plugin whose skills changed, or that gained or lost a skill, must carry a higher version than on `base`:
+    an installed plugin updates only when its version rises. A plugin with no version on `base` is new: no check."""
+    code, old_pack = git(pack.root, "show", f"{base}:./pack.json")
+    try:
+        was_entries = plugin_entries(json.loads(old_pack)) if not code else {}
+    except json.JSONDecodeError:
+        was_entries = {}
+    now_entries = plugin_entries(pack.config)
+    plugin_of = {}
+    for s in pack.skills:
+        if s.loaded:
+            plugin_of[s.name] = s.meta.get("suite") or s.meta.get("category")
+    touched = set()
+    for name in changed:
+        code, old = git(pack.root, "show", f"{base}:./{SKILLS}/{name}/skill.json")
+        if not code:
+            try:
+                old_meta = json.loads(old)
+                touched.add(old_meta.get("suite") or old_meta.get("category"))  # a skill that left its plugin
+            except (json.JSONDecodeError, AttributeError):
+                pass
+        if name in plugin_of:
+            touched.add(plugin_of[name])
+    touched |= shipped_text_changed(pack, base, now_entries, was_entries)
+    for plugin in sorted(p for p in touched if isinstance(p, str)):
+        old_version = (was_entries.get(plugin) or {}).get("version")
+        new, was = version_tuple((now_entries.get(plugin) or {}).get("version")), version_tuple(old_version)
+        if new is not None and was is not None and new <= was:
+            out.append(("pack.json", f"plugin {plugin!r} changed since {base}: its version must go above "
+                                     f"{old_version}"))
 
 
 def check_pack(pack, base=None):

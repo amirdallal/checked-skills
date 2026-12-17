@@ -165,6 +165,38 @@ class Bumps(PackCase):
         self.assertEqual(code, 1, out)
         self.assertIn("its version must go above 1.1.0", out)
 
+    def test_a_file_moved_between_plugins_bumps_both(self):
+        src = self.read(f"{TIDY}/references/style.md")
+        self.path(f"{TIDY}/references/style.md").unlink()
+        self.write("skills/garden-check-soil/references/style.md", src)
+        subprocess.run(["git", "-C", str(self.root), "add", "-A"], check=True, capture_output=True)  # staged: a rename
+        code, out = self.validate("--base", "main")
+        # The source skill lost a file: with rename detection on, git would list only the destination path.
+        self.assertIn("skills/note-tidy/skill.json: the skill changed since main", out)
+        self.assertIn("plugin 'writing' changed since main: its version must go above 1.0.0", out)
+        self.assertIn("plugin 'garden-check' changed since main: its version must go above 1.0.0", out)
+
+    def test_a_new_plugin_title_needs_a_plugin_bump(self):
+        self.edit_json("pack.json", lambda p: p["categories"]["writing"].update(title="Words"))
+        code, out = self.validate("--base", "main")
+        self.assertIn("plugin 'writing' changed since main: its version must go above 1.0.0", out)
+        self.assertNotIn("plugin 'garden-check'", out)
+
+    def test_a_base_without_plugin_versions_asks_for_none(self):
+        def drop(p):
+            for entry in p["categories"].values():
+                entry.pop("version")
+        self.edit_json("pack.json", drop)
+        for args in (["commit", "-qam", "older base"],):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-C", str(self.root), *args],
+                           check=True, capture_output=True)
+        self.edit_json("pack.json", lambda p: [e.update(version="1.0.0") for e in p["categories"].values()])
+        self.replace(f"{TIDY}/references/style.md", "One line", "Exactly one line")
+        self.edit_json(f"{TIDY}/skill.json", lambda m: (m.update(version="1.1.1"), m["changelog"].insert(
+            0, {"version": "1.1.1", "date": "2026-12-17", "notes": "Clearer."})))
+        code, out = self.validate("--base", "main")
+        self.assertNotIn("plugin 'writing'", out)
+
     def test_evals_only_change_needs_no_bump(self):
         self.edit_json("evals/note-tidy.json", lambda e: e["should_trigger"].append("Summarise the actions"))
         code, out = self.validate("--base", "main")

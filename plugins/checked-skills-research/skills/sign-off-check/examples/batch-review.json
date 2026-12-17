@@ -1,0 +1,67 @@
+{
+  "artifact": "Agent batch report: 'all 12 tickets done and live'",
+  "decision": "Tell customers the 12 fixes in the December batch are live, and close the tickets.",
+  "stakes": "normal",
+  "independent": true,
+  "round": 1,
+  "reviewed_how": "A fresh subagent with the report, the decision line and read access to the repository and deploy history; the production error dashboard was not reachable.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "All 12 tickets have a merged change.",
+      "load_bearing": true,
+      "status": "holds",
+      "evidence": "Merged state of the 12 linked changes in the repository, read 2026-12-14."
+    },
+    {
+      "id": "C2",
+      "text": "All 12 are deployed to production.",
+      "load_bearing": true,
+      "status": "contradicted",
+      "evidence": "Deploy runs 4402-4413: 9 succeeded, 3 failed at the migration step (4405, 4408, 4411); the report counted started runs."
+    },
+    {
+      "id": "C3",
+      "text": "Tests pass on every change.",
+      "load_bearing": false,
+      "status": "holds",
+      "evidence": "CI check on each merged change: green, read 2026-12-14."
+    },
+    {
+      "id": "C4",
+      "text": "No customer-facing errors increased in the 24 hours after the nine deploys.",
+      "load_bearing": true,
+      "status": "unchecked",
+      "evidence": "No error dashboard was reachable from this session; would need the last 24 hours of production errors.",
+      "original": "no regressions"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "grade": "stops",
+      "claim": "C2",
+      "what": "Three of the twelve fixes are not in production; the report counted deploy runs started, not finished.",
+      "consequence": "The announcement would tell customers about three fixes they cannot see, and closing those tickets would hide the failures.",
+      "evidence": "Deploy runs 4405, 4408 and 4411 failed at the migration step."
+    },
+    {
+      "id": "F2",
+      "grade": "shapes",
+      "what": "Nobody has looked at production errors since the nine deploys.",
+      "consequence": "Sign for the nine only after a check of the last 24 hours of errors; otherwise a regression would ship with an announcement.",
+      "evidence": "C4 is unchecked; the report gives no source for 'no regressions'.",
+      "claim": "C4"
+    },
+    {
+      "id": "F3",
+      "grade": "aside",
+      "what": "Four change titles do not follow the team's naming style."
+    }
+  ],
+  "none_found": false,
+  "checked": [],
+  "holds_up": "All twelve changes are merged with green tests, and the nine deploys that finished did so cleanly.",
+  "verdict": "not-ready",
+  "would_change": "Green re-runs of deploy runs 4405, 4408 and 4411 plus a clean 24-hour error check make this Ready to sign; announcing only the nine verified fixes after the error check would make that narrower decision Ready to sign today."
+}

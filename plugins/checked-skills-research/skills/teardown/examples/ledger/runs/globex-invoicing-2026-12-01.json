@@ -1,0 +1,63 @@
+{
+  "run": {
+    "company": "Globex Invoicing",
+    "date": "2026-12-01",
+    "products": ["acme-books"],
+    "lenses": ["onboarding", "home", "pricing"],
+    "access": "public",
+    "memo": "teardowns/globex-invoicing-2026-12-01/memo.md"
+  },
+  "rows": [
+    {
+      "id": "globex-invoicing-01",
+      "idea": "Import last year's invoices from a spreadsheet during signup",
+      "pattern": "Signup offers a CSV import of past invoices before the first screen, with a skip link.",
+      "patternKey": "import-history-at-signup",
+      "lens": "onboarding",
+      "source": "teardowns/globex-invoicing-2026-12-01/memo.md#2-onboarding",
+      "evidence": [{"url": "https://globex.example.com/help/import", "read": "2026-12-01", "kind": "claimed"}],
+      "fit": {
+        "acme-books": {"value": 5, "effort": "M", "confidence": 1, "flags": [],
+                       "note": "Trial users with history leave in week one; no import today (searched 'import' in app/)."}
+      }
+    },
+    {
+      "id": "globex-invoicing-02",
+      "idea": "A setup checklist on the empty home screen",
+      "pattern": "Empty home shows four setup steps with progress; each step links to its screen.",
+      "patternKey": "setup-checklist-on-empty-home",
+      "lens": "home",
+      "source": "teardowns/globex-invoicing-2026-12-01/memo.md#2-home",
+      "evidence": [{"url": "https://reviews.example.org/globex-invoicing", "read": "2026-12-01", "kind": "observed"}],
+      "fit": {
+        "acme-books": {"value": 4, "effort": "S", "confidence": 2, "flags": [],
+                       "note": "Seen in independent reviews; small change."}
+      }
+    },
+    {
+      "id": "globex-invoicing-03",
+      "idea": "Pay invoices by card from the invoice link",
+      "pattern": "Each emailed invoice carries a pay-by-card button; the fee is passed to the sender.",
+      "patternKey": "pay-by-card-from-invoice",
+      "lens": "pricing",
+      "source": "teardowns/globex-invoicing-2026-12-01/memo.md#2-pricing",
+      "evidence": [{"url": "https://globex.example.com/pricing", "read": "2026-12-01", "kind": "claimed"}],
+      "fit": {
+        "acme-books": {"value": 4, "effort": "L", "confidence": 1, "flags": ["money", "conflict:D-007"],
+                       "note": "Conflicts with the rule 'never moves the customer's money'. Question 2."}
+      }
+    },
+    {
+      "id": "globex-invoicing-04",
+      "idea": "Annual plan discount shown on the trial-end screen",
+      "pattern": "Trial-end screen leads with the annual price per month, the monthly price second.",
+      "lens": "pricing",
+      "source": "teardowns/globex-invoicing-2026-12-01/memo.md#2-pricing",
+      "evidence": [{"url": "https://globex.example.com/pricing", "read": "2026-12-01", "kind": "claimed"}],
+      "fit": {
+        "acme-books": {"value": 2, "effort": "S", "confidence": 1, "status": "rejected", "flags": [],
+                       "note": "Already shipped in another form (searched 'annual' in app/billing/)."}
+      }
+    }
+  ]
+}

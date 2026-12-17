@@ -1,0 +1,31 @@
+{
+  "name": "lead-scout",
+  "purpose": "Finds local small businesses whose website fails its main job and ranks them as leads, without contacting anyone.",
+  "category": "research",
+  "inputs": [
+    {"name": "areas", "kind": "text", "required": true, "description": "Towns, neighbourhoods or shopping streets to cover."},
+    {"name": "types", "kind": "text", "required": true, "description": "Business types: food, beauty, studios, shops, home services or others."},
+    {"name": "offer", "kind": "profile", "required": true, "template": "assets/offer.example.md", "description": "What the user sells, the businesses to skip, and the tone of the notes."},
+    {"name": "stop", "kind": "text", "required": false, "description": "When to stop. Default 30 strong leads."},
+    {"name": "output_dir", "kind": "text", "required": false, "description": "Working folder for the tracker. Default lead-scout/."}
+  ],
+  "never": [
+    "Contacts a business, or writes outreach messages.",
+    "Fills in or submits a form, starts a booking or order, signs in or creates an account.",
+    "Records owner or staff names, or gathers personal details about anyone.",
+    "Claims a site lacks something without checking the pages where it would be.",
+    "Mentions laws, lawsuits, compliance or legal risk in a finding or pitch.",
+    "Uses the user's own signed-in browser."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "Written by the pack's author (folder created 2026-10-16) and generalised for this pack on 2026-12-14; its scripts were written new in Python. A web search for its most distinctive rule found no outside source.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "fingerprint.py reaches public addresses only (scripts/scout_net.py, no proxy): the site, every redirect hop and the address connected to; a redirect to this machine or a private network is refused. It keeps role mailboxes and business numbers only, never a person's mailbox or direct line (scripts/scout_contacts.py), and counts what it left out (links.notKept); a mailto is never listed as a booking link."},
+    {"version": "1.0.1", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

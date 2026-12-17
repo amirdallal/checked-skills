@@ -1,0 +1,12 @@
+{
+  "name": "checked-skills-web",
+  "displayName": "checked-skills: Web delivery",
+  "version": "1.0.0",
+  "description": "Move a client website safely: capture the old site, then cut over the new one.",
+  "author": {
+    "name": "Amir Dallal"
+  },
+  "homepage": "https://github.com/amirdallal/checked-skills",
+  "repository": "https://github.com/amirdallal/checked-skills",
+  "license": "MIT"
+}

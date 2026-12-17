@@ -1,0 +1,28 @@
+{
+  "name": "rtl-docx",
+  "purpose": "Makes Word documents in Hebrew, Arabic, Persian or Urdu read right to left, with mixed text in order.",
+  "category": "writing",
+  "inputs": [
+    {"name": "content", "kind": "text", "required": true, "description": "The text for the document, or the change to make."},
+    {"name": "language", "kind": "text", "required": false, "description": "Hebrew, Arabic, Persian, Urdu or another right-to-left language; read from the script of the text when not given."},
+    {"name": "document", "kind": "file", "required": false, "description": "An existing .docx to fix or edit; worked on as a copy."}
+  ],
+  "never": [
+    "Writes `w:jc=\"right\"` (or a library's plain RIGHT that emits it) on a right-to-left paragraph meant to sit on the right.",
+    "Converts the user's digits, names or figures, or invents content the user did not give.",
+    "Overwrites the user's original document without asking.",
+    "Installs a package to do its work: it is instructions and one standard-library script (the `rtl-docx` package on PyPI is unrelated).",
+    "Claims a document renders correctly without the checker passing, and says so when no renderer was used."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "Written with Claude on 2026-06-23 after finding no suitable public RTL skill, and rewritten for this pack. Web search 2026-12-14 on its most distinctive sentence: no match.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release: alignment and complex-script rules measured in Word 16 (object model and rendering), python-docx, docx-js and XML routes, mixed-text guide, a stdlib checker that follows style inheritance, with tests."}
+  ]
+}

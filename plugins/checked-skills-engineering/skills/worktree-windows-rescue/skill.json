@@ -1,0 +1,27 @@
+{
+  "name": "worktree-windows-rescue",
+  "purpose": "Recovers stuck git worktrees on Windows: locked files, failed removes and prunes, junction-safe deletes.",
+  "category": "engineering",
+  "inputs": [
+    {"name": "worktree path", "kind": "text", "required": true, "description": "The worktree that will not go away, or the error that names it."},
+    {"name": "main checkout", "kind": "text", "required": false, "description": "The repository's main working tree; git worktree list shows it."}
+  ],
+  "never": [
+    "Force-deletes a folder before unlinking the folder links in it that point outside.",
+    "Discards uncommitted or ignored work, or stops a process, without the user's yes.",
+    "Deletes a branch that is not merged, or any remote branch.",
+    "Prunes other worktrees' records, or hand-edits the gitdir files in `.git/worktrees/`.",
+    "Deletes with `rm -rf` from Git Bash or WSL, or runs `git gc`, `git clean -fdx` or a reboot on its own initiative."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "Written by Claude for the owner on 2026-05-21 in one of the owner's Claude Code sessions, from the owner's own worktree failures; reviewed for this pack 2026-12-14. Web search 2026-12-14 on its most distinctive sentence: no match.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description gets back its quoted trigger phrases and says it works without rm -rf or touching remote branches; tuned on spent prompt sets under protocol v2 (evals/PROTOCOL-v2.md)."},
+    {"version": "1.0.1", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release: generalised for any Windows machine, symptom table from git's own messages, half-removed state, link finder script with tests, holder search, cleanup guide."}
+  ]
+}

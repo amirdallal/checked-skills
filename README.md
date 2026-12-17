@@ -215,13 +215,27 @@ npx skills add amirdallal/checked-skills --skill '*'                   # everyth
 
 ### Install as a Claude Code plugin
 
+In Claude Code 2.1.275 or later, one step:
+
+```text
+/plugin install career --marketplace amirdallal/checked-skills
+/plugin install engineering --marketplace amirdallal/checked-skills
+/plugin install research --marketplace amirdallal/checked-skills
+/plugin install web --marketplace amirdallal/checked-skills
+/plugin install webaudit --marketplace amirdallal/checked-skills
+/plugin install writing --marketplace amirdallal/checked-skills
+```
+
+Or in two steps from a terminal:
+
 ```sh
 claude plugin marketplace add amirdallal/checked-skills
 claude plugin install engineering@checked-skills
 ```
 
 There is one plugin per suite (`webaudit`) and one per category for the rest (`engineering`, `research`, `writing`,
-`career`, `web`). No skill is in two plugins.
+`career`, `web`). No skill is in two plugins. Each plugin is a self-contained folder under `plugins/`, generated from
+`skills/` by `python tools/build_catalog.py`.
 
 ### Copy a skill by hand
 

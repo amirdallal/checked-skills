@@ -6,8 +6,8 @@
   "license": "MIT",
   "internal_skills": true,
   "categories": {
-    "writing": {"title": "Writing", "description": "Tidy and draft text."},
-    "garden": {"title": "Garden", "description": "Look after a fictional garden."}
+    "writing": {"title": "Writing", "description": "Tidy and draft text.", "version": "1.0.0"},
+    "garden": {"title": "Garden", "description": "Look after a fictional garden.", "version": "1.0.0"}
   },
   "suites": {
     "garden-check": {"title": "Garden check", "description": "A master skill that runs every garden check it finds installed.", "version": "1.0.0"}

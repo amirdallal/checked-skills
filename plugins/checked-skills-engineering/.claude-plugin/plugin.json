@@ -1,0 +1,12 @@
+{
+  "name": "checked-skills-engineering",
+  "displayName": "checked-skills: Engineering",
+  "version": "1.0.0",
+  "description": "Review database, tenancy and CI changes before they reach production, and recover when tooling breaks.",
+  "author": {
+    "name": "Amir Dallal"
+  },
+  "homepage": "https://github.com/amirdallal/checked-skills",
+  "repository": "https://github.com/amirdallal/checked-skills",
+  "license": "MIT"
+}
