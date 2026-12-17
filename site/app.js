@@ -143,6 +143,25 @@
   row.addEventListener("focusin", function (ev) { reveal(ev.target); });
 
   controls.hidden = false;
+  // The bar's real height (its chips wrap), for the scroll padding in style.css: nothing focused may sit under it.
+  function pad() { document.documentElement.style.setProperty("--controls-h", controls.offsetHeight + "px"); }
+  pad();
+  if (window.ResizeObserver) { new ResizeObserver(pad).observe(controls); } else { window.addEventListener("resize", pad); }
+  // Browsers scroll to a focused element only when it is off screen, so one already on screen can sit under the bar.
+  // Bring it into view here, at once and inside the scroll padding; the browser's own focus scroll then has no work.
+  // Keyboard focus only: moving the page under a pressed mouse button would lose the click.
+  var keyboard = false;
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Tab") { keyboard = true; } }, true);
+  document.addEventListener("pointerdown", function () { keyboard = false; }, true);
+  document.addEventListener("mousedown", function () { keyboard = false; }, true);
+  document.addEventListener("focusin", function (ev) {
+    var el = ev.target;
+    if (!keyboard || !el.scrollIntoView || getComputedStyle(controls).position !== "sticky") { return; }
+    var bar = controls.getBoundingClientRect(), stuck = bar.top <= 0 && !controls.contains(el);
+    var r = el.getBoundingClientRect(), top = stuck ? bar.bottom : 0;
+    if (r.top >= top && r.bottom <= window.innerHeight) { return; }
+    try { el.scrollIntoView({ block: "nearest", behavior: "instant" }); } catch (e) { el.scrollIntoView({ block: "nearest" }); }
+  });
   edges();
   var start = window.URLSearchParams ? new URLSearchParams(window.location.search).get("q") : null;
   if (start) { input.value = start; state.q = start.trim(); }

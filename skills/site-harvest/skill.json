@@ -1,6 +1,6 @@
 {
   "name": "site-harvest",
-  "purpose": "Capture an old website read-only: page inventory, verbatim copy, full-size images, every old URL and a redirect map",
+  "purpose": "Capture an old website read-only: page inventory, verbatim copy, full-size images, every old URL and a redirect map.",
   "category": "web",
   "inputs": [
     {"name": "site", "kind": "text", "required": true, "description": "The old site's address, e.g. https://www.example.com"},
@@ -22,8 +22,13 @@
     "evidence": "First written by the pack's author in his private site toolkit (commit 84459c3, 2026-10-13); rewritten host-neutral for this pack. Web search on its most distinctive sentence, 2026-12-14: no match.",
     "checked": "2026-12-14"
   },
-  "version": "1.0.3",
+  "version": "1.0.4",
   "changelog": [
+    {
+      "version": "1.0.4",
+      "date": "2026-12-17",
+      "notes": "The purpose line ends with a full stop, like every other skill's. No change to what the skill does."
+    },
     {
       "version": "1.0.3",
       "date": "2026-12-15",
