@@ -4,6 +4,7 @@
   "owner": "Amir Dallal",
   "description": "Agent skills that each pass one contract: what they need, what they never do, checked in CI.",
   "license": "MIT",
+  "icon": "assets/icon.png",
   "categories": {
     "audit": {"title": "Audits", "description": "Check a website or codebase against a standard and report what to fix, in order.", "version": "1.0.0"},
     "research": {"title": "Research", "description": "Gather, weigh and cite evidence about a company, a market or a claim.", "version": "1.0.0"},

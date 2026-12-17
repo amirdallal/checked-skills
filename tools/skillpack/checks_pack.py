@@ -3,7 +3,7 @@ and (against a git base) that every changed skill moved its version forward.
 """
 import json, re, subprocess
 
-from . import generate
+from . import generate, plugin_dirs
 from .checks_evals import check_evals
 from .checks_meta import version_tuple
 from .checks_skill import check_name, check_skill, interpreter_cache
@@ -12,7 +12,7 @@ from .model import SHARED, SKILLS
 from .triggers import MAX_CALLS
 
 PACK_KEYS = ("name", "repository", "owner", "description", "license", "categories", "suites")
-OPTIONAL_PACK_KEYS = ("internal_skills",)  # test fixtures only
+OPTIONAL_PACK_KEYS = ("internal_skills", "icon")  # internal_skills: test fixtures only; icon: plugin_dirs.check_icon
 OVERLAP = 0.8
 STOP = set("a an and the of to for in on with or by from it its is are be as at this that use when uses skill".split())
 
@@ -220,6 +220,7 @@ def check_plugin_bumps(pack, base, changed, out):
 def check_pack(pack, base=None):
     out = list(pack.problems)
     config_ok = check_config(pack, out)
+    out += plugin_dirs.check_icon(pack)
     for s in pack.skills:
         if s.loaded:
             out += check_skill(s, f"{SKILLS}/{s.name}")

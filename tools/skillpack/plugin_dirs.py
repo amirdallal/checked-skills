@@ -2,6 +2,7 @@
 
   plugins/<pack>-<plugin>/
     .claude-plugin/plugin.json   name, version, description, author, license, links
+    .claude-plugin/icon.png      a byte copy of the pack's icon (pack.json "icon"), when it names one
     README.md                    what the plugin holds and how to install it
     LICENSE                      a copy of the pack's LICENSE (when the pack has one)
     skills/<name>/...            a byte copy of every file in skills/<name>/
@@ -15,12 +16,17 @@ plugin.json carries the pack-prefixed name (`<pack>-engineering`), which is uniq
 The version comes from pack.json (the suite's or the category's) and validate.py --base requires it to rise whenever
 a skill in the plugin changes, because an installed plugin updates only when its version does.
 """
-import json
+import json, struct
+from pathlib import PurePosixPath
 
 from .model import SHARED_DIR, SKILLS
 
 OUT = "plugins"
 MANIFEST = ".claude-plugin/plugin.json"
+ICON = ".claude-plugin/icon.png"  # where a plugin directory looks for the listing icon
+ICON_PX = (512, 2048)  # a plugin directory takes a square PNG this many pixels a side, under ICON_BYTES
+ICON_BYTES = 2 * 1024 * 1024
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
 SKIP_DIRS = {"__pycache__"}
 SKIP_SUFFIXES = {".pyc"}
 
@@ -97,14 +103,51 @@ def readme(pack, plugin, skills, has_license):
     return "\n".join(lines) + "\n"
 
 
+def icon_path(pack):
+    """The pack's icon file named in pack.json, or None when it names none (or names a path outside the pack)."""
+    rel = pack.config.get("icon")
+    if not isinstance(rel, str) or not rel:
+        return None
+    p = PurePosixPath(rel)
+    if p.is_absolute() or not p.parts or ".." in p.parts or p.parts[0] == OUT or "\\" in rel or ":" in rel:
+        return None
+    return pack.root / rel
+
+
+def check_icon(pack):
+    """[(path, problem)] for pack.json's "icon": a square PNG of 512 to 2048 px, under 2 MB, inside the pack."""
+    rel = pack.config.get("icon")
+    if rel is None:
+        return []
+    p = icon_path(pack)
+    if p is None:
+        return [("pack.json", f"icon must be a path inside the pack, outside {OUT}/")]
+    if not p.is_file():
+        return [("pack.json", f"icon {rel!r} does not exist: run python tools/draw_icon.py")]
+    data = p.read_bytes()
+    if not data.startswith(PNG_SIG) or data[12:16] != b"IHDR":
+        return [(rel, "the icon must be a PNG")]
+    width, height = struct.unpack(">II", data[16:24])
+    out = []
+    if width != height or not ICON_PX[0] <= width <= ICON_PX[1]:
+        out.append((rel, f"the icon must be square, {ICON_PX[0]} to {ICON_PX[1]} px a side (it is {width}x{height})"))
+    if len(data) >= ICON_BYTES:
+        out.append((rel, f"the icon must be under 2 MB (it is {len(data)} bytes)"))
+    return out
+
+
 def files(pack, groups, generated):
     """{relative path: str or bytes} for every plugin folder. `groups` maps a plugin name to its skills, sorted;
     `generated` is the rest of the build's output (the shared copies inside skills/)."""
     out = {}
     lic = pack.root / "LICENSE"
+    icon = icon_path(pack)
+    icon = icon.read_bytes() if icon and icon.is_file() else None
     for plugin, skills in groups.items():
         base = folder(pack, plugin)
         out[f"{base}/{MANIFEST}"] = manifest(pack, plugin)
+        if icon is not None:
+            out[f"{base}/{ICON}"] = icon
         out[f"{base}/README.md"] = readme(pack, plugin, skills, lic.is_file())
         if lic.is_file():
             out[f"{base}/LICENSE"] = lic.read_bytes()

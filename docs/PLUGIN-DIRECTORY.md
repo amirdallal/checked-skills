@@ -19,11 +19,13 @@ Before a submission, run the directory's own checks on each folder (Claude Code 
 claude plugin validate plugins/checked-skills-webaudit --profile directory
 ```
 
-Every folder passes. The one warning is `ICON_MISSING`: no plugin has an icon. The directory takes the icon only the
-first time a plugin is saved or submitted, so add one before the first save if the listing should have it: a square
-PNG of 512 to 2048 px, under 2 MB, at `.claude-plugin/icon.png` in the folder. The build owns everything under
-`plugins/` and deletes files it did not write, so the icon has to come through the build (a source image it copies
-into each folder), not be dropped into a folder by hand.
+Every folder passes with no findings. Each carries the pack's icon at `.claude-plugin/icon.png` (a square PNG of 1024
+px, about 9 KB; the directory takes 512 to 2048 px, under 2 MB). The directory takes the icon only the first time a
+plugin is saved or submitted, so it was settled before any submission. The build owns everything under `plugins/` and
+deletes files it did not write, so the icon comes through the build: `pack.json` names `assets/icon.png`, which
+`python tools/draw_icon.py` draws, and `build_catalog.py` copies it into every folder. To change it, change
+`tools/skillpack/icon.py`, run both tools and commit the result; a test fails if the committed icon differs from a
+redraw.
 
 A new version reaches people who installed a plugin only when its `version` in `pack.json` rises. `python
 tools/validate.py --base origin/main` fails a change that alters a plugin's skills without raising it.
