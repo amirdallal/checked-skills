@@ -1,0 +1,31 @@
+{
+  "name": "webaudit-stress",
+  "purpose": "Finds what breaks a site under peak traffic or outages; static capacity review first, capped load test on a go.",
+  "category": "audit",
+  "suite": "webaudit",
+  "role": "member",
+  "inputs": [
+    {"name": "site", "kind": "text", "required": true, "description": "The path to the source code, and a non-production URL only if a load test is wanted."},
+    {"name": "profile", "kind": "profile", "required": true, "description": "Hosting, database, services, expected traffic and plan limits, in the shared webaudit field names.", "template": "assets/profile.md"},
+    {"name": "output_path", "kind": "text", "required": false, "description": "A file to write the report and any load scripts to."}
+  ],
+  "never": [
+    "Sends load to production, or to any host the user did not name and confirm for load.",
+    "Starts a load run without the user's go for that run, its rate cap, its duration cap and its abort rule.",
+    "Installs a load tool without the user's go.",
+    "Places real payments or sends real email as part of a test.",
+    "States a provider limit without its source and date, or a capacity figure it did not derive.",
+    "Sends, posts or publishes the report anywhere."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

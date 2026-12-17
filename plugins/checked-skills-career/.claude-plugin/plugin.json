@@ -1,0 +1,12 @@
+{
+  "name": "checked-skills-career",
+  "displayName": "checked-skills: Career",
+  "version": "1.0.0",
+  "description": "Prepare job applications and the material around them.",
+  "author": {
+    "name": "Amir Dallal"
+  },
+  "homepage": "https://github.com/amirdallal/checked-skills",
+  "repository": "https://github.com/amirdallal/checked-skills",
+  "license": "MIT"
+}

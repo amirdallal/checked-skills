@@ -1,0 +1,12 @@
+{
+  "name": "checked-skills-webaudit",
+  "displayName": "checked-skills: Web audit",
+  "version": "1.0.0",
+  "description": "Nine website audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and a master that merges them into one ranked report.",
+  "author": {
+    "name": "Amir Dallal"
+  },
+  "homepage": "https://github.com/amirdallal/checked-skills",
+  "repository": "https://github.com/amirdallal/checked-skills",
+  "license": "MIT"
+}

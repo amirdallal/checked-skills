@@ -8,79 +8,38 @@
     {
       "name": "career",
       "description": "Prepare job applications and the material around them.",
-      "source": "./",
-      "strict": false,
-      "category": "career",
-      "skills": [
-        "./skills/job-application-tailor"
-      ]
+      "source": "./plugins/checked-skills-career",
+      "category": "career"
     },
     {
       "name": "engineering",
       "description": "Review database, tenancy and CI changes before they reach production, and recover when tooling breaks.",
-      "source": "./",
-      "strict": false,
-      "category": "engineering",
-      "skills": [
-        "./skills/migration-safety-review",
-        "./skills/multi-tenant-guardian",
-        "./skills/self-hosted-runners",
-        "./skills/worktree-windows-rescue"
-      ]
+      "source": "./plugins/checked-skills-engineering",
+      "category": "engineering"
     },
     {
       "name": "research",
       "description": "Gather, weigh and cite evidence about a company, a market or a claim.",
-      "source": "./",
-      "strict": false,
-      "category": "research",
-      "skills": [
-        "./skills/lead-scout",
-        "./skills/sign-off-check",
-        "./skills/skill-scout",
-        "./skills/teardown"
-      ]
+      "source": "./plugins/checked-skills-research",
+      "category": "research"
     },
     {
       "name": "web",
       "description": "Move a client website safely: capture the old site, then cut over the new one.",
-      "source": "./",
-      "strict": false,
-      "category": "web",
-      "skills": [
-        "./skills/site-harvest",
-        "./skills/site-launch"
-      ]
+      "source": "./plugins/checked-skills-web",
+      "category": "web"
     },
     {
       "name": "webaudit",
       "description": "Nine website audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and a master that merges them into one ranked report.",
-      "source": "./",
-      "strict": false,
-      "category": "suite",
-      "skills": [
-        "./skills/webaudit",
-        "./skills/webaudit-admin",
-        "./skills/webaudit-code-quality",
-        "./skills/webaudit-ecommerce",
-        "./skills/webaudit-marketing",
-        "./skills/webaudit-performance",
-        "./skills/webaudit-security",
-        "./skills/webaudit-seo",
-        "./skills/webaudit-stress",
-        "./skills/webaudit-ux-a11y"
-      ]
+      "source": "./plugins/checked-skills-webaudit",
+      "category": "suite"
     },
     {
       "name": "writing",
       "description": "Draft documents a person sends under their own name, from facts they supply.",
-      "source": "./",
-      "strict": false,
-      "category": "writing",
-      "skills": [
-        "./skills/client-proposal",
-        "./skills/rtl-docx"
-      ]
+      "source": "./plugins/checked-skills-writing",
+      "category": "writing"
     }
   ]
 }

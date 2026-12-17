@@ -1,0 +1,12 @@
+{
+  "name": "checked-skills-research",
+  "displayName": "checked-skills: Research",
+  "version": "1.0.0",
+  "description": "Gather, weigh and cite evidence about a company, a market or a claim.",
+  "author": {
+    "name": "Amir Dallal"
+  },
+  "homepage": "https://github.com/amirdallal/checked-skills",
+  "repository": "https://github.com/amirdallal/checked-skills",
+  "license": "MIT"
+}

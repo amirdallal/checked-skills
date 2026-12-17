@@ -7,7 +7,7 @@ Only skills whose metadata has the right shape are generated from; the validator
 """
 import json
 
-from . import map_readme, site
+from . import map_readme, plugin_dirs, site
 from .model import SHARED, SHARED_DIR, SKILLS
 
 CATALOG = "CATALOG.md"
@@ -50,17 +50,22 @@ def plugin_of(s):
     return s.meta.get("suite") or s.meta["category"]
 
 
+def groups(skills):
+    """Disjoint plugins: one per suite, one per category for skills outside a suite. Empty ones are left out.
+    {plugin name: its skills sorted by name}, in name order."""
+    out = {}
+    for s in sorted(skills, key=lambda s: s.name):
+        out.setdefault(plugin_of(s), []).append(s)
+    return dict(sorted(out.items()))
+
+
 def plugins(pack, skills):
-    """Disjoint plugins: one per suite, one per category for skills outside a suite. Empty ones are left out."""
-    groups = {}
-    for s in skills:
-        groups.setdefault(plugin_of(s), []).append(s.name)
+    """The marketplace entries: each points at its generated plugin folder (plugin_dirs.py)."""
     suites, cats = cfg(pack, "suites"), cfg(pack, "categories")
     return [{"name": name,
              "description": str((suites.get(name) or cats.get(name) or {}).get("description", "")),
-             "source": "./", "strict": False,
-             "category": name if name in cats else "suite",
-             "skills": [f"./{SKILLS}/{n}" for n in sorted(groups[name])]} for name in sorted(groups)]
+             "source": f"./{plugin_dirs.folder(pack, name)}",
+             "category": name if name in cats else "suite"} for name in groups(skills)]
 
 
 def marketplace(pack, skills):
@@ -170,16 +175,23 @@ def expected(pack):
     skills = [s for s in pack.skills if usable(s)]
     files = {CATALOG: catalog(pack, skills), PROVENANCE: provenance(pack, skills), MARKETPLACE: marketplace(pack, skills)}
     files.update({f"{PAGES}/{s.name}.md": page(pack, s) for s in skills})
-    files.update(shared_files(pack, skills))
+    shared = shared_files(pack, skills)
+    files.update(shared)
     files.update(map_readme.files(pack, skills))
     files.update(site.files(pack, skills))
+    files.update(plugin_dirs.files(pack, groups(skills), shared))  # str for generated text, bytes for copies
     return files
+
+
+def encoded(data):
+    return data if isinstance(data, bytes) else data.encode("utf-8")
 
 
 def owned(pack):
     """Every file on disk that only the build may write: the build removes the ones it no longer expects."""
     root, out = pack.root, set()
-    for base in [root / PAGES, root / site.OUT] + [s.path / "references" / SHARED_DIR for s in pack.skills]:
+    for base in [root / PAGES, root / site.OUT, root / plugin_dirs.OUT] + \
+            [s.path / "references" / SHARED_DIR for s in pack.skills]:
         if base.is_dir():
             out |= {p.relative_to(root).as_posix() for p in base.rglob("*") if p.is_file()}
     return out | {f for f in (CATALOG, PROVENANCE, MARKETPLACE) if (root / f).is_file()}
@@ -188,11 +200,14 @@ def owned(pack):
 def stale(pack):
     """Return the generated paths that differ from what is on disk: (path, 'out of date' | 'missing' | 'not expected')."""
     exp, problems = expected(pack), []
-    for rel, text in sorted(exp.items()):
+    for rel, data in sorted(exp.items()):
         p = pack.root / rel
         if not p.is_file():
             problems.append((rel, "missing"))
-        elif p.read_bytes().replace(b"\r\n", b"\n") != text.encode("utf-8"):
+        elif isinstance(data, bytes):  # a byte copy (plugin_dirs.py): compared exactly, images included
+            if p.read_bytes() != data:
+                problems.append((rel, "out of date"))
+        elif p.read_bytes().replace(b"\r\n", b"\n") != data.encode("utf-8"):
             problems.append((rel, "out of date"))
     problems += [(rel, "not expected") for rel in sorted(owned(pack) - set(exp))]
     return problems + map_readme.problems(pack)
@@ -203,11 +218,11 @@ def write(pack):
     for rel in sorted(owned(pack) - set(exp)):
         (pack.root / rel).unlink()
         changed.append(f"removed {rel}")
-    for rel, text in sorted(exp.items()):
+    for rel, data in sorted(exp.items()):
         p = pack.root / rel
-        if p.is_file() and p.read_bytes() == text.encode("utf-8"):
+        if p.is_file() and p.read_bytes() == encoded(data):
             continue
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(text.encode("utf-8"))
+        p.write_bytes(encoded(data))
         changed.append(f"wrote {rel}")
     return changed

@@ -1,0 +1,16 @@
+{
+  "name": "note-tidy",
+  "purpose": "Turns rough meeting notes into decisions and actions with owners.",
+  "category": "writing",
+  "inputs": [
+    {"name": "notes", "kind": "text", "required": true, "description": "The notes, pasted in."},
+    {"name": "profile", "kind": "profile", "required": false, "description": "House style: tone, date format, list style.", "template": "assets/profile.example.md"}
+  ],
+  "never": ["Sends the result anywhere.", "Invents an owner for an action that has none."],
+  "provenance": {"status": "WROTE", "evidence": "Fictional fixture written for the tests.", "checked": "2026-12-14"},
+  "version": "1.1.0",
+  "changelog": [
+    {"version": "1.1.0", "date": "2026-12-14", "notes": "Reads an optional profile."},
+    {"version": "1.0.0", "date": "2026-12-01", "notes": "First release."}
+  ]
+}

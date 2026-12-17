@@ -47,7 +47,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/validate.py --base "origin/$BASE_REF"
 
-      - name: Generated files are current (CATALOG.md, marketplace, skill pages, shared copies)
+      - name: Generated files are current (CATALOG.md, marketplace, plugin folders, skill pages, shared copies)
         run: python tools/build_catalog.py --check
 
       - name: Project tests

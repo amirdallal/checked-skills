@@ -1,0 +1,32 @@
+{
+  "name": "webaudit-ux-a11y",
+  "purpose": "Audits usability and WCAG 2.2 AA accessibility on a site's key journeys: keyboard, screen reader, forms, mobile.",
+  "category": "audit",
+  "suite": "webaudit",
+  "role": "member",
+  "inputs": [
+    {"name": "site", "kind": "text", "required": true, "description": "The URL and the environment it is."},
+    {"name": "journeys", "kind": "text", "required": false, "description": "The three to five tasks that matter most on the site."},
+    {"name": "profile", "kind": "profile", "required": false, "description": "Audience, markets and compliance duties, in the shared webaudit field names.", "template": "assets/profile.md"},
+    {"name": "code", "kind": "text", "required": false, "description": "Path to the source, to point findings at components."},
+    {"name": "output_path", "kind": "text", "required": false, "description": "A file to write the report to."}
+  ],
+  "never": [
+    "Claims the site is \"WCAG compliant\" or \"accessible\" as a certification; it reports what it checked and found.",
+    "Submits a form or completes a purchase on production without the user's go.",
+    "Treats an automated score as proof that a page is accessible.",
+    "Edits, commits or pushes code.",
+    "Sends, posts or publishes the report anywhere."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "checked-skills-writing",
+  "displayName": "checked-skills: Writing",
+  "version": "1.0.0",
+  "description": "Draft documents a person sends under their own name, from facts they supply.",
+  "author": {
+    "name": "Amir Dallal"
+  },
+  "homepage": "https://github.com/amirdallal/checked-skills",
+  "repository": "https://github.com/amirdallal/checked-skills",
+  "license": "MIT"
+}

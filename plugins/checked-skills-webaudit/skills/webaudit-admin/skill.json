@@ -1,0 +1,31 @@
+{
+  "name": "webaudit-admin",
+  "purpose": "Audits a back office per staff role: real permission matrix, data exposure, forms, destructive actions, audit log.",
+  "category": "audit",
+  "suite": "webaudit",
+  "role": "member",
+  "inputs": [
+    {"name": "site", "kind": "text", "required": true, "description": "The admin URL and environment, the path to the source code, or both."},
+    {"name": "profile", "kind": "profile", "required": false, "description": "Admin URL, roles and their intended rights, auth and database, in the shared webaudit field names.", "template": "assets/profile.md"},
+    {"name": "test_accounts", "kind": "text", "required": false, "description": "One test account per staff role on a non-production environment."},
+    {"name": "output_path", "kind": "text", "required": false, "description": "A file to write the report to."}
+  ],
+  "never": [
+    "Creates, changes or deletes admin data on production without the user's go for that action.",
+    "Changes a real user's role or permissions, or creates staff accounts itself; test accounts come from the user.",
+    "Prints personal or payment data seen in the admin; findings say where it is, as `[redacted]`.",
+    "Edits, commits or pushes code.",
+    "Sends, posts or publishes the report anywhere."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.2",
+  "changelog": [
+    {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

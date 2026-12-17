@@ -1,0 +1,12 @@
+{
+  "name": "garden-check-soil",
+  "purpose": "Rates soil drainage, texture and acidity from a description.",
+  "category": "garden",
+  "suite": "garden-check",
+  "role": "member",
+  "inputs": [{"name": "soil", "kind": "text", "required": true, "description": "A description of the soil."}],
+  "never": ["Recommends a product by brand."],
+  "provenance": {"status": "WROTE", "evidence": "Fictional fixture written for the tests.", "checked": "2026-12-14"},
+  "version": "1.0.0",
+  "changelog": [{"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}]
+}

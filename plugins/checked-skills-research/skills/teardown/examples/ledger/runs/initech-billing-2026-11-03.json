@@ -1,0 +1,25 @@
+{
+  "run": {
+    "company": "Initech Billing",
+    "date": "2026-11-03",
+    "products": ["acme-books"],
+    "lenses": ["onboarding"],
+    "access": "public",
+    "memo": "teardowns/initech-billing-2026-11-03/memo.md"
+  },
+  "rows": [
+    {
+      "id": "initech-billing-01",
+      "idea": "Bring in past invoices from the old tool at signup",
+      "pattern": "Signup asks which tool the customer used before and imports its export file.",
+      "patternKey": "import-history-at-signup",
+      "lens": "onboarding",
+      "source": "teardowns/initech-billing-2026-11-03/memo.md#2-onboarding",
+      "evidence": [{"url": "https://initech.example.net/switch", "read": "2026-11-03", "kind": "claimed"}],
+      "fit": {
+        "acme-books": {"value": 5, "effort": "M", "confidence": 1, "flags": [],
+                       "note": "Same pattern as Globex; see globex-invoicing-01."}
+      }
+    }
+  ]
+}

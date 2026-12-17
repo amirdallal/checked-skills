@@ -1,0 +1,30 @@
+{
+  "name": "migration-safety-review",
+  "purpose": "Reviews a Postgres migration for locks, rewrites and deploy-order breaks before it reaches production.",
+  "category": "engineering",
+  "inputs": [
+    {"name": "migration", "kind": "file", "required": true, "description": "The migration as SQL files or pasted SQL; for an ORM migration, the SQL it generates."},
+    {"name": "context", "kind": "text", "required": false, "description": "Postgres version, row counts of the tables touched, the migration runner and its transaction mode, and whether the app serves traffic during the deploy."}
+  ],
+  "never": [
+    "Runs a migration, or any statement that changes data or schema, against any database.",
+    "Connects to a production database. It may suggest read-only queries (row counts, lock holders) for the user to run.",
+    "Guesses a table's size, the Postgres version or the runner's transaction mode: it asks, or says the finding depends on it.",
+    "Approves a migration that drops or renames something before confirming the running code no longer uses it.",
+    "Cancels or terminates a database session: it names the process and leaves the decision to the user."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "Written by Claude in the owner's session on 2026-05-21 (session transcript, marked custom in its plan table); traced in the program's provenance audit. Web searches for its distinctive sentences found no match (2026-12-14). Rewritten for the pack on 2026-12-14: lock facts corrected against the Postgres docs, pre-scan script and worked example added.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.5",
+  "changelog": [
+    {"version": "1.0.5", "date": "2026-12-15", "notes": "Description says it is a review only, not for running or applying a migration against any database, and its load-first line no longer names running commands; tuned on spent prompt sets under protocol v2 (evals/PROTOCOL-v2.md)."},
+    {"version": "1.0.4", "date": "2026-12-15", "notes": "Pre-scan lexer: a $ inside a name (a$tag$) no longer opens a dollar quote that hid the statements after it; a DO block written as a string (DO '...' or DO E'...') is read like DO $$...$$, and a DO in another language (plv8, plpython) is no longer read as SQL; a string that never closes inside a DO block exits 2 at its line. The scanner leaves no __pycache__ beside it."},
+    {"version": "1.0.3", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.2", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.1", "date": "2026-12-14", "notes": "Pre-scan lexer reads E'...' escape strings and nested block comments; before, a backslash-escaped quote hid every statement after it, and a nested comment's tail was read as SQL. A quote inside a quoted name no longer hides the rest of the file, SET lock_timeout = E'3s' is read, and a string or comment that never closes exits 2 instead of reporting the file clean."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

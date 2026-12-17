@@ -1,0 +1,29 @@
+{
+  "name": "teardown",
+  "purpose": "Studies another company and turns what it does well into a ranked, cited roadmap for your product.",
+  "category": "research",
+  "inputs": [
+    {"name": "company", "kind": "text", "required": true, "description": "The company to study."},
+    {"name": "product", "kind": "profile", "required": true, "template": "assets/product.example.md", "description": "What your product is, who it is for, its pricing, where its code and decisions live, and its rules."},
+    {"name": "output_dir", "kind": "text", "required": false, "description": "Folder for the memo and the idea ledger. Default teardowns/."},
+    {"name": "scope", "kind": "text", "required": false, "description": "Lenses, depth and access, from the interview."}
+  ],
+  "never": [
+    "Creates accounts, starts trials, accepts terms or grants access to anything; the user does that.",
+    "Clicks anything in a trial account that saves, submits, connects, buys or deletes.",
+    "Copies the company's code, text, images or brand.",
+    "Claims the user's product lacks something without a search that shows it.",
+    "Writes code, changes the product or publishes the memo; it only writes in the output folder.",
+    "Names or profiles individual reviewers, employees or customers."
+  ],
+  "provenance": {
+    "status": "WROTE",
+    "evidence": "Written by the pack's author (first commit 2026-10-19) and generalised for this pack on 2026-12-14. A web search for its most distinctive rule found no outside source.",
+    "checked": "2026-12-14"
+  },
+  "version": "1.0.1",
+  "changelog": [
+    {"version": "1.0.1", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
+    {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}
+  ]
+}

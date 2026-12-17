@@ -8,23 +8,14 @@
     {
       "name": "garden-check",
       "description": "A master skill that runs every garden check it finds installed.",
-      "source": "./",
-      "strict": false,
-      "category": "suite",
-      "skills": [
-        "./skills/garden-check",
-        "./skills/garden-check-soil"
-      ]
+      "source": "./plugins/fixture-pack-garden-check",
+      "category": "suite"
     },
     {
       "name": "writing",
       "description": "Tidy and draft text.",
-      "source": "./",
-      "strict": false,
-      "category": "writing",
-      "skills": [
-        "./skills/note-tidy"
-      ]
+      "source": "./plugins/fixture-pack-writing",
+      "category": "writing"
     }
   ]
 }
