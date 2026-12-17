@@ -32,15 +32,6 @@ def outline(shape, width):
     return (lambda x, y: abs(d(x, y)) - h), (x0 - h, y0 - h, x1 + h, y1 + h)
 
 
-def circle(cx, cy, r):
-    return (lambda x, y: math.hypot(x - cx, y - cy) - r), (cx - r, cy - r, cx + r, cy + r)
-
-
-def ring(cx, cy, r, width):
-    return (lambda x, y: abs(math.hypot(x - cx, y - cy) - r) - width / 2), \
-        (cx - r - width, cy - r - width, cx + r + width, cy + r + width)
-
-
 def polyline(points, width):
     """A stroke through `points` with round caps and joins."""
     segs = list(zip(points, points[1:]))
@@ -57,12 +48,6 @@ def polyline(points, width):
     return d, (min(xs) - half, min(ys) - half, max(xs) + half, max(ys) + half)
 
 
-def subtract(a, b):
-    """Shape a with shape b cut out of it."""
-    (da, box), (db, _) = a, b
-    return (lambda x, y: max(da(x, y), -db(x, y))), box
-
-
 class Canvas:
     """size x size pixels, RGBA, starting fully transparent (or filled with `background`)."""
 
@@ -71,13 +56,13 @@ class Canvas:
         fill = (*hex_rgb(background), 1.0) if background else (0, 0, 0, 0.0)
         self.px = [list(fill) for _ in range(size * size)]
 
-    def paint(self, shape, colour, opacity=1.0):
+    def paint(self, shape, colour):
         d, (x0, y0, x1, y1) = shape
         r, g, b = hex_rgb(colour)
         n = self.size
         for py in range(max(0, int(y0) - 1), min(n, int(math.ceil(y1)) + 1)):
             for px in range(max(0, int(x0) - 1), min(n, int(math.ceil(x1)) + 1)):
-                cover = min(1.0, max(0.0, 0.5 - d(px + 0.5, py + 0.5))) * opacity
+                cover = min(1.0, max(0.0, 0.5 - d(px + 0.5, py + 0.5)))
                 if cover <= 0:
                     continue
                 p = self.px[py * n + px]
@@ -108,10 +93,13 @@ def encode(rows, width, height):
 
 
 def pixels(png):
-    """(width, height, rows of RGBA bytes) of a PNG this module or png_palette wrote: 8-bit RGBA or indexed."""
+    """(width, height, rows of RGBA bytes) of a PNG this module or png_palette wrote: 8-bit RGBA or indexed. Raises
+    ValueError (or zlib.error) for anything else, a file that is not a PNG included."""
     head, idat, plte, trns = None, bytearray(), b"", b""
+    if not png.startswith(png_palette.SIG):
+        raise ValueError("not a PNG")
     for kind, body in png_palette.chunks(png):
-        if kind == b"IHDR":
+        if kind == b"IHDR" and len(body) == 13:
             head = struct.unpack(">IIBBBBB", body)
         elif kind == b"IDAT":
             idat += body
@@ -119,6 +107,8 @@ def pixels(png):
             plte = body
         elif kind == b"tRNS":
             trns = body
+    if head is None:
+        raise ValueError("no IHDR chunk")
     width, height, depth, kind = head[0], head[1], head[2], head[3]
     if depth != 8 or kind not in (3, 6):
         raise ValueError("only 8-bit RGBA or indexed PNGs are read here")

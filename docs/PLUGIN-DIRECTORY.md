@@ -25,7 +25,8 @@ plugin is saved or submitted, so it was settled before any submission. The build
 deletes files it did not write, so the icon comes through the build: `pack.json` names `assets/icon.png`, which
 `python tools/draw_icon.py` draws, and `build_catalog.py` copies it into every folder. To change it, change
 `tools/skillpack/icon.py`, run both tools and commit the result; a test fails if the committed icon differs from a
-redraw.
+redraw. `python tools/draw_icon.py --sheet assets/icon-review.png` redraws the review sheet: the icon at 512 px and
+at 32 px, on a light page and a dark one.
 
 A new version reaches people who installed a plugin only when its `version` in `pack.json` rises. `python
 tools/validate.py --base origin/main` fails a change that alters a plugin's skills without raising it.

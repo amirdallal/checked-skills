@@ -72,8 +72,8 @@ the same file, which means merge conflicts once there are fifty skills. The cata
 - `CATALOG.md`: one table per category, plus the suites.
 - `PROVENANCE.md`: one row per skill, with its status and evidence.
 - `.claude-plugin/marketplace.json`: the Claude Code plugin marketplace.
-- `plugins/<pack>-<plugin>/`: one self-contained folder per plugin (`.claude-plugin/plugin.json`, README, LICENSE and
-  byte copies of its skills), the form a plugin directory takes as one submission.
+- `plugins/<pack>-<plugin>/`: one self-contained folder per plugin (`.claude-plugin/plugin.json` and `icon.png`, README,
+  LICENSE and byte copies of its skills), the form a plugin directory takes as one submission.
 - `docs/skills/<name>.md`: each skill's page (what it needs, what it never does, install, changes). These pages are
   the short README per skill. They stay outside the skill folder, so installs carry only what the model uses.
 - `skills/<suite skill>/references/_shared/`: the shared copies.
@@ -88,9 +88,10 @@ the validator reports it.
 The marketplace has one plugin per suite, and one per category for the skills outside a suite. No skill appears in
 two plugins.
 
-Each entry points at its own generated folder, `plugins/<pack>-<plugin>/`, which holds a `plugin.json`, a README, the
-LICENSE and a byte copy of each of its skills. (Until v0.1.0 every entry used `"source": "./"`, `"strict": false` and
-a `skills` list; a plugin directory takes only a folder holding `plugin.json`, and installs only that folder.)
+Each entry points at its own generated folder, `plugins/<pack>-<plugin>/`, which holds a `plugin.json`, the pack's
+icon, a README, the LICENSE and a byte copy of each of its skills. (Until v0.1.0 every entry used `"source": "./"`,
+`"strict": false` and a `skills` list; a plugin directory takes only a folder holding `plugin.json`, and installs only
+that folder.)
 `skills/` stays the source: the copies are written by `python tools/build_catalog.py`, and `--check` fails on any byte
 that differs or any file left over. Copies, not symlinks: a plugin directory refuses links. The marketplace entry keeps
 the short name (`engineering`), so `claude plugin install engineering@checked-skills` still works; `plugin.json` carries

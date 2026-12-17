@@ -10,11 +10,11 @@
 antialiased in more than 256 colours and shipped as an indexed PNG (png_palette), so the redraw is compared after the
 same reduction. Standard library only.
 """
-import argparse, json, sys
+import argparse, json, sys, zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from skillpack import icon, raster  # noqa: E402
+from skillpack import icon, plugin_dirs, raster  # noqa: E402
 
 LIGHT, DARK = "#eef2f0", "#111a18"  # the pages of the README pictures, light and dark
 LARGE, SMALL = 512, 32
@@ -53,6 +53,14 @@ def sheet(rows):
     return raster.encode([bytes(r) for r in out], width, height)
 
 
+def current(path):
+    """The pixels of the icon on disk, or None when it is missing or not a PNG this tool reads (so it is redrawn)."""
+    try:
+        return raster.pixels(path.read_bytes())
+    except (OSError, ValueError, IndexError, zlib.error):
+        return None
+
+
 def run(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", default=".", help="the pack's root folder (default: .)")
@@ -61,10 +69,11 @@ def run(argv=None):
     a = ap.parse_args(argv)
     root = Path(a.root)
     rel = json.loads((root / "pack.json").read_text(encoding="utf-8")).get("icon")
-    if not isinstance(rel, str):
-        print("draw_icon: pack.json names no \"icon\"", file=sys.stderr)
+    target = plugin_dirs.icon_file(root, rel)
+    if target is None:
+        print("draw_icon: pack.json must name an \"icon\" path inside the pack, outside plugins/", file=sys.stderr)
         return 1
-    target, data = root / rel, icon.png()
+    data = icon.png()
     want = raster.pixels(data)  # what ships: the drawing after its palette reduction
     if a.sheet:
         Path(a.sheet).write_bytes(sheet(want[2]))
@@ -73,12 +82,12 @@ def run(argv=None):
         if not target.is_file():
             print(f"{rel}: missing: run python tools/draw_icon.py")
             return 1
-        if raster.pixels(target.read_bytes()) != want:
+        if current(target) != want:
             print(f"{rel}: differs from tools/skillpack/icon.py: run python tools/draw_icon.py")
             return 1
         print(f"draw_icon: {rel} matches the drawing")
         return 0
-    if target.is_file() and raster.pixels(target.read_bytes()) == want:
+    if current(target) == want:
         print(f"draw_icon: {rel} already matches the drawing")
         return 0
     target.parent.mkdir(parents=True, exist_ok=True)

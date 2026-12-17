@@ -103,15 +103,20 @@ def readme(pack, plugin, skills, has_license):
     return "\n".join(lines) + "\n"
 
 
-def icon_path(pack):
-    """The pack's icon file named in pack.json, or None when it names none (or names a path outside the pack)."""
-    rel = pack.config.get("icon")
-    if not isinstance(rel, str) or not rel:
+def icon_file(root, rel):
+    """root/rel when rel is a plain relative path inside the pack and outside plugins/ (which the build owns and would
+    delete it from), else None. plugins/ is matched as Windows and macOS would: any case, trailing dots or spaces."""
+    if not isinstance(rel, str) or not rel or "\\" in rel or ":" in rel:
         return None
     p = PurePosixPath(rel)
-    if p.is_absolute() or not p.parts or ".." in p.parts or p.parts[0] == OUT or "\\" in rel or ":" in rel:
+    if p.is_absolute() or not p.parts or ".." in p.parts or p.parts[0].lower().rstrip(". ") == OUT:
         return None
-    return pack.root / rel
+    return root / rel
+
+
+def icon_path(pack):
+    """The pack's icon file named in pack.json, or None when it names none (or names a path outside the pack)."""
+    return icon_file(pack.root, pack.config.get("icon"))
 
 
 def check_icon(pack):
@@ -125,7 +130,7 @@ def check_icon(pack):
     if not p.is_file():
         return [("pack.json", f"icon {rel!r} does not exist: run python tools/draw_icon.py")]
     data = p.read_bytes()
-    if not data.startswith(PNG_SIG) or data[12:16] != b"IHDR":
+    if len(data) < 33 or not data.startswith(PNG_SIG) or data[12:16] != b"IHDR":  # signature + a whole IHDR chunk
         return [(rel, "the icon must be a PNG")]
     width, height = struct.unpack(">II", data[16:24])
     out = []
