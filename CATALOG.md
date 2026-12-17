@@ -47,8 +47,8 @@
 
 | Skill | What it does | Needs | Plugin |
 |---|---|---|---|
-| [`site-harvest`](docs/skills/site-harvest.md) | Capture an old website read-only: page inventory, verbatim copy, full-size images, every old URL and a redirect map | site; saved copy (optional); export (optional); new site (optional); project folder | `web` |
-| [`site-launch`](docs/skills/site-launch.md) | Run a website's go-live as gated steps: indexing, redirects, a DNS table the user enters, read-only proof, rollback | launch profile; redirect map (optional); site source (optional) | `web` |
+| [`site-harvest`](docs/skills/site-harvest.md) | Capture an old website read-only: page inventory, verbatim copy, full-size images, every old URL and a redirect map. | site; saved copy (optional); export (optional); new site (optional); project folder | `web` |
+| [`site-launch`](docs/skills/site-launch.md) | Run a website's go-live as gated steps: indexing, redirects, a DNS table the user enters, read-only proof, rollback. | launch profile; redirect map (optional); site source (optional) | `web` |
 
 ## Writing
 

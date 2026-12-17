@@ -23,6 +23,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Node for the README install test (tests/test_readme_install.py), which runs the pinned skills CLI.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
       # No rsvg-convert here: with it, readme-check also demands the two PNGs byte for byte, and they are not
       # committed yet (they are rendered at the publish gate). readme-check still compares the SVGs and text.
       - name: README follows the standard

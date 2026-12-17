@@ -7,7 +7,7 @@ SVG moved on, and `--check` warns about a stale one without failing: CI cannot r
 import hashlib, shutil, struct, subprocess, zlib
 from xml.sax.saxutils import escape
 
-from . import map_data as md
+from . import map_data as md, png_palette
 from .skills_map import render
 
 OUT = ".github"
@@ -113,8 +113,8 @@ def png_current(root):
 
 
 def render_png(root):
-    """Write the 2x PNG fallback from the light SVG with rsvg-convert, recording the SVG's hash in it. Returns a
-    message; never fails a build."""
+    """Write the 2x PNG fallback from the light SVG with rsvg-convert, reduced to an indexed PNG (png_palette), and
+    record the SVG's hash in it. Returns a message; never fails a build."""
     exe, out = shutil.which("rsvg-convert"), root / OUT / PNG
     if not exe:
         return f"skills map: rsvg-convert not found; {OUT}/{PNG} is older than its SVG: render it where it exists"
@@ -123,7 +123,7 @@ def render_png(root):
                        capture_output=True)
     except (OSError, subprocess.CalledProcessError) as e:
         return f"skills map: rsvg-convert failed ({e}); {OUT}/{PNG} not re-rendered"
-    out.write_bytes(stamp(out.read_bytes(), source_hash(root)))
+    out.write_bytes(stamp(png_palette.to_palette(out.read_bytes()), source_hash(root)))
     return f"wrote {OUT}/{PNG}"
 
 

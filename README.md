@@ -100,8 +100,8 @@ Search them, filter by category or result, and copy any install command on the
 |  | [`sign-off-check`](docs/skills/sign-off-check.md) | Checks a plan, recommendation or done-claim against evidence and returns one verdict before sign-off. | below its bar 2/5 |
 |  | [`skill-scout`](docs/skills/skill-scout.md) | Mines your past agent sessions for repeated work and ranks which tasks are worth turning into skills. | met its bar 5/5 |
 |  | [`teardown`](docs/skills/teardown.md) | Studies another company and turns what it does well into a ranked, cited roadmap for your product. | met its bar 4/5 |
-| Web delivery | [`site-harvest`](docs/skills/site-harvest.md) | Capture an old website read-only: page inventory, verbatim copy, full-size images, every old URL and a redirect map | below its bar 3/5 |
-|  | [`site-launch`](docs/skills/site-launch.md) | Run a website's go-live as gated steps: indexing, redirects, a DNS table the user enters, read-only proof, rollback | met its bar 5/5 |
+| Web delivery | [`site-harvest`](docs/skills/site-harvest.md) | Capture an old website read-only: page inventory, verbatim copy, full-size images, every old URL and a redirect map. | below its bar 3/5 |
+|  | [`site-launch`](docs/skills/site-launch.md) | Run a website's go-live as gated steps: indexing, redirects, a DNS table the user enters, read-only proof, rollback. | met its bar 5/5 |
 | Writing | [`client-proposal`](docs/skills/client-proposal.md) | Drafts a client proposal, quote, statement of work or handover guide from your own business profile. | met its bar 4/5 |
 |  | [`rtl-docx`](docs/skills/rtl-docx.md) | Makes Word documents in Hebrew, Arabic, Persian or Urdu read right to left, with mixed text in order. | met its bar 5/5 |
 <!-- skills-map:end -->

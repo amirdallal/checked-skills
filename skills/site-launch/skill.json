@@ -1,6 +1,6 @@
 {
   "name": "site-launch",
-  "purpose": "Run a website's go-live as gated steps: indexing, redirects, a DNS table the user enters, read-only proof, rollback",
+  "purpose": "Run a website's go-live as gated steps: indexing, redirects, a DNS table the user enters, read-only proof, rollback.",
   "category": "web",
   "inputs": [
     {"name": "launch profile", "kind": "profile", "required": true, "template": "assets/launch-profile.example.md", "description": "Domains, scenario, host and project, how the preview is kept out of search, who controls DNS, where mail is handled"},
@@ -20,8 +20,13 @@
     "evidence": "First written by the pack's author in his private site toolkit (commit 65a0b4c, 2026-10-13); rewritten host-neutral for this pack. Web search on its most distinctive sentence, 2026-12-14: no match.",
     "checked": "2026-12-14"
   },
-  "version": "1.0.3",
+  "version": "1.0.4",
   "changelog": [
+    {
+      "version": "1.0.4",
+      "date": "2026-12-17",
+      "notes": "The purpose line ends with a full stop, like every other skill's. No change to what the skill does."
+    },
     {
       "version": "1.0.3",
       "date": "2026-12-15",
