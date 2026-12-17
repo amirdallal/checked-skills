@@ -52,4 +52,7 @@ jobs:
 
       - name: Project tests
         working-directory: tests
+        # The README install test must run here, not skip.
+        env:
+          REQUIRE_CLI_TEST: "1"
         run: python -m unittest -v

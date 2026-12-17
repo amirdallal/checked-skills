@@ -89,6 +89,11 @@ class PaletteTest(unittest.TestCase):
         got = pixels(out)
         for y in range(110):
             self.assertEqual(got[y], rows[y], f"row {y}: an area colour moved")
+        # The edge colours take a near palette colour, not any one: at most a 40-step move per premultiplied channel.
+        pre = png_palette.premultiplied
+        worst = max(png_palette.distance(pre(int.from_bytes(bytes(a), sys.byteorder)), pre(int.from_bytes(bytes(b), sys.byteorder)))
+                    for y in range(110, 120) for a, b in zip(rows[y], got[y]))
+        self.assertLessEqual(worst, 4 * 40 * 40, "an edge colour moved too far")
 
     def test_anything_else_is_returned_unchanged(self):
         rgb = (png_palette.SIG + png_palette.chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))

@@ -1,15 +1,18 @@
-"""The README's install commands, run as a stranger would, install exactly the skills the README promises.
+"""The README's install forms select exactly the skills the README promises.
 
-Each `npx skills add amirdallal/checked-skills ...` line in the README is read from the README itself, its GitHub
-source swapped for this checkout (so a pull request tests its own tree), and run with the pinned skills CLI from an
-empty project with HOME pointed at an empty folder. What lands in `.claude/skills/` must be exactly what that form
-promises, byte for byte:
+Each `npx skills add amirdallal/checked-skills --skill ...` line in the README is read from the README itself, its
+GitHub source swapped for this checkout (so a pull request tests its own tree, not the published one), and run with
+the pinned skills CLI for the claude-code agent (`-a claude-code -y`, which the README leaves to the CLI's prompt) from
+an empty project with HOME pointed at an empty folder. The arguments are split as a POSIX shell splits them. What
+lands in `.claude/skills/` must be exactly what that form promises, file for file and byte for byte:
 
 - one skill (`--skill migration-safety-review`, the Quick start): that skill;
 - a suite (`--skill webaudit 'webaudit-*'`): every skill whose skill.json names the webaudit suite;
 - everything (`--skill '*'`): every folder under skills/.
 
-Needs Node 22.20 or later and the network (npx fetches the CLI). Skipped when npx is missing or SKIP_CLI_TEST=1.
+The fetch from GitHub itself is proven once by hand after each release, not here. Needs Node 22.20 or later and the
+network (npx fetches the CLI). Skipped when npx is missing or SKIP_CLI_TEST=1, unless REQUIRE_CLI_TEST=1 (set in CI),
+which turns a missing npx into a failure so the proof cannot silently stop running.
 """
 import json, os, re, shlex, shutil, subprocess, tempfile, unittest
 from pathlib import Path
@@ -60,8 +63,8 @@ def promised(argv):
 
 
 def tree(folder):
-    """Every file under a folder, as {relative path: bytes with LF line ends}."""
-    return {p.relative_to(folder).as_posix(): p.read_bytes().replace(b"\r\n", b"\n")
+    """Every file under a folder, as {relative path: bytes}."""
+    return {p.relative_to(folder).as_posix(): p.read_bytes()
             for p in sorted(folder.rglob("*")) if p.is_file() and "__pycache__" not in p.parts}
 
 
@@ -84,9 +87,15 @@ class ReadmeFormsTest(unittest.TestCase):
                          "the README's 'webaudit-*' pattern must match exactly the suite's members")
 
 
-@unittest.skipIf(os.environ.get("SKIP_CLI_TEST") == "1", "SKIP_CLI_TEST=1")
-@unittest.skipUnless(shutil.which("npx"), "npx is not on PATH")
+REQUIRED = os.environ.get("REQUIRE_CLI_TEST") == "1"
+
+
+@unittest.skipIf(os.environ.get("SKIP_CLI_TEST") == "1" and not REQUIRED, "SKIP_CLI_TEST=1")
+@unittest.skipUnless(shutil.which("npx") or REQUIRED, "npx is not on PATH")
 class ReadmeInstallTest(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(shutil.which("npx"), "REQUIRE_CLI_TEST=1 but npx is not on PATH")
+
     def install(self, argv):
         """Run one README form from an empty project and an empty home; return (project, home, CLI output)."""
         tmp = tempfile.TemporaryDirectory()

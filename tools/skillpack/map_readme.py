@@ -123,7 +123,12 @@ def render_png(root):
                        capture_output=True)
     except (OSError, subprocess.CalledProcessError) as e:
         return f"skills map: rsvg-convert failed ({e}); {OUT}/{PNG} not re-rendered"
-    out.write_bytes(stamp(png_palette.to_palette(out.read_bytes()), source_hash(root)))
+    png = out.read_bytes()
+    try:
+        png = png_palette.to_palette(png)
+    except (ValueError, IndexError, zlib.error, struct.error):
+        pass  # keep rsvg-convert's own PNG: larger, never wrong
+    out.write_bytes(stamp(png, source_hash(root)))
     return f"wrote {OUT}/{PNG}"
 
 
