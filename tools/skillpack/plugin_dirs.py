@@ -23,6 +23,7 @@ from .model import SHARED_DIR, SKILLS
 
 OUT = "plugins"
 MANIFEST = ".claude-plugin/plugin.json"
+PRIVACY = "PRIVACY.md"  # the pack's privacy note, linked from every manifest when it exists
 ICON = ".claude-plugin/icon.png"  # where a plugin directory looks for the listing icon
 ICON_PX = (512, 2048)  # a plugin directory takes a square PNG this many pixels a side, under ICON_BYTES
 ICON_BYTES = 2 * 1024 * 1024
@@ -74,6 +75,8 @@ def manifest(pack, plugin):
             "homepage": f"https://github.com/{repo}",
             "repository": f"https://github.com/{repo}",
             "license": str(c.get("license", ""))}
+    if (pack.root / PRIVACY).is_file():  # a plugin directory asks for the policy's address
+        data["privacyPolicyUrl"] = f"https://github.com/{repo}/blob/main/{PRIVACY}"
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 

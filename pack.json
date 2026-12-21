@@ -7,11 +7,11 @@
   "icon": "assets/icon.png",
   "categories": {
     "audit": {"title": "Audits", "description": "Check a website or codebase against a standard and report what to fix, in order.", "version": "1.0.0"},
-    "research": {"title": "Research", "description": "Gather, weigh and cite evidence about a company, a market or a claim.", "version": "1.0.0"},
-    "writing": {"title": "Writing", "description": "Draft documents a person sends under their own name, from facts they supply.", "version": "1.0.0"},
-    "career": {"title": "Career", "description": "Prepare job applications and the material around them.", "version": "1.0.0"},
-    "engineering": {"title": "Engineering", "description": "Review database, tenancy and CI changes before they reach production, and recover when tooling breaks.", "version": "1.0.0"},
-    "web": {"title": "Web delivery", "description": "Move a client website safely: capture the old site, then cut over the new one.", "version": "1.0.0"}
+    "research": {"title": "Research", "description": "Gather, weigh and cite evidence about a company, a market or a claim.", "version": "1.0.1"},
+    "writing": {"title": "Writing", "description": "Draft documents a person sends under their own name, from facts they supply.", "version": "1.0.1"},
+    "career": {"title": "Career", "description": "Prepare job applications and the material around them.", "version": "1.0.1"},
+    "engineering": {"title": "Engineering", "description": "Review database, tenancy and CI changes before they reach production, and recover when tooling breaks.", "version": "1.0.1"},
+    "web": {"title": "Web delivery", "description": "Move a client website safely: capture the old site, then cut over the new one.", "version": "1.0.1"}
   },
   "suites": {
     "webaudit": {"title": "Web audit", "description": "Nine website audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and a master that merges them into one ranked report.", "version": "1.0.1"}
