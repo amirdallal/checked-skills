@@ -102,3 +102,32 @@ a skill, a per-skill bar can only catch gross failures; the pooled bar over abou
 with statistical weight.
 
 It is not part of CI: it costs money and needs a signed-in CLI. Run it before you change a description.
+
+## Try a set with the built-in command
+
+Claude Code has its own eval command, `claude plugin eval`. `tools/builtin_eval.py` turns a prompt set into cases for
+it, so you can check with the stock command that a skill loads when it should and stays quiet when it should not:
+
+```sh
+python tools/builtin_eval.py write --skill webaudit-seo --set authored --out ../seo-cases   # or --plugin webaudit
+cd ../seo-cases
+claude plugin eval ./checked-skills-webaudit --ablation none --runs 1 --model haiku --max-cost-usd 1 --no-publish --trust-plugin --output-dir ./results
+cd -
+python tools/builtin_eval.py rates ../seo-cases ../seo-cases/results/aggregate-result.json
+```
+
+**These rates are not comparable with [RESULTS.md](RESULTS.md).** It is a different harness: each run starts in an
+empty folder, not in the fictional project; the model sees one plugin's skills, not the whole pack; it may use
+`Skill`, `Read`, `Glob` and `Grep` but not start a subagent; and a run goes on to its end (at most 20 turns), so a skill loaded late still
+counts. The published numbers all come from `run_evals.py`.
+
+**Every run is a model call on your account.** `--max-cost-usd` stops the command from starting another run once the
+ceiling is passed. `--limit 2` on `write` keeps the first two prompts on each side, for a cheap first try.
+
+- `write` calls no model. It copies the plugin folder to `--out`, which must be new or empty and outside this
+  repository, and adds one case per prompt there. The prompts are copied unchanged.
+- Keep `--ablation none`: the default also runs every case without the plugin, which doubles the cost, and `rates`
+  refuses a two-arm result.
+- The command exits 1 when any case misses, so one missed prompt is enough. `rates` is what gives the two rates. It
+  prints none, and exits 2, when a case is missing or a run failed, was stopped or hit the turn limit.
+- `--trust-plugin` skips the question whether you trust the plugin's code. Read the folder first if it is not yours.
