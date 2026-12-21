@@ -22,8 +22,9 @@
     "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
     "checked": "2026-12-14"
   },
-  "version": "1.0.2",
+  "version": "1.0.3",
   "changelog": [
+    {"version": "1.0.3", "date": "2026-12-21", "notes": "Names the capability, a command-line HTTP client, in the tools it needs; same steps."},
     {"version": "1.0.2", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
     {"version": "1.0.1", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},
     {"version": "1.0.0", "date": "2026-12-14", "notes": "First release."}

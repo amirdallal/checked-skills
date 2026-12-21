@@ -23,8 +23,8 @@ engine documentation, not folklore, as the standard.
 
 ## Tools it needs
 
-A way to fetch raw HTML and headers (`curl` or a web fetch tool) and, to compare rendering, a browser the agent can
-drive. Without a browser, the audit checks raw HTML only and says rendering was not compared.
+A way to fetch raw HTML and headers (a command-line HTTP client or a web fetch tool) and, to compare rendering, a
+browser the agent can drive. Without a browser, the audit checks raw HTML only and says rendering was not compared.
 
 ## Rules
 

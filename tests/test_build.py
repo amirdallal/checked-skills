@@ -170,6 +170,14 @@ class PluginFolders(PackCase):
             words = (base / "README.md").read_text(encoding="utf-8").split("```")[0::2]
             self.assertGreaterEqual(len(" ".join(words).split()), 40, "a plugin directory wants a README of 40+ words")
 
+    def test_manifest_links_the_privacy_note_only_when_the_pack_has_one(self):
+        rel = f"{self.BASE}/.claude-plugin/plugin.json"
+        self.assertNotIn("privacyPolicyUrl", json.loads(self.read(rel)))
+        self.path("PRIVACY.md").write_text("# Privacy\n", encoding="utf-8")
+        self.build()
+        self.assertEqual(json.loads(self.read(rel))["privacyPolicyUrl"],
+                         "https://github.com/example/fixture-pack/blob/main/PRIVACY.md")
+
     def test_marketplace_points_at_the_folders_under_the_short_names(self):
         plugins = json.loads(self.read(".claude-plugin/marketplace.json"))["plugins"]
         self.assertEqual({p["name"]: p["source"] for p in plugins},

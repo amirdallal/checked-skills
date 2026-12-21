@@ -310,6 +310,7 @@ findings that held up were fixed, most with a regression test in `tests/`.
 - Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md), including the steps for adding a skill and the policy for
   AI-assisted contributions.
 - Security: report a vulnerability privately, as described in [SECURITY.md](SECURITY.md).
+- [Privacy](PRIVACY.md): no server and no telemetry; what the skills do contact.
 - Licence: MIT, see [LICENSE](LICENSE).
 - Citation: see [CITATION.cff](CITATION.cff); GitHub's "Cite this repository" button reads it.
 
