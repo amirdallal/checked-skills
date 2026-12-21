@@ -4,7 +4,7 @@
 
 Audits what search engines receive: crawling, indexing signals, metadata, structured data, sitemaps, links.
 
-Category: Audits · Version 1.0.2 · Provenance: WROTE
+Category: Audits · Version 1.0.3 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -35,6 +35,7 @@ Or copy `skills/webaudit-seo/` into `~/.claude/skills/`. The folder is complete 
 
 ## Changes
 
+- **1.0.3** (2026-12-21): Names the capability, a command-line HTTP client, in the tools it needs; same steps.
 - **1.0.2** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.1** (2026-12-14): Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.0** (2026-12-14): First release.

@@ -1,4 +1,4 @@
-<!-- GENERATED from shared/webaudit/rules.md, suite webaudit 1.0.0. Edit that file, then run python tools/build_catalog.py. -->
+<!-- GENERATED from shared/webaudit/rules.md, suite webaudit 1.0.1. Edit that file, then run python tools/build_catalog.py. -->
 
 # Rules of engagement
 

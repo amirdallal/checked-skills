@@ -4,7 +4,7 @@
 
 Runs the installed webaudit audits on one site and merges their findings into one ranked report with a fix plan.
 
-Category: Audits · Version 1.0.2 · Provenance: WROTE
+Category: Audits · Version 1.0.3 · Provenance: WROTE
 Suite: `webaudit` (the master skill). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -34,6 +34,7 @@ Or copy `skills/webaudit/` into `~/.claude/skills/`. The folder is complete on i
 
 ## Changes
 
+- **1.0.3** (2026-12-21): Shared references name suite version 1.0.1; the skill itself does the same as before.
 - **1.0.2** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.1** (2026-12-14): Install commands name the repository's new name, checked-skills.
 - **1.0.0** (2026-12-14): First release.
