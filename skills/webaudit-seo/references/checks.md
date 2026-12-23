@@ -6,10 +6,11 @@ there rather than from memory; they change.
 
 ## Fetching
 
-- Raw HTML as a crawler gets it: `curl -sL -A "Mozilla/5.0 (compatible; audit)" <url>`. Compare with the rendered DOM
-  from a browser. Main content, links, title, canonical and structured data should be in the raw HTML, or the site
-  depends on rendering.
-- Headers: `curl -sI <url>` for status, redirects, `X-Robots-Tag`, `Link: rel=canonical`.
+- Raw HTML as a crawler gets it: one plain request that follows redirects and runs no JavaScript, with the user agent
+  `Mozilla/5.0 (compatible; audit)`. Compare with the rendered DOM from a browser. Main content, links, title,
+  canonical and structured data should be in the raw HTML, or the site depends on rendering.
+- Headers: request only the response headers, without following redirects, for status, redirects, `X-Robots-Tag`,
+  `Link: rel=canonical`.
 - One request at a time, a few seconds apart, a sample of each page type.
 
 ## Crawling and robots

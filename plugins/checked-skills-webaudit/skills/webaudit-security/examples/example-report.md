@@ -20,10 +20,10 @@ first (under an hour), then add a rate limit to sign-in.
 ### SEC-001 · Any customer can read another customer's booking
 - Severity: P0 · Confidence: confirmed · Effort: XS
 - Evidence: GET /api/bookings/311 as customer B returned customer A's booking (200). Code: src/routes/bookings.ts:48
-  calls findById(req.params.id) with no owner filter.
+  calls findById() with the id from the URL and no owner filter.
 - Scope: all bookings; one route.
 - Impact: names, phone numbers and appointment times of every customer are readable by any account holder.
-- Fix: query by id and req.user.id together; return 404 when nothing matches.
+- Fix: query by the booking id and the signed-in user's id together; return 404 when nothing matches.
 - Verify the fix: repeat as customer B, expect 404; as customer A, expect 200.
 - Attack: sign up, open your own booking, change the id in the URL.
 - Standard: OWASP ASVS V8, CWE-639

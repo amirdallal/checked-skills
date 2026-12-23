@@ -1,4 +1,4 @@
-<!-- GENERATED from shared/webaudit/profile-fields.md, suite webaudit 1.0.1. Edit that file, then run python tools/build_catalog.py. -->
+<!-- GENERATED from shared/webaudit/profile-fields.md, suite webaudit 1.0.2. Edit that file, then rebuild. -->
 
 # Site profile fields
 

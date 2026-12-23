@@ -17,7 +17,7 @@ that stack's tools, and say in the report that you did. Chapter numbers refer to
 - [login] With the lowest staff role, call one endpoint reserved for a higher role. Expect 403.
 
 Probes:
-- Next.js: `rg -n "use server" app src` and every `app/**/route.ts`; check each exported handler for an auth and
+- Next.js: every file containing `"use server"` and every `app/**/route.ts`; check each exported handler for an auth and
   ownership check before the data call.
 - Express or Fastify: list `router.(get|post|put|patch|delete)` and check the middleware chain for each.
 - Django: views without `login_required` or permission classes; querysets not filtered by `request.user`.
@@ -42,9 +42,9 @@ Probes:
 - [code] State-changing requests protected against cross-site request forgery: framework CSRF tokens, or session
   cookies with `SameSite` plus an origin check (CWE-352).
 
-Probes: WordPress `wp-config.php` keys and salts set, `DISALLOW_FILE_EDIT` on, XML-RPC disabled if unused, user
-enumeration through `/?author=1` and the REST users endpoint, admin accounts with two-factor; WooCommerce order and
-customer endpoints requiring keys.
+Probes: WordPress keys and salts set in its main configuration file, `DISALLOW_FILE_EDIT` on, XML-RPC disabled if
+unused, user enumeration through `/?author=1` and the REST users endpoint, admin accounts with two-factor; WooCommerce
+order and customer endpoints requiring keys.
 
 ## 2a. Tokens and third-party sign-in (ASVS V9, V10)
 
@@ -56,10 +56,11 @@ customer endpoints requiring keys.
 
 ## 3. Secrets (ASVS V13, V14)
 
-- [code] No keys in the repository or its history. Search without printing values: `git log -S"<key prefix>" --all
-  --oneline --name-only` for each provider's documented key prefix, and `git grep -l "<key prefix>"` for the current
-  tree; or a secret scanner in its redacting mode, if one is installed. Never use `git log -p` or a plain `grep` that
-  prints matching lines. Report the commit, file and line, never the value.
+- [code] No keys in the repository or its history. Search without printing values. In the whole history (every branch, tag,
+  remote branch and stash), find the commits that added or removed each provider's documented key prefix (the version control system's search by
+  changed text), listing commit ids and file names only. In the current tree, list only the names of the files that
+  contain it. Or use a secret scanner in its redacting mode, if one is installed. Never print a commit's changes, and
+  never run a search that prints the matching lines. Report the commit, file and line, never the value.
 - [code] Search for key prefixes from the providers the profile lists (payment, email, cloud, database); look each
   prefix up in the provider's documentation.
 - [code] Variables exposed to the browser (`NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*`, `REACT_APP_*`) hold nothing secret.
@@ -95,17 +96,21 @@ customer endpoints requiring keys.
 
 ## 7. Headers and transport (ASVS V3, V12)
 
-- [url] `curl -sI <url>` on the home page, a signed-in page and an API route. Expect: HTTPS redirect, HSTS,
+- [url] Request only the response headers, without following redirects, of the home page, a signed-in page and an API
+  route. Expect: HTTPS redirect, HSTS,
   `Content-Security-Policy` (at least `frame-ancestors`, `object-src 'none'`, no `unsafe-inline` for scripts where
   avoidable), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, a `Permissions-Policy`.
 - [url] CORS: `Access-Control-Allow-Origin: *` together with credentials, or a reflected origin, is a finding.
 - [url] TLS: no old protocol versions; certificate valid. Public TLS checkers can publish the host names they scan;
-  use their "do not show results" option, or check locally with `openssl s_client`, and ask the user first.
+  use their "do not show results" option, or check from this machine with a TLS client already installed, and ask the user
+  first.
 
 ## 8. Dependencies (ASVS V15)
 
-- [code] Run the ecosystem's audit: `npm audit --omit=dev`, `pnpm audit`, `pip-audit`, `bundle audit`,
-  `composer audit`. Report high and critical items that are reachable in production code.
+- [code] Run the ecosystem's own dependency audit (JavaScript, Python, Ruby and PHP each have one, in the package
+  manager or as a separate tool): the report only, never its automatic fix, and without development-only packages where
+  it can leave them out. If the tool is not installed, ask before installing it, or list the dependency audit under
+  "Not checked". Report high and critical items that are reachable in production code.
 - [code] Framework on a supported version line with current security patches.
 - Hosted platforms: themes, apps and plugins updated; abandoned ones listed.
 

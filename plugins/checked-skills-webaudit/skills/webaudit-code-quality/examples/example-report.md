@@ -30,7 +30,7 @@ with the payment module: surface its errors and add tests for the price calculat
 ## Appendix: checks run
 | Command | Exit | Result |
 |---|---|---|
-| npm run typecheck | 0 | 0 errors |
-| npm run lint | 0 | 0 errors, 12 warnings |
-| npm test | 0 | 84 passed, 3 skipped (no reason given) |
+| the project's `typecheck` script | 0 | 0 errors |
+| the project's `lint` script | 0 | 0 errors, 12 warnings |
+| the project's `test` script | 0 | 84 passed, 3 skipped (no reason given) |
 ```

@@ -5,9 +5,9 @@ Use the first route that is available. Do not block the audit on installing tool
 | Need | Preferred | Fallback |
 |---|---|---|
 | Field data (real visitors) | The site's own real-user monitoring, if the user shares it | PageSpeed Insights field section (Chrome UX Report), public sites with enough traffic only |
-| Lab trace | A browser performance trace (for example the Chrome DevTools MCP's trace and insight tools) | Lighthouse CLI, if installed: `npx --no-install lighthouse <url> --only-categories=performance --form-factor=mobile --output=json`; else the PageSpeed Insights page for public URLs |
+| Lab trace | A browser performance trace (for example the Chrome DevTools MCP's trace and insight tools) | Lighthouse, only if already installed: the performance category alone, mobile form factor, JSON output; else the PageSpeed Insights page for public URLs |
 | Bytes and requests | The trace's network table | Download size and time to first byte of each resource, read with any HTTP client that does not ask for compression, discarding the body |
-| Bundle make-up | The framework's analyzer, if configured (`ANALYZE=true` builds, `source-map-explorer`, `vite-bundle-visualizer`) | Sizes of the built chunks in the build output |
+| Bundle make-up | The framework's analyzer, if configured (a build with its analyze switch on, `source-map-explorer`, `vite-bundle-visualizer`) | Sizes of the built chunks in the build output |
 
 ## Recording a number
 
