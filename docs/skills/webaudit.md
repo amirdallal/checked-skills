@@ -4,7 +4,7 @@
 
 Runs the webaudit audits you have against one site and merges their findings into one ranked report with a fix plan.
 
-Category: Audits · Version 1.0.6 · Provenance: WROTE
+Category: Audits · Version 1.0.7 · Provenance: WROTE
 Suite: `webaudit` (the master skill). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -34,6 +34,7 @@ Or copy `skills/webaudit/` into `~/.claude/skills/`. The folder is complete on i
 
 ## Changes
 
+- **1.0.7** (2026-12-23): Step 4 only names the chosen members that are not available, carries on with the rest and records why each did not run. The other steps and the description are the same.
 - **1.0.6** (2026-12-23): The description loses one word before 'webaudit audits'; the published load rates were measured with the earlier text and not measured again. The steps are the same.
 - **1.0.5** (2026-12-23): Rewords which audits it runs (those present) and the shared rule on adding tools; the description and the steps are the same.
 - **1.0.4** (2026-12-23): Says which members are missing and points to the pack's page instead of giving commands; adding one is the user's to do. The advice to keep each member's work apart is reworded.

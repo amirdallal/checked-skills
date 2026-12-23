@@ -23,8 +23,9 @@
     "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
     "checked": "2026-12-14"
   },
-  "version": "1.0.6",
+  "version": "1.0.7",
   "changelog": [
+    {"version": "1.0.7", "date": "2026-12-23", "notes": "Shared references name suite version 1.0.5; the skill itself does the same as before."},
     {"version": "1.0.6", "date": "2026-12-23", "notes": "Shared references name suite version 1.0.4; the skill itself does the same as before."},
     {"version": "1.0.5", "date": "2026-12-23", "notes": "The shared rule on adding tools is reworded and as strict as before; the skill itself does the same as before."},
     {"version": "1.0.4", "date": "2026-12-23", "notes": "The shared rule on adding tools names what it covers instead of commands, and is as strict as before; the skill itself does the same as before."},

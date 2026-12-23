@@ -3,7 +3,7 @@
   plugins/<pack>-<plugin>/
     .claude-plugin/plugin.json   name, version, description, author, license, links
     .claude-plugin/icon.png      a byte copy of the pack's icon (pack.json "icon"), when it names one
-    README.md                    what the plugin holds and where to get it (no commands: a plugin directory refuses them)
+    README.md                    what the plugin holds and where to get it (no commands: docs/PLUGIN-DIRECTORY.md)
     LICENSE                      a copy of the pack's LICENSE (when the pack has one)
     skills/<name>/...            a byte copy of every file in skills/<name>/
 

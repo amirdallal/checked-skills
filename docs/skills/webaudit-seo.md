@@ -4,7 +4,7 @@
 
 Audits what search engines receive: crawling, indexing signals, metadata, structured data, sitemaps, links.
 
-Category: Audits · Version 1.0.6 · Provenance: WROTE
+Category: Audits · Version 1.0.7 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -35,6 +35,7 @@ Or copy `skills/webaudit-seo/` into `~/.claude/skills/`. The folder is complete 
 
 ## Changes
 
+- **1.0.7** (2026-12-23): Shared references name suite version 1.0.5; the skill itself does the same as before.
 - **1.0.6** (2026-12-23): Shared references name suite version 1.0.4; the skill itself does the same as before.
 - **1.0.5** (2026-12-23): The shared rule on adding tools is reworded and as strict as before; the skill itself does the same as before.
 - **1.0.4** (2026-12-23): Names each capability instead of a command; same checks, thresholds and safety rules.

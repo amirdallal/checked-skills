@@ -165,7 +165,8 @@ def shared_files(pack, skills):
             except UnicodeDecodeError:
                 continue  # reported by the validator
             rel_src = f.relative_to(pack.root).as_posix()
-            # No command here: this text ships inside a plugin folder, and a plugin directory refuses commands.
+            # No command here: this text ships inside a plugin folder, and commands stay out of those as a caution
+            # (docs/PLUGIN-DIRECTORY.md).
             head = (f"<!-- GENERATED from {rel_src}, suite {sid} {version}. Edit that file, then rebuild. -->\n\n"
                     if f.suffix == ".md" else "")
             out[f"{SKILLS}/{s.name}/references/{SHARED_DIR}/{f.relative_to(src).as_posix()}"] = head + text

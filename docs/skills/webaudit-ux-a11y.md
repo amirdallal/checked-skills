@@ -4,7 +4,7 @@
 
 Audits usability and WCAG 2.2 AA accessibility on a site's key journeys: keyboard, screen reader, forms, mobile.
 
-Category: Audits · Version 1.0.6 · Provenance: WROTE
+Category: Audits · Version 1.0.7 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -35,6 +35,7 @@ Or copy `skills/webaudit-ux-a11y/` into `~/.claude/skills/`. The folder is compl
 
 ## Changes
 
+- **1.0.7** (2026-12-23): Shared references name suite version 1.0.5; the skill itself does the same as before.
 - **1.0.6** (2026-12-23): Shared references name suite version 1.0.4; the skill itself does the same as before.
 - **1.0.5** (2026-12-23): Rewords the text on tools already present and on adding new ones; same checks, thresholds and safety rules.
 - **1.0.4** (2026-12-23): Names each capability instead of a command; same checks, thresholds and safety rules.

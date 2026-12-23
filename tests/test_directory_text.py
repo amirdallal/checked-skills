@@ -1,8 +1,9 @@
-"""The two plugins submitted to a plugin directory hold none of the text it refuses.
+"""The two plugins submitted to a plugin directory hold none of the text we keep out of them as a caution.
 
-The directory's policy check matches words in every file: any form of "install", download and shell commands, package
-manager names, $VARIABLES, and the names of settings, credentials and agent files and of hooks. The rules below are our
-own reading of what it says, not its scanner: green here does not promise a pass there.
+That is any form of "install", download and shell commands, package manager names, $VARIABLES, and the names of
+settings, credentials and agent files and of hooks. The directory names the file it refuses and a short label, not the
+text, so these rules are our own guess at what to avoid, not its scanner: webaudit 1.0.4 passed them all and was still
+refused (docs/PLUGIN-DIRECTORY.md).
 
 The scan reads plugins/, which build_catalog.py --check keeps equal to its sources. To fix a red line, name the
 capability instead of the command in skills/, shared/ or tools/skillpack/plugin_dirs.py, then rebuild. There are no
@@ -15,9 +16,10 @@ from helpers import REPO
 SUBMITTED = ("plugins/checked-skills-career", "plugins/checked-skills-webaudit")
 BINARY = {".png"}
 
-# (what it is, pattern, flags). Tool names match in any case, because the directory matches words, not commands.
+# (what it is, pattern, flags). Tool names match in any case and in plain prose, to be on the careful side.
 RULES = [(what, re.compile(pattern, flags)) for what, pattern, flags in (
-    # Any form of the word, in any sentence: the directory refused a file for "installed" in plain prose.
+    # Any form of the word, in any sentence. Our caution only: the directory's label "(install)" is not known to mean
+    # the word, and removing it did not get webaudit accepted.
     ("install", r"\w*install\w*", re.I),
     ("plugin command", r"/plugin\b|\bplugin marketplace\b|\bmarketplace add\b|\bskills add\b", re.I),
     ("package manager", r"\b(?:npm|npx|pnpm|yarn|bunx?|pip3?|pipx|pip-audit|uvx?|poetry|brew|homebrew|apt|apt-get|winget"
