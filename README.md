@@ -321,4 +321,5 @@ findings that held up were fixed, most with a regression test in `tests/`.
 
 Part of [Amir Dallal's open-source work](https://github.com/amirdallal). Also:
 [webmcp-parity](https://github.com/amirdallal/webmcp-parity) ·
-[takeout-receipt](https://github.com/amirdallal/takeout-receipt)
+[takeout-receipt](https://github.com/amirdallal/takeout-receipt) ·
+[scar-checks](https://github.com/amirdallal/scar-checks)
