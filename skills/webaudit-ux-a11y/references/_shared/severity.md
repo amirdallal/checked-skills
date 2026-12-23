@@ -1,4 +1,4 @@
-<!-- GENERATED from shared/webaudit/severity.md, suite webaudit 1.0.5. Edit that file, then rebuild. -->
+<!-- GENERATED from shared/webaudit/severity.md, suite webaudit 1.0.6. Edit that file, then rebuild. -->
 
 # Severity, effort and confidence
 

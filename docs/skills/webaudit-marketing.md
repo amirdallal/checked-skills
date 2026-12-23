@@ -4,7 +4,7 @@
 
 Reviews whether a site persuades its audience: message, voice, proof, calls to action, pricing, capture, tracking.
 
-Category: Audits · Version 1.0.7 · Provenance: WROTE
+Category: Audits · Version 1.0.8 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -35,6 +35,7 @@ Or copy `skills/webaudit-marketing/` into `~/.claude/skills/`. The folder is com
 
 ## Changes
 
+- **1.0.8** (2026-12-23): Shared references name suite version 1.0.6; the skill itself does the same as before.
 - **1.0.7** (2026-12-23): Shared references name suite version 1.0.5; the skill itself does the same as before.
 - **1.0.6** (2026-12-23): Shared references name suite version 1.0.4; the skill itself does the same as before.
 - **1.0.5** (2026-12-23): The shared rule on adding tools is reworded and as strict as before; the skill itself does the same as before.

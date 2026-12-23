@@ -14,6 +14,6 @@
     "web": {"title": "Web delivery", "description": "Move a client website safely: capture the old site, then cut over the new one.", "version": "1.0.1"}
   },
   "suites": {
-    "webaudit": {"title": "Web audit", "description": "Nine website audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and a master that merges them into one ranked report.", "version": "1.0.5"}
+    "webaudit": {"title": "Web audit", "description": "Nine website audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and a master that merges them into one ranked report.", "version": "1.0.6"}
   }
 }

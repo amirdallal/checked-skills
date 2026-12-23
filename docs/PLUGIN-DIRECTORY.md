@@ -36,27 +36,29 @@ hold no install steps, download or shell commands, package manager names, `$VARI
 credentials and agent files or of hooks. A skill names the capability ("request only the response headers") and not the
 command, and a plugin's README points to this repository for how to get it.
 
-Web audit 1.0.2, 1.0.3 and 1.0.4 were each refused with the label "(install)" for one file,
-`skills/webaudit/SKILL.md`. We first took the label for the word "install". That was wrong, or at least not the whole
-reason:
+What we know as of 2026-12-23. Web audit 1.0.2, 1.0.3 and 1.0.4 were each refused with the label "(install)" for one
+file, `skills/webaudit/SKILL.md`. We first took the label for the word "install":
 
 - In 1.0.2 the word was in 30 of the plugin's files, and only this one was named.
 - 1.0.3 kept the word in one place, that file's `description` ("It runs the installed webaudit audits").
 - 1.0.4 held no form of the word anywhere, and was refused the same way.
+- 1.0.5 changed one thing in that file: step 4, about chosen audits that are missing, no longer says where to get one.
+  It was accepted.
 
-Which text the label means is not known. Version 1.0.5 rewrites the step about members that are missing, so that it no
-longer says where to get one. That is a guess, not a known cause.
+So the label very likely meant that step, not the word. The directory has not confirmed it. The lesson: a skill does not
+tell a reader where to get a missing skill or plugin. It names what is missing and carries on with the rest.
 
-The description edit in 1.0.4 stays for now. The published load rates were measured with the earlier description and
-not measured again, so the edit is recorded in [`evals/description-edits.json`](../evals/description-edits.json), and
-the README, the skills map, the site and [the evals README](../evals/README.md) say so.
+1.0.4 had also dropped the word "installed" from the description. The published load rates were measured with the
+earlier description, so 1.0.6, the version after the accepted one, puts it back exactly as it was measured. When this
+was written, the directory had not yet checked 1.0.6; its answer will show whether that one word matters. If it refuses
+that version, the way to keep the results on show with a shorter description is a recorded edit (see
+[the evals README](../evals/README.md)).
 
-`tests/test_directory_text.py` fails when any of the text listed above comes back, the word "install" included, with no
-exceptions. Write "present" or "add" instead, and keep a safety rule as strict as it was: the agent still asks before
-it adds or downloads anything. The test is our own caution, not the directory's scanner: a green test does not promise
-a pass, and 1.0.4 was refused with it green. The other four plugins are not
-submitted, and some of their skills need commands, so the test does not cover them. Before submitting one, add its
-folder to the test.
+`tests/test_directory_text.py` fails when any of the text listed above comes back, with no exceptions. It looks for
+install steps and commands, not for the word in a plain sentence, and it cannot see a sentence that says where to get a
+skill: check that by reading. The test is our own caution, not the directory's scanner: a green test does not promise a
+pass, and 1.0.4 was refused with it green. The other four plugins are not submitted, and some of their skills need
+commands, so the test does not cover them. Before submitting one, add its folder to the test.
 
 ## Versions
 

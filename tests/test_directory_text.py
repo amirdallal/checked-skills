@@ -1,9 +1,11 @@
 """The two plugins submitted to a plugin directory hold none of the text we keep out of them as a caution.
 
-That is any form of "install", download and shell commands, package manager names, $VARIABLES, and the names of
-settings, credentials and agent files and of hooks. The directory names the file it refuses and a short label, not the
-text, so these rules are our own guess at what to avoid, not its scanner: webaudit 1.0.4 passed them all and was still
-refused (docs/PLUGIN-DIRECTORY.md).
+That is install steps, download and shell commands, package manager names, $VARIABLES, and the names of settings,
+credentials and agent files and of hooks. The directory names the file it refuses and a short label, not the text, so
+these rules are our own guess at what to avoid, not its scanner: webaudit 1.0.4 passed them all and was still refused.
+
+The lesson from that, which no rule here can check: a skill must not tell a reader where to get a missing skill or
+plugin. webaudit 1.0.5 was accepted once its step about missing members stopped doing so (docs/PLUGIN-DIRECTORY.md).
 
 The scan reads plugins/, which build_catalog.py --check keeps equal to its sources. To fix a red line, name the
 capability instead of the command in skills/, shared/ or tools/skillpack/plugin_dirs.py, then rebuild. There are no
@@ -18,9 +20,9 @@ BINARY = {".png"}
 
 # (what it is, pattern, flags). Tool names match in any case and in plain prose, to be on the careful side.
 RULES = [(what, re.compile(pattern, flags)) for what, pattern, flags in (
-    # Any form of the word, in any sentence. Our caution only: the directory's label "(install)" is not known to mean
-    # the word, and removing it did not get webaudit accepted.
-    ("install", r"\w*install\w*", re.I),
+    # Steps and commands, not the word in a plain sentence: removing the word did not get webaudit accepted.
+    ("install step", r"^#+ .*\binstall(?:ation|ing)?\b|\binstall(?:ation)? (?:commands?|steps?|instructions)\b"
+                     r"|\bplugin install\b|^\s*(?:(?:\d+[.)]|[-*])\s+)?\**(?:re)?install\b|\bto (?:re)?install\b", re.I),
     ("plugin command", r"/plugin\b|\bplugin marketplace\b|\bmarketplace add\b|\bskills add\b", re.I),
     ("package manager", r"\b(?:npm|npx|pnpm|yarn|bunx?|pip3?|pipx|pip-audit|uvx?|poetry|brew|homebrew|apt|apt-get|winget"
                         r"|choco|cargo|rubygems|composer)\b|\b(?:gem|bundle) (?:install|audit|exec|add)\b", re.I),
@@ -64,8 +66,9 @@ class Rules(unittest.TestCase):
     """Each rule catches what it is for, and leaves the wording the skills use instead."""
 
     REFUSED = {
-        "install": ["## Install", "give the install command", "Ask before installing anything.", "if it is already installed",
-                    "Installs a tool", "the installation", "uninstall it", "the runner's no-install mode"],
+        "install step": ["## Install", "### Installation", "## How to install it", "give the install command",
+                         "Install steps:", "the installation instructions", "claude plugin install career",
+                         "1. Install the plugin", "- Reinstall the audit", "**Install**", "To install it, run:"],
         "plugin command": ["/plugin add career", "claude plugin marketplace add a/b", "skills add a/b"],
         "package manager": ["npx skills add a/b", "| npm test | 0 |", "`pip-audit`", "`bundle audit`", "`uvx`"],
         "download or shell command": ["`curl -sI <url>`", "`git log -p`", "`rg -n x`", "python tools/build_catalog.py",
@@ -80,7 +83,8 @@ class Rules(unittest.TestCase):
         "code that looks like an address": ["window.top", "findById(req.params.id)"],
         "link that is not [text](target)": ["[page][1]", "<https://example.com>"],
     }
-    FINE = ["Ask before adding or downloading any tool.", "Request only the response headers of a hashed static asset.",
+    FINE = ["Ask before adding or downloading any tool.", "It runs the installed webaudit audits (security, load).",
+            "Ask before installing anything.", "Request only the response headers of a hashed static asset.",
             "the project's own type checker, if it is already present", "<!-- GENERATED from pack.json. -->",
             "Example env files contain placeholders only.", "the payment webhook trusts any caller",
             "[the pack's page](https://github.com/amirdallal/checked-skills)", "bundles, variants and a digital product",
