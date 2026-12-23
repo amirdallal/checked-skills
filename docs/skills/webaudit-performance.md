@@ -4,7 +4,7 @@
 
 Measures LCP, INP, CLS and TTFB on key pages and traces each slow metric to its cause and a fix.
 
-Category: Audits · Version 1.0.4 · Provenance: WROTE
+Category: Audits · Version 1.0.5 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -34,6 +34,7 @@ Or copy `skills/webaudit-performance/` into `~/.claude/skills/`. The folder is c
 
 ## Changes
 
+- **1.0.5** (2026-12-23): Rewords the text on tools already present and on adding new ones; same checks, thresholds and safety rules.
 - **1.0.4** (2026-12-23): Names each capability instead of a command; same checks, thresholds and safety rules.
 - **1.0.3** (2026-12-21): The byte and timing fallback says what to measure, with any HTTP client; same steps.
 - **1.0.2** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).

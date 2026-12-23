@@ -22,7 +22,7 @@ the report says which is which.
 ## Tools it needs
 
 A browser the agent can drive with performance tracing (for example a Chrome DevTools MCP server), or Lighthouse
-already installed, or the public PageSpeed Insights page for public URLs. Without any of these, the audit reviews code
+already present, or the public PageSpeed Insights page for public URLs. Without any of these, the audit reviews code
 and response headers only, reports no metric values, and says so in its first line.
 
 ## Rules

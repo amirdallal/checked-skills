@@ -54,5 +54,5 @@ total effort from the effort scale.
 
 ## 7. Coverage
 
-The merged report's "Not checked" line lists every member not run (not installed, not chosen, or no access) and every
+The merged report's "Not checked" line lists every member not run (not present, not chosen, or no access) and every
 area a member itself reported as not checked.

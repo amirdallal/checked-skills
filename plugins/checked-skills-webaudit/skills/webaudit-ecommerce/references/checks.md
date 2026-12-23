@@ -67,6 +67,6 @@
 ## Hosted platforms
 
 On Shopify, WooCommerce, BigCommerce and similar, the core payment logic belongs to the platform. Focus on theme and
-app changes to the cart and checkout, installed apps that touch orders or stock, notification templates, shipping and
+app changes to the cart and checkout, apps on the store that touch orders or stock, notification templates, shipping and
 tax settings. Test orders go through a development, staging or duplicate store whose gateway is already in test mode;
 never switch a live store's gateway to test mode, because real customers could not pay while it is switched.

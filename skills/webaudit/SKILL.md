@@ -6,7 +6,7 @@ license: MIT
 
 # Web audit (master)
 
-Plans a website audit, runs the webaudit member skills it finds installed, and merges their reports into one: every
+Plans a website audit, runs the webaudit member skills it finds present, and merges their reports into one: every
 finding once, ranked by the same severity scale, with the problems that share a cause grouped and a fix order. Each
 member also works on its own; this skill adds the plan, the merge and the cross-cutting view.
 

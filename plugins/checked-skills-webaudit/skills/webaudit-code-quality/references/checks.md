@@ -8,11 +8,11 @@ each hit before calling it a finding.
 | Ecosystem | Type check | Lint | Tests | Dead code |
 |---|---|---|---|---|
 | TypeScript | the project's own TypeScript compiler, checking only, with no files written | the project's `lint` script | the project's `test` script | Knip if configured |
-| Python | mypy or Pyright if configured | Ruff, checking only | pytest | Vulture if installed |
-| Ruby | Sorbet or Steep if configured | RuboCop | the Rails test task or RSpec | Debride if installed |
+| Python | mypy or Pyright if configured | Ruff, checking only | pytest | Vulture if present |
+| Ruby | Sorbet or Steep if configured | RuboCop | the Rails test task or RSpec | Debride if present |
 | PHP | PHPStan or Psalm if configured | PHP_CodeSniffer, or Pint in its test mode | PHPUnit or Pest | PHPStan's unused-code rules |
 
-Run only the copy of a tool that is already installed, never one fetched for the audit without the user's yes, and only
+Run only the copy of a tool that is already present, never one fetched for the audit without the user's yes, and only
 in a mode that reports without changing a source file. Use the project's own scripts when they exist; they carry the right flags. A tool that is not
 configured is not run; its absence can be a finding (no type checking on a payment codebase is P1).
 
@@ -63,7 +63,7 @@ configured is not run; its absence can be a finding (no type checking on a payme
 
 - Largest files: count the lines of every file under version control and list the 20 longest. Over about 400 lines in
   one module with mixed concerns is worth a finding when it sits on a risk path.
-- Circular imports: Madge's circular-import report (TypeScript, if installed); pydeps or import errors at start-up
+- Circular imports: Madge's circular-import report (TypeScript, if present); pydeps or import errors at start-up
   (Python).
 - The same business rule (price, tax, stock, permission) implemented in two places.
 - Unused exports, files and dependencies from the dead-code tool; dependencies in the manifest never imported.

@@ -11,7 +11,7 @@ A load test can take a site down, run up bills and send real messages. Every ste
    and stop unless the user removes the sharing.
 3. **Terms.** The user confirms their hosting and CDN allow load tests, or checks with the provider. Some providers
    require notice or forbid them.
-4. **Tool.** Use a load tool already installed (k6, Artillery, Locust, autocannon, hey, wrk). Ask before installing one.
+4. **Tool.** Use a load tool already present (k6, Artillery, Locust, autocannon, hey, wrk). Ask before adding or downloading one.
 5. **Plan for each run**, shown to the user before it starts:
    - journeys and requests (read-only first; any write journey uses test-mode payments and creates listed test data);
    - arrival rate cap (start at the expected normal rate, step up, never above the agreed maximum);
