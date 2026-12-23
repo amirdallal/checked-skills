@@ -49,10 +49,11 @@ So the label very likely meant that step, not the word. The directory has not co
 tell a reader where to get a missing skill or plugin. It names what is missing and carries on with the rest.
 
 1.0.4 had also dropped the word "installed" from the description. The published load rates were measured with the
-earlier description, so 1.0.6, the version after the accepted one, puts it back exactly as it was measured. When this
-was written, the directory had not yet checked 1.0.6; its answer will show whether that one word matters. If it refuses
-that version, the way to keep the results on show with a shorter description is a recorded edit (see
-[the evals README](../evals/README.md)).
+earlier description, so 1.0.6, the version after the accepted one, puts it back exactly as it was measured. 1.0.6 passed
+the security scan and was then refused as an update to a live plugin ("Text changed in a plugin with commands"), a rule
+that refuses any text change while the plugin holds web addresses, "download" and similar text; it named
+`example-report.md` and `report-format.md` files, not the description. So 1.0.5 stays live, and the refusal says nothing
+about the word.
 
 `tests/test_directory_text.py` fails when any of the text listed above comes back, with no exceptions. It looks for
 install steps and commands, not for the word in a plain sentence, and it cannot see a sentence that says where to get a
