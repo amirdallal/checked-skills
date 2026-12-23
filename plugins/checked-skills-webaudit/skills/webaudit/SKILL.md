@@ -63,10 +63,9 @@ A member's name may carry a plugin prefix (for example `webaudit:webaudit-seo`).
    Run order when several are chosen: security, code-quality, ecommerce, admin, ux-a11y, performance, seo, marketing,
    then stress last (it is the only one that generates load, and only on a separate go). Show the plan with what each
    member will need, and wait for the user's choice.
-4. **Check which members are present.** The webaudit plugin holds all ten skills; a member can be missing only when the
-   skills were added one by one. Name each chosen member that is not available as a skill, and say that
-   [the pack's page](https://github.com/amirdallal/checked-skills) has it. Adding it is the user's to do: never add it
-   yourself. Carry on with the rest, and record each skipped member under "Members not run".
+4. **Check which members are available.** Tell the user which chosen members are not available as skills, by name.
+   Work only with the skills already available: carry on with the rest, and record each one that did not run, with the
+   reason, under "Members not run".
 5. **Run.** Run each member by its skill name, passing the site, the profile and the access granted. Keep each
    member's report whole. Tell the user about any P0 as soon as it is found; do not wait for the other members.
    A full run of nine audits is long (often several hours) and fills the context. Tell the user before starting.

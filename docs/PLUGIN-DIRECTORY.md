@@ -28,26 +28,33 @@ deletes files it did not write, so the icon comes through the build: `pack.json`
 redraw. `python tools/draw_icon.py --sheet assets/icon-review.png` redraws the review sheet: the icon at 512 px and
 at 32 px, on a light page and a dark one.
 
-## Text the directory refuses
+## Text kept out of the submitted plugins
 
-Career and Web audit are the two plugins submitted. After its security scan, the directory checks the words in every
-file of a plugin, and it refuses install steps, download and shell commands, package manager names, `$VARIABLES`, and
-the names of settings, credentials and agent files and of hooks. So a skill in these two plugins names the capability
-("request only the response headers") and not the command, and a plugin's README points to this repository for how to
-get it.
+Career and Web audit are the two plugins submitted. After its security scan, the directory runs a policy check on a
+plugin's files. It names the file it refuses and a short label, not the text it means. To be careful, these two plugins
+hold no install steps, download or shell commands, package manager names, `$VARIABLES`, or names of settings,
+credentials and agent files or of hooks. A skill names the capability ("request only the response headers") and not the
+command, and a plugin's README points to this repository for how to get it.
 
-The word "install" alone gets a file refused, in any form and in plain prose: Web audit 1.0.2 was refused for it. Write
-"present" or "add" instead, and keep a safety rule as strict as it was: the agent still asks before it adds or
-downloads anything. Whether the directory accepts "download" in plain prose is not known yet.
+Web audit 1.0.2, 1.0.3 and 1.0.4 were each refused with the label "(install)" for one file,
+`skills/webaudit/SKILL.md`. We first took the label for the word "install". That was wrong, or at least not the whole
+reason:
 
-Web audit 1.0.3 was refused for its last use, in the `description` of `skills/webaudit/SKILL.md` ("It runs the
-installed webaudit audits"). Version 1.0.4 drops that word. The published load rates were measured with the earlier
-description and not measured again, so the edit is recorded in
-[`evals/description-edits.json`](../evals/description-edits.json), and the README, the skills map, the site and
-[the evals README](../evals/README.md) say so.
+- In 1.0.2 the word was in 30 of the plugin's files, and only this one was named.
+- 1.0.3 kept the word in one place, that file's `description` ("It runs the installed webaudit audits").
+- 1.0.4 held no form of the word anywhere, and was refused the same way.
 
-`tests/test_directory_text.py` fails when such text comes back, with no exceptions. It is our own reading of the
-directory's words, not the directory's scanner: a green test does not promise a pass. The other four plugins are not
+Which text the label means is not known. Version 1.0.5 rewrites the step about members that are missing, so that it no
+longer says where to get one. That is a guess, not a known cause.
+
+The description edit in 1.0.4 stays for now. The published load rates were measured with the earlier description and
+not measured again, so the edit is recorded in [`evals/description-edits.json`](../evals/description-edits.json), and
+the README, the skills map, the site and [the evals README](../evals/README.md) say so.
+
+`tests/test_directory_text.py` fails when any of the text listed above comes back, the word "install" included, with no
+exceptions. Write "present" or "add" instead, and keep a safety rule as strict as it was: the agent still asks before
+it adds or downloads anything. The test is our own caution, not the directory's scanner: a green test does not promise
+a pass, and 1.0.4 was refused with it green. The other four plugins are not
 submitted, and some of their skills need commands, so the test does not cover them. Before submitting one, add its
 folder to the test.
 
