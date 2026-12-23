@@ -22,8 +22,9 @@
     "evidence": "The author's own written statement of authorship (2026-12-14). A private version was in use from 2026-04-10; web searches for distinctive sentences on 2026-12-14 found no match. Rewritten and generalised for this pack.",
     "checked": "2026-12-14"
   },
-  "version": "1.0.7",
+  "version": "1.0.8",
   "changelog": [
+    {"version": "1.0.8", "date": "2026-12-23", "notes": "The description is again, word for word, the one the published load rates were measured with. The steps are the same."},
     {"version": "1.0.7", "date": "2026-12-23", "notes": "Step 4 only names the chosen members that are not available, carries on with the rest and records why each did not run. The other steps and the description are the same."},
     {"version": "1.0.6", "date": "2026-12-23", "notes": "The description loses one word before 'webaudit audits'; the published load rates were measured with the earlier text and not measured again. The steps are the same."},
     {"version": "1.0.5", "date": "2026-12-23", "notes": "Rewords which audits it runs (those present) and the shared rule on adding tools; the description and the steps are the same."},
