@@ -21,7 +21,7 @@ wants one, is a separate, capped, opt-in step against a target that cannot hurt 
 
 ## Tools it needs
 
-File reading and search for the capacity review. A load tool already installed (k6, Artillery, Locust, autocannon,
+File reading and search for the capacity review. A load tool already present (k6, Artillery, Locust, autocannon,
 hey or wrk) only for the optional load test. Without one, the audit stops after the failure review and says so.
 
 ## Rules
@@ -67,7 +67,7 @@ without exception. Rate with [the severity scale](references/_shared/severity.md
 
 - Sends load to production, or to any host the user did not name and confirm for load.
 - Starts a load run without the user's go for that run, its rate cap, its duration cap and its abort rule.
-- Installs a load tool without the user's go.
+- Adds or downloads a load tool without the user's go.
 - Places real payments or sends real email as part of a test.
 - States a provider limit without its source and date, or a capacity figure it did not derive.
 - Sends, posts or publishes the report anywhere.

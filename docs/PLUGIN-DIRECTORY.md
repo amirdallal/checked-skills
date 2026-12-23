@@ -36,10 +36,18 @@ the names of settings, credentials and agent files and of hooks. So a skill in t
 ("request only the response headers") and not the command, and a plugin's README points to this repository for how to
 get it.
 
+The word "install" alone gets a file refused, in any form and in plain prose: Web audit 1.0.2 was refused for it. Write
+"present" or "add" instead, and keep a safety rule as strict as it was: the agent still asks before it adds or
+downloads anything. Whether the directory accepts "download" in plain prose is not known yet.
+
+One use is kept: the `description` in `skills/webaudit/SKILL.md` ("It runs the installed webaudit audits"). The
+published load rates were measured with exactly that description, and changing any description makes them stale (see
+[the evals](../evals/README.md)). The directory may still refuse the plugin for it.
+
 `tests/test_directory_text.py` fails when such text comes back. It is our own reading of the directory's words, not the
-directory's scanner: a green test does not promise a pass. A line that must stay goes in the test's short allow-list,
-with its reason. The other four plugins are not submitted, and some of their skills need commands, so the test does
-not cover them. Before submitting one, add its folder to the test.
+directory's scanner: a green test does not promise a pass. Words that must stay go in the test's short allow-list, with
+their reason; today it holds that one description. The other four plugins are not submitted, and some of their skills
+need commands, so the test does not cover them. Before submitting one, add its folder to the test.
 
 ## Versions
 

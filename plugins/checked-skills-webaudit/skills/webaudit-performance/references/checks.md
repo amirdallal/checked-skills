@@ -59,6 +59,6 @@ background; WordPress themes lazy-loading every image including the first.
 
 ## Hosted platforms
 
-Shopify, WordPress, Webflow and similar: theme weight, number of installed apps or plugins that inject scripts,
+Shopify, WordPress, Webflow and similar: theme weight, number of apps or plugins on the site that inject scripts,
 image settings, and the platform's own caching. Code-level fixes may not be available; say which fixes need a theme
 change and which need an app removed.

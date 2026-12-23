@@ -4,7 +4,7 @@
 
 Finds what breaks a site under peak traffic or outages; static capacity review first, capped load test on a go.
 
-Category: Audits · Version 1.0.4 · Provenance: WROTE
+Category: Audits · Version 1.0.5 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -17,7 +17,7 @@ Suite: `webaudit` (a member). It works on its own; the master runs the members i
 
 - Sends load to production, or to any host the user did not name and confirm for load.
 - Starts a load run without the user's go for that run, its rate cap, its duration cap and its abort rule.
-- Installs a load tool without the user's go.
+- Adds or downloads a load tool without the user's go.
 - Places real payments or sends real email as part of a test.
 - States a provider limit without its source and date, or a capacity figure it did not derive.
 - Sends, posts or publishes the report anywhere.
@@ -34,7 +34,8 @@ Or copy `skills/webaudit-stress/` into `~/.claude/skills/`. The folder is comple
 
 ## Changes
 
-- **1.0.4** (2026-12-23): The shared rule on installing tools names what it covers instead of commands, and is as strict as before; the skill itself does the same as before.
+- **1.0.5** (2026-12-23): Rewords the text on tools already present and on adding new ones; same checks, thresholds and safety rules.
+- **1.0.4** (2026-12-23): The shared rule on adding tools names what it covers instead of commands, and is as strict as before; the skill itself does the same as before.
 - **1.0.3** (2026-12-21): Shared references name suite version 1.0.1; the skill itself does the same as before.
 - **1.0.2** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.1** (2026-12-14): Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md).

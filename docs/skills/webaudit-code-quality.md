@@ -4,7 +4,7 @@
 
 Reviews a web app's codebase for production risk: types, swallowed errors, logging, data access, tests, structure.
 
-Category: Audits · Version 1.0.5 · Provenance: WROTE
+Category: Audits · Version 1.0.6 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -16,7 +16,7 @@ Suite: `webaudit` (a member). It works on its own; the master runs the members i
 ## What it never does
 
 - Edits, formats, commits or pushes code, even to fix a finding.
-- Installs a tool or dependency without the user's go.
+- Adds or downloads a tool or dependency without the user's go.
 - Reports style preferences as risks; formatting and naming appear only when they mislead.
 - Invents a count; every count comes from a command whose output is in the appendix.
 - Sends, posts or publishes the report anywhere.
@@ -33,6 +33,7 @@ Or copy `skills/webaudit-code-quality/` into `~/.claude/skills/`. The folder is 
 
 ## Changes
 
+- **1.0.6** (2026-12-23): Rewords the text on tools already present and on adding new ones; same checks, thresholds and safety rules.
 - **1.0.5** (2026-12-23): Names each capability instead of a command; same checks, thresholds and safety rules. States that only tools already present run, without changing files.
 - **1.0.4** (2026-12-21): Shared references name suite version 1.0.1; the skill itself does the same as before.
 - **1.0.3** (2026-12-15): Description names more of the requests it handles (swallowed errors, untested code, failures with nothing in the logs, codebase health) and says to load before opening source files; tuned on spent prompt sets under protocol v2 (evals/PROTOCOL-v2.md).

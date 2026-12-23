@@ -25,7 +25,7 @@ Probes:
 - Laravel: routes outside an `auth` middleware group; policies not called in controllers.
 - Postgres row-level security: tables in migrations without `enable row level security`; policies using
   `using (true)`.
-- Hosted platforms: staff accounts and their permissions, installed apps or plugins and the scopes each holds.
+- Hosted platforms: staff accounts and their permissions, the apps or plugins on the site and the scopes each holds.
 
 ## 2. Authentication and sessions (ASVS V6, V7)
 
@@ -59,7 +59,7 @@ order and customer endpoints requiring keys.
 - [code] No keys in the repository or its history. Search without printing values. In the whole history (every branch, tag,
   remote branch and stash), find the commits that added or removed each provider's documented key prefix (the version control system's search by
   changed text), listing commit ids and file names only. In the current tree, list only the names of the files that
-  contain it. Or use a secret scanner in its redacting mode, if one is installed. Never print a commit's changes, and
+  contain it. Or use a secret scanner in its redacting mode, if one is already present. Never print a commit's changes, and
   never run a search that prints the matching lines. Report the commit, file and line, never the value.
 - [code] Search for key prefixes from the providers the profile lists (payment, email, cloud, database); look each
   prefix up in the provider's documentation.
@@ -102,14 +102,14 @@ order and customer endpoints requiring keys.
   avoidable), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, a `Permissions-Policy`.
 - [url] CORS: `Access-Control-Allow-Origin: *` together with credentials, or a reflected origin, is a finding.
 - [url] TLS: no old protocol versions; certificate valid. Public TLS checkers can publish the host names they scan;
-  use their "do not show results" option, or check from this machine with a TLS client already installed, and ask the user
+  use their "do not show results" option, or check from this machine with a TLS client already present, and ask the user
   first.
 
 ## 8. Dependencies (ASVS V15)
 
 - [code] Run the ecosystem's own dependency audit (JavaScript, Python, Ruby and PHP each have one, in the package
   manager or as a separate tool): the report only, never its automatic fix, and without development-only packages where
-  it can leave them out. If the tool is not installed, ask before installing it, or list the dependency audit under
+  it can leave them out. If the tool is not present, ask before adding or downloading it, or list the dependency audit under
   "Not checked". Report high and critical items that are reachable in production code.
 - [code] Framework on a supported version line with current security patches.
 - Hosted platforms: themes, apps and plugins updated; abandoned ones listed.

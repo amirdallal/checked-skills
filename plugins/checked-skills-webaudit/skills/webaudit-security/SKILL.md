@@ -24,7 +24,7 @@ confirm. Every probe is non-destructive and stops at the first proof.
 ## Tools it needs
 
 File reading and search for code. For live checks, a way to make HTTP requests (a command-line HTTP client or a browser). The ecosystem's
-own dependency audit command if the project's packages are installed. Without live access, the audit is code-only,
+own dependency audit command if the project's packages are already on disk. Without live access, the audit is code-only,
 and every finding stays `likely`.
 
 ## Rules

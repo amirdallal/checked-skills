@@ -4,7 +4,7 @@
 
 Audits a back office per staff role: real permission matrix, data exposure, forms, destructive actions, audit log.
 
-Category: Audits · Version 1.0.4 · Provenance: WROTE
+Category: Audits · Version 1.0.5 · Provenance: WROTE
 Suite: `webaudit` (a member). It works on its own; the master runs the members it finds installed.
 
 ## What it needs
@@ -34,7 +34,8 @@ Or copy `skills/webaudit-admin/` into `~/.claude/skills/`. The folder is complet
 
 ## Changes
 
-- **1.0.4** (2026-12-23): The shared rule on installing tools names what it covers instead of commands, and is as strict as before; the skill itself does the same as before.
+- **1.0.5** (2026-12-23): The shared rule on adding tools is reworded and as strict as before; the skill itself does the same as before.
+- **1.0.4** (2026-12-23): The shared rule on adding tools names what it covers instead of commands, and is as strict as before; the skill itself does the same as before.
 - **1.0.3** (2026-12-21): Shared references name suite version 1.0.1; the skill itself does the same as before.
 - **1.0.2** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.1** (2026-12-14): Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md).

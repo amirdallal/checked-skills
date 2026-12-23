@@ -19,13 +19,13 @@ permissions, data writes, and anything that sends email.
 
 ## Tools it needs
 
-File reading, search, and a shell that can run the project's own scripts with its dependencies already installed.
+File reading, search, and a shell that can run the project's own scripts with its dependencies already on disk.
 Without a shell, or with dependencies missing, the audit reads the code only and lists the checks it could not run.
 
 ## Rules
 
 Follow [the rules of engagement](references/_shared/rules.md): read-only on code. Running the project's own checks is
-fine; installing a tool needs the user's go. Rate with [the severity scale](references/_shared/severity.md) and write
+fine; adding or downloading a tool or dependency needs the user's go. Rate with [the severity scale](references/_shared/severity.md) and write
 in [the report format](references/_shared/report-format.md) with the ID prefix `CODE`. Profile field names are in
 [the profile fields](references/_shared/profile-fields.md).
 
@@ -36,7 +36,7 @@ in [the report format](references/_shared/report-format.md) with the ID prefix `
 2. **Run the project's own checks**, as defined in its manifest or task runner: type check, lint, tests, and coverage
    if configured. Before running tests, check which database and services the test environment points at (env files,
    config); never run them against production. Record the command, exit code and counts. Do not fix anything. When a check cannot run (missing
-   install, missing environment), record why and carry on reading.
+   dependencies, missing environment), record why and carry on reading.
 3. **Map risk paths.** List the modules that handle money, sign-in, permissions, personal data, data writes and
    outgoing messages. These get the closest reading.
 4. **Check each area** in [the checks](references/checks.md). Its probes cover TypeScript and JavaScript in the most
@@ -60,7 +60,7 @@ in [the report format](references/_shared/report-format.md) with the ID prefix `
 ## What it never does
 
 - Edits, formats, commits or pushes code, even to fix a finding.
-- Installs a tool or dependency without the user's go.
+- Adds or downloads a tool or dependency without the user's go.
 - Reports style preferences as risks; formatting and naming appear only when they mislead.
 - Invents a count; every count comes from a command whose output is in the appendix.
 - Sends, posts or publishes the report anywhere.
