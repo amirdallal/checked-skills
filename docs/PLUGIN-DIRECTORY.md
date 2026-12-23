@@ -40,14 +40,16 @@ The word "install" alone gets a file refused, in any form and in plain prose: We
 "present" or "add" instead, and keep a safety rule as strict as it was: the agent still asks before it adds or
 downloads anything. Whether the directory accepts "download" in plain prose is not known yet.
 
-One use is kept: the `description` in `skills/webaudit/SKILL.md` ("It runs the installed webaudit audits"). The
-published load rates were measured with exactly that description, and changing any description makes them stale (see
-[the evals](../evals/README.md)). The directory may still refuse the plugin for it.
+Web audit 1.0.3 was refused for its last use, in the `description` of `skills/webaudit/SKILL.md` ("It runs the
+installed webaudit audits"). Version 1.0.4 drops that word. The published load rates were measured with the earlier
+description and not measured again, so the edit is recorded in
+[`evals/description-edits.json`](../evals/description-edits.json), and the README, the skills map, the site and
+[the evals README](../evals/README.md) say so.
 
-`tests/test_directory_text.py` fails when such text comes back. It is our own reading of the directory's words, not the
-directory's scanner: a green test does not promise a pass. Words that must stay go in the test's short allow-list, with
-their reason; today it holds that one description. The other four plugins are not submitted, and some of their skills
-need commands, so the test does not cover them. Before submitting one, add its folder to the test.
+`tests/test_directory_text.py` fails when such text comes back, with no exceptions. It is our own reading of the
+directory's words, not the directory's scanner: a green test does not promise a pass. The other four plugins are not
+submitted, and some of their skills need commands, so the test does not cover them. Before submitting one, add its
+folder to the test.
 
 ## Versions
 

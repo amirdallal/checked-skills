@@ -4,7 +4,7 @@ older held-out one; every registered set the protocol names must exist. similar_
 """
 import difflib, hashlib, json, re
 
-from . import workspace
+from . import recorded_edits, workspace
 from .model import EVALS, HELD_SETS
 
 # The public record of what each protocol registered (check_registration).
@@ -100,11 +100,12 @@ def check_evals(pack, out):
             out.append((proto, f"file is missing: {HELD_SETS[name]}/ was registered by it"))
     check_registered_sets(pack, out)
     check_registration(pack, out)
+    recorded_edits.check(pack, out)
     for folder in (EVALS, *HELD_SETS.values()):
         ev = pack.root / folder
         if ev.is_dir():
             for f in sorted(ev.glob("*.json")):
-                if f.stem not in names:
+                if f.stem not in names and f"{folder}/{f.name}" != recorded_edits.EDITS:
                     out.append((f"{folder}/{f.name}", "no skill has this name"))
 
 

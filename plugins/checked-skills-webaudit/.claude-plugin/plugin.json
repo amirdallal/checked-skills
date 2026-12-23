@@ -1,7 +1,7 @@
 {
   "name": "checked-skills-webaudit",
   "displayName": "checked-skills: Web audit",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Nine website audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and a master that merges them into one ranked report.",
   "author": {
     "name": "Amir Dallal"

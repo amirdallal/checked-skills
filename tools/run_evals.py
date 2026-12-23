@@ -21,7 +21,7 @@ import argparse, concurrent.futures as cf, datetime, hashlib, json, shutil, subp
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from skillpack import headless, model, triggers, workspace  # noqa: E402
+from skillpack import headless, model, recorded_edits, triggers, workspace  # noqa: E402
 from skillpack.run_store import FAILED, RESULTS, RUNS, load_runs, make_budget, results_hash, write_report  # noqa: E402
 
 
@@ -158,6 +158,11 @@ def main(argv=None):
     if a.dry_run:
         current = results_hash(root) == catalog
         print(f"run_evals: {RESULTS} {'matches' if current else 'does not match'} the current descriptions")
+        edits = [] if current else recorded_edits.covering(pack)
+        if edits:
+            print(f"run_evals: the results are still shown, with a note, because {recorded_edits.EDITS} records the "
+                  f"whole difference ({', '.join(e['skill'] for e in edits)}). That is for display only: no run "
+                  "made with the old description counts for the new one")
         if budget:
             print(f"run_evals: ${budget.spent:.2f} of the ${budget.cap:.2f} cost cap already spent on this measurement")
         return 0

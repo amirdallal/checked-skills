@@ -1,6 +1,6 @@
 ---
 name: webaudit
-description: "Use when someone wants a whole website checked from every angle: a full site audit, a pre-launch review, 'audit everything', 'which audits should I run', or several existing audit reports merged into one prioritised plan. Load this skill first, before reading the code, running commands or answering. It runs the installed webaudit audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and merges their findings into one deduplicated, ranked report with a fix plan. Not for one area alone: use that audit's own skill."
+description: "Use when someone wants a whole website checked from every angle: a full site audit, a pre-launch review, 'audit everything', 'which audits should I run', or several existing audit reports merged into one prioritised plan. Load this skill first, before reading the code, running commands or answering. It runs the webaudit audits (security, performance, code quality, e-commerce, UX and accessibility, SEO, marketing, load, admin) and merges their findings into one deduplicated, ranked report with a fix plan. Not for one area alone: use that audit's own skill."
 license: MIT
 ---
 

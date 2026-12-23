@@ -5,6 +5,7 @@ and gives each card the skill's held-out v3 result from evals/RESULTS.md, or Non
 """
 import re
 
+from . import recorded_edits
 from .eval_report import SET_TITLES
 from .run_store import RESULTS
 from .triggers import RECALL_MIN, catalog_hash
@@ -12,6 +13,8 @@ from .triggers import RECALL_MIN, catalog_hash
 HEADLINE = "heldout-v3"  # the held-out set the map reports: measured once, never tuned against
 CELL = r"(?:(\d+)/(\d+) \(\d+%\)|-)"  # triggers.pct: "n/m (p%)", or "-" when a side has no prompts
 ROW = re.compile(rf"^\| `([^`]+)` \| {CELL} \| {CELL} \| (pass|FAIL|incomplete) \|$")
+CHANGED = "Descriptions changed since the last trigger measurement: no result shown until it is re-run."
+OUTDATED = "The skill descriptions changed after these rates were measured. The rates do not hold for the current ones."
 
 
 def results(pack):
@@ -39,7 +42,8 @@ def results(pack):
 
 
 def measurement(pack):
-    """The results the map may show: only for exactly the current descriptions (the numbers hold for nothing else).
+    """The results the map may show: only for exactly the current descriptions (the numbers hold for nothing else), or
+    for them but for the edits recorded in evals/description-edits.json, with res["edited"] saying so.
     Returns (results or None, note) where note says why there are none."""
     res = results(pack)
     if res is None:
@@ -47,8 +51,18 @@ def measurement(pack):
     if res.get("unread"):
         return None, f"{res['unread']} row(s) of the held-out v3 results could not be read: no result shown."
     if res["hash"] != catalog_hash(pack.skills):
-        return None, "Descriptions changed since the last trigger measurement: no result shown until it is re-run."
+        edits = recorded_edits.covering(pack)
+        if not edits:
+            return None, CHANGED
+        res["edited"] = recorded_edits.sentence(edits)
     return res, ""
+
+
+def reader_note(pack):
+    """The sentence that goes with the rates typed or linked in the README files. Those stay on the page when the map
+    hides its results, so then it says that they are outdated, not that they are hidden."""
+    res, note = measurement(pack)
+    return res.get("edited", "") if res else OUTDATED if note == CHANGED else note
 
 
 def result_label(r):
@@ -106,7 +120,8 @@ def legend(pack):
     if not res:
         return note
     return (f"Trigger result on the held-out v3 prompts, {res['model']}: met its bar when the skill loads for at "
-            f"least {round(RECALL_MIN * 100)}% of the prompts that should load it, and for none that should not.")
+            f"least {round(RECALL_MIN * 100)}% of the prompts that should load it, and for none that should not."
+            + (f" {res['edited']}" if res.get("edited") else ""))
 
 
 def alt_text(pack, skills):
