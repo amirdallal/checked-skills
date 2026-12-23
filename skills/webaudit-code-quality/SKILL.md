@@ -19,7 +19,7 @@ permissions, data writes, and anything that sends email.
 
 ## Tools it needs
 
-File reading, search, and a shell that can run the project's own scripts with its dependencies already present.
+File reading, search, and a shell that can run the project's own scripts with its dependencies already on disk.
 Without a shell, or with dependencies missing, the audit reads the code only and lists the checks it could not run.
 
 ## Rules

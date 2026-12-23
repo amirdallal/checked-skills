@@ -8,7 +8,7 @@
 
 | Skill | What it does | Needs | Plugin |
 |---|---|---|---|
-| [`webaudit`](docs/skills/webaudit.md) (suite) | Runs the available webaudit audits on one site and merges their findings into one ranked report with a fix plan. | site; profile (optional); members (optional); output_path (optional) | `webaudit` |
+| [`webaudit`](docs/skills/webaudit.md) (suite) | Runs the webaudit audits you already have against one site and merges their findings into one ranked report with a fix plan. | site; profile (optional); members (optional); output_path (optional) | `webaudit` |
 | [`webaudit-admin`](docs/skills/webaudit-admin.md) (in webaudit) | Audits a back office per staff role: real permission matrix, data exposure, forms, destructive actions, audit log. | site; profile (optional); test_accounts (optional); output_path (optional) | `webaudit` |
 | [`webaudit-code-quality`](docs/skills/webaudit-code-quality.md) (in webaudit) | Reviews a web app's codebase for production risk: types, swallowed errors, logging, data access, tests, structure. | repo; profile (optional); output_path (optional) | `webaudit` |
 | [`webaudit-ecommerce`](docs/skills/webaudit-ecommerce.md) (in webaudit) | Walks a store's purchase path and failure paths in test mode and code; reports lost sales, wrong charges, lost orders. | site; profile (optional); test_mode; output_path (optional) | `webaudit` |

@@ -82,7 +82,7 @@ class SubmittedPlugins(unittest.TestCase):
                 text = (REPO / rel).read_text(encoding="utf-8")
                 self.assertTrue(reason)
                 self.assertEqual(text.count(words), 1, "the kept words are gone or repeated: fix the entry")
-                self.assertTrue(scan(words), "nothing in the kept words is refused: remove the entry")
+                self.assertEqual(len(scan(words)), 1, "an entry covers exactly one refused text")
                 lines = text.splitlines()
                 at = next(i for i, line in enumerate(lines) if words in line)
                 again = [lines[:at] + [lines[at] + " installed"] + lines[at + 1:],  # the same line

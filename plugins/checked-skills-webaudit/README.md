@@ -6,7 +6,7 @@ Nine website audits (security, performance, code quality, e-commerce, UX and acc
 
 ## Skills (10)
 
-- **webaudit**: Runs the available webaudit audits on one site and merges their findings into one ranked report with a fix plan.
+- **webaudit**: Runs the webaudit audits you already have against one site and merges their findings into one ranked report with a fix plan.
 - **webaudit-admin**: Audits a back office per staff role: real permission matrix, data exposure, forms, destructive actions, audit log.
 - **webaudit-code-quality**: Reviews a web app's codebase for production risk: types, swallowed errors, logging, data access, tests, structure.
 - **webaudit-ecommerce**: Walks a store's purchase path and failure paths in test mode and code; reports lost sales, wrong charges, lost orders.
