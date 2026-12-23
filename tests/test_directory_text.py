@@ -5,8 +5,8 @@ manager names, $VARIABLES, and the names of settings, credentials and agent file
 own reading of what it says, not its scanner: green here does not promise a pass there.
 
 The scan reads plugins/, which build_catalog.py --check keeps equal to its sources. To fix a red line, name the
-capability instead of the command in skills/, shared/ or tools/skillpack/plugin_dirs.py, then rebuild. If a reader would
-lose something, keep the words and add them to KEPT with the reason. The other plugins are not submitted, so not scanned.
+capability instead of the command in skills/, shared/ or tools/skillpack/plugin_dirs.py, then rebuild. There are no
+exceptions. The other plugins are not submitted, so not scanned.
 """
 import re, unittest
 
@@ -38,30 +38,11 @@ RULES = [(what, re.compile(pattern, flags)) for what, pattern, flags in (
     ("link that is not [text](target)", r"\]\[|<https?:", 0),
 )]
 
-# Text kept on purpose: (path, the exact words, reason). An entry quiets this test, not the directory, so use one only
-# where a reader would lose something. It covers those words once, in that file: any other refused text still fails,
-# even on the same line, and so does an entry that matches nothing.
-KEPT = [
-    ("plugins/checked-skills-webaudit/skills/webaudit/SKILL.md",
-     "Load this skill first, before reading the code, running commands or answering. It runs the installed webaudit "
-     "audits (security, performance,",
-     "the published load rates in evals/RESULTS.md were measured with exactly this description"),
-]
-
 
 def scan(text):
     """[(line number, what, the matched text)] for every refused text."""
     return [(n, what, m.group(0)) for n, line in enumerate(text.splitlines(), 1) for what, rx in RULES
             for m in rx.finditer(line)]
-
-
-def without_kept(rel, text):
-    """The text with each kept passage of this file taken out once. The words hold no line break, so lines keep
-    their numbers."""
-    for path, words, _ in KEPT:
-        if path == rel:
-            text = text.replace(words, "", 1)
-    return text
 
 
 class SubmittedPlugins(unittest.TestCase):
@@ -73,23 +54,8 @@ class SubmittedPlugins(unittest.TestCase):
             for p in files:
                 rel = p.relative_to(REPO).as_posix()
                 problems += [f"{rel}:{n}: {what}: {found!r}"
-                             for n, what, found in scan(without_kept(rel, p.read_text(encoding="utf-8")))]
+                             for n, what, found in scan(p.read_text(encoding="utf-8"))]
         self.assertEqual(problems, [], "\n" + "\n".join(problems))
-
-    def test_each_kept_passage_is_needed_and_covers_one_place(self):
-        for rel, words, reason in KEPT:
-            with self.subTest(path=rel):
-                text = (REPO / rel).read_text(encoding="utf-8")
-                self.assertTrue(reason)
-                self.assertEqual(text.count(words), 1, "the kept words are gone or repeated: fix the entry")
-                self.assertEqual(len(scan(words)), 1, "an entry covers exactly one refused text")
-                lines = text.splitlines()
-                at = next(i for i, line in enumerate(lines) if words in line)
-                again = [lines[:at] + [lines[at] + " installed"] + lines[at + 1:],  # the same line
-                         lines + ["the audits it finds installed"], lines + [words]]
-                for changed in again:
-                    self.assertEqual([hit[1] for hit in scan(without_kept(rel, "\n".join(changed)))], ["install"])
-                self.assertNotEqual(scan(without_kept("plugins/other/SKILL.md", words)), [], "kept in one file only")
 
 
 class Rules(unittest.TestCase):

@@ -1,4 +1,4 @@
-<!-- GENERATED from shared/webaudit/profile-fields.md, suite webaudit 1.0.3. Edit that file, then rebuild. -->
+<!-- GENERATED from shared/webaudit/profile-fields.md, suite webaudit 1.0.4. Edit that file, then rebuild. -->
 
 # Site profile fields
 

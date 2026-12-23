@@ -151,7 +151,8 @@ skill folder, so installs carry no test data.
   counts against it when any run does. The report counts prompts, not runs: runs of one prompt are not independent
   samples.
 - **The cache key holds every description**, the model, the CLI version and the judging rules, because one skill's new description changes which skill wins a sibling's
-  prompt.
+  prompt. An edit recorded in `evals/description-edits.json` keeps the published results visible, with a note, but never
+  makes an old run count.
 - **A held-out set is the headline.** Tuning descriptions against the author's own prompts fits them to the author's
   wording. `evals/heldout-v3/` (and `evals/heldout-v2/` and `evals/heldout/` before it, now spent) was written by a
   reviewer that saw
