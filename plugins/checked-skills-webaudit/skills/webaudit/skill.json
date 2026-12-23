@@ -1,6 +1,6 @@
 {
   "name": "webaudit",
-  "purpose": "Runs the webaudit audits you already have against one site and merges their findings into one ranked report with a fix plan.",
+  "purpose": "Runs the webaudit audits you have against one site and merges their findings into one ranked report with a fix plan.",
   "category": "audit",
   "suite": "webaudit",
   "role": "master",
