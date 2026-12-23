@@ -41,7 +41,7 @@ background; WordPress themes lazy-loading every image including the first.
 
 ## Caching and delivery
 
-- [url] `curl -sI` a hashed static asset: expect `Cache-Control: public, max-age=31536000, immutable`.
+- [url] Request only the response headers of a hashed static asset: expect `Cache-Control: public, max-age=31536000, immutable`.
 - [url] HTML caching that fits the page: static or revalidated pages cached at the CDN; personal pages `private`.
 - [url] Compression (`br` or `gzip`) on text; HTTP/2 or HTTP/3; no redirect chains on entry URLs.
 - [code] Edge or middleware code running on static asset requests.

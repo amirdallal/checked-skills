@@ -1,4 +1,4 @@
-<!-- GENERATED from shared/garden-check/scale.md, suite garden-check 1.0.0. Edit that file, then run python tools/build_catalog.py. -->
+<!-- GENERATED from shared/garden-check/scale.md, suite garden-check 1.0.0. Edit that file, then rebuild. -->
 
 # Rating scale
 

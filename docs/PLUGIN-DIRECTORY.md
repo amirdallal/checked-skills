@@ -28,5 +28,20 @@ deletes files it did not write, so the icon comes through the build: `pack.json`
 redraw. `python tools/draw_icon.py --sheet assets/icon-review.png` redraws the review sheet: the icon at 512 px and
 at 32 px, on a light page and a dark one.
 
+## Text the directory refuses
+
+Career and Web audit are the two plugins submitted. After its security scan, the directory checks the words in every
+file of a plugin, and it refuses install steps, download and shell commands, package manager names, `$VARIABLES`, and
+the names of settings, credentials and agent files and of hooks. So a skill in these two plugins names the capability
+("request only the response headers") and not the command, and a plugin's README points to this repository for how to
+get it.
+
+`tests/test_directory_text.py` fails when such text comes back. It is our own reading of the directory's words, not the
+directory's scanner: a green test does not promise a pass. A line that must stay goes in the test's short allow-list,
+with its reason. The other four plugins are not submitted, and some of their skills need commands, so the test does
+not cover them. Before submitting one, add its folder to the test.
+
+## Versions
+
 A new version reaches people who installed a plugin only when its `version` in `pack.json` rises. `python
 tools/validate.py --base origin/main` fails a change that alters a plugin's skills without raising it.

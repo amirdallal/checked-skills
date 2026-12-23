@@ -8,7 +8,7 @@ conformance. **[url]** needs the site; **[code]** needs the source.
 
 | Need | Preferred | Fallback |
 |---|---|---|
-| Automated scan | axe-core in a browser (an axe extension, or `@axe-core/cli` if the user agrees to install it) | Lighthouse accessibility category; a browser DevTools accessibility audit |
+| Automated scan | axe-core in a browser (an axe extension, or axe's own command-line tool if the user agrees to install it) | Lighthouse accessibility category; a browser DevTools accessibility audit |
 | Names, roles, states | The browser's accessibility tree (for example a DevTools MCP snapshot) | Reading the rendered HTML |
 | Contrast | The scanner's contrast results, then a contrast checker on the colour pair | Computing the ratio from the CSS colours |
 | Screen reader | NVDA or JAWS (Windows), VoiceOver (macOS, iOS), TalkBack (Android) | Accessibility tree only; say so |

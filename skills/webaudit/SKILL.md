@@ -63,16 +63,15 @@ A member's name may carry a plugin prefix (for example `webaudit:webaudit-seo`).
    Run order when several are chosen: security, code-quality, ecommerce, admin, ux-a11y, performance, seo, marketing,
    then stress last (it is the only one that generates load, and only on a separate go). Show the plan with what each
    member will need, and wait for the user's choice.
-4. **Check what is installed.** For each chosen member that is not available as a skill, say so and give the install
-   command, then carry on with the rest. One member: `npx skills add amirdallal/checked-skills --skill webaudit-seo`.
-   The whole suite: `npx skills add amirdallal/checked-skills --skill webaudit 'webaudit-*'`. As a Claude Code plugin:
-   `claude plugin marketplace add amirdallal/checked-skills`, then `claude plugin install webaudit@checked-skills`.
-   Record each skipped member under "Members not run".
+4. **Check which members are present.** The webaudit plugin holds all ten skills; a member can be missing only when the
+   skills were added one by one. Name each chosen member that is not available as a skill, and say that
+   [the pack's page](https://github.com/amirdallal/checked-skills) has it. Adding it is the user's to do: never add it
+   yourself. Carry on with the rest, and record each skipped member under "Members not run".
 5. **Run.** Run each member by its skill name, passing the site, the profile and the access granted. Keep each
    member's report whole. Tell the user about any P0 as soon as it is found; do not wait for the other members.
    A full run of nine audits is long (often several hours) and fills the context. Tell the user before starting.
-   Where the agent can start subagents, run each member in its own subagent with the same inputs, and have each write
-   its report to a file. Otherwise run them one at a time and keep only the finished reports.
+   Where the work can be split into separate contexts, give each member a context of its own with the same inputs, and
+   have each write its report to its own file. Otherwise run them one at a time and keep only the finished reports.
 6. **Merge.** Follow [the merge rules](references/merge.md): find duplicates by key, area and location, merge only
    findings one fix would close, keep the highest severity and the strongest evidence, credit every member that found
    it, renumber, and group findings that share a cause into themes.

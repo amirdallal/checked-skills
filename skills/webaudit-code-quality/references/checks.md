@@ -1,23 +1,25 @@
 # Code quality checks
 
-Probes use `rg` (ripgrep); `grep -rn` works too. They are starting points: read each hit before calling it a finding.
+Search patterns are regular expressions for any code search that shows file and line. They are starting points: read
+each hit before calling it a finding.
 
 ## 1. Tool results
 
 | Ecosystem | Type check | Lint | Tests | Dead code |
 |---|---|---|---|---|
-| TypeScript | `npx --no-install tsc --noEmit` | the project's `lint` script | the project's `test` script | `npx --no-install knip` if configured |
-| Python | `mypy` or `pyright` if configured | `ruff check` | `pytest -q` | `vulture` if installed |
-| Ruby | Sorbet or Steep if configured | `rubocop` | `bin/rails test` or `rspec` | `debride` if installed |
-| PHP | `phpstan` or `psalm` if configured | `phpcs` or `pint --test` | `phpunit` or `pest` | `phpstan` unused rules |
+| TypeScript | the project's own TypeScript compiler, checking only, with no files written | the project's `lint` script | the project's `test` script | Knip if configured |
+| Python | mypy or Pyright if configured | Ruff, checking only | pytest | Vulture if installed |
+| Ruby | Sorbet or Steep if configured | RuboCop | the Rails test task or RSpec | Debride if installed |
+| PHP | PHPStan or Psalm if configured | PHP_CodeSniffer, or Pint in its test mode | PHPUnit or Pest | PHPStan's unused-code rules |
 
-Use the project's own scripts when they exist; they carry the right flags. A tool that is not configured is not run;
-its absence can be a finding (no type checking on a payment codebase is P1).
+Run only the copy of a tool that is already installed, never one fetched for the audit without the user's yes, and only
+in a mode that reports without changing a source file. Use the project's own scripts when they exist; they carry the right flags. A tool that is not
+configured is not run; its absence can be a finding (no type checking on a payment codebase is P1).
 
 ## 2. Type safety
 
-- TypeScript: `strict` off, or `noImplicitAny`, `strictNullChecks` disabled in `tsconfig.json`.
-- Escape hatches on risk paths: `rg -n ": any|as any|@ts-ignore|@ts-expect-error" <risk dirs>`; Python
+- TypeScript: `strict` off, or `noImplicitAny`, `strictNullChecks` disabled in the compiler configuration.
+- Escape hatches on risk paths: search the risk folders for `: any|as any|@ts-ignore|@ts-expect-error`; Python
   `# type: ignore`; PHP `@phpstan-ignore`.
 - External data (request bodies, webhook payloads, third-party API responses) cast to a type instead of parsed with a
   schema.
@@ -25,8 +27,9 @@ its absence can be a finding (no type checking on a payment codebase is P1).
 
 ## 3. Error handling
 
-- Empty or log-only catch blocks: `rg -n -A2 "catch\s*(\(\w*\))?\s*\{" | rg -B1 "^\S*-\s*\}"`; Python `except: pass`,
-  `except Exception: pass`; Ruby `rescue => e` followed by nothing.
+- Empty or log-only catch blocks: search for `catch\s*(\(\w*\))?\s*\{` and keep the hits where the block closes on the
+  same line or within the next two; Python `except: pass`, `except Exception: pass`; Ruby `rescue => e` followed by
+  nothing.
 - Results whose error is ignored: query clients that return `{ data, error }` used as `const { data } = await ...`;
   `fetch` results used without checking `ok`.
 - Promises not awaited where the result matters (`no-floating-promises` style); background work in a request handler
@@ -38,7 +41,8 @@ its absence can be a finding (no type checking on a payment codebase is P1).
 
 ## 4. Logging
 
-- `rg -n "console\.(log|debug|info)|print\(|logger\.debug|puts |var_dump|dd\(" src app lib` and read hits on risk paths.
+- Search the source folders for `console\.(log|debug|info)|print\(|logger\.debug|puts |var_dump|dd\(` and read hits on
+  risk paths.
 - Logging of whole request bodies, user objects, tokens, emails or addresses. Report the line, never a value.
 
 ## 5. Data access
@@ -57,12 +61,13 @@ its absence can be a finding (no type checking on a payment codebase is P1).
 
 ## 7. Structure
 
-- Largest files: `git ls-files | xargs wc -l | sort -rn | head -20`. Over about 400 lines in one module with mixed
-  concerns is worth a finding when it sits on a risk path.
-- Circular imports: `npx --no-install madge --circular` (TypeScript, if installed); `pydeps` or import errors at start-up (Python).
+- Largest files: count the lines of every file under version control and list the 20 longest. Over about 400 lines in
+  one module with mixed concerns is worth a finding when it sits on a risk path.
+- Circular imports: Madge's circular-import report (TypeScript, if installed); pydeps or import errors at start-up
+  (Python).
 - The same business rule (price, tax, stock, permission) implemented in two places.
 - Unused exports, files and dependencies from the dead-code tool; dependencies in the manifest never imported.
-- `TODO`, `FIXME`, `HACK` on risk paths: list with age from `git blame` when available.
+- `TODO`, `FIXME`, `HACK` on risk paths: list with the age of each line from the version history when available.
 
 ## 8. Configuration
 
