@@ -56,8 +56,9 @@ npx skills add amirdallal/checked-skills --skill migration-safety-review
 ```
 
 Run it in your project's folder. It asks which agents to install for, where (Project, the default, means that folder)
-and how; Enter accepts each suggestion. At the end it may offer `find-skills`, which is not part of this pack, so you
-can answer No.
+and how; Enter accepts each suggestion. Before it installs, it shows ratings from outside security scanners. If one
+flags a skill you picked, the last question is set to No and Enter cancels: read the findings, then choose Yes if you
+accept them. At the end it may offer `find-skills`, which is not part of this pack, so you can answer No.
 
 Then ask your agent to review a migration. To check the whole pack yourself, get a copy first, in a folder outside your
 project (Git and Python 3.10 or later, nothing else to install). If your system has no `python`, as on many Macs and
@@ -225,7 +226,8 @@ signed-in CLI.
 
 ### Install one skill, a suite, or everything
 
-One skill, by its name in the table above, for example `rtl-docx`:
+The scanners flag most of these skills, so expect that question. One skill, by its name in the table above, for example
+`rtl-docx`:
 
 ```sh
 npx skills add amirdallal/checked-skills --skill rtl-docx
