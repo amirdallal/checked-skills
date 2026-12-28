@@ -21,8 +21,15 @@ Category: Engineering · Version 1.0.5 · Provenance: WROTE
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add amirdallal/checked-skills --skill migration-safety-review
+```
+
+Or as part of the `engineering` plugin in Claude Code:
+
+```
 claude plugin marketplace add amirdallal/checked-skills
 claude plugin install engineering@checked-skills
 ```

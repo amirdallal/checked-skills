@@ -25,8 +25,15 @@ Category: Research · Version 1.0.4 · Provenance: WROTE
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add amirdallal/checked-skills --skill sign-off-check
+```
+
+Or as part of the `research` plugin in Claude Code:
+
+```
 claude plugin marketplace add amirdallal/checked-skills
 claude plugin install research@checked-skills
 ```

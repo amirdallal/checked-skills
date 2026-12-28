@@ -7,8 +7,8 @@ an empty project with HOME pointed at an empty folder. The arguments are split a
 lands in `.claude/skills/` must be exactly what that form promises, file for file and byte for byte:
 
 - one skill (`--skill migration-safety-review`, the Quick start): that skill;
-- a suite (`--skill webaudit 'webaudit-*'`): every skill whose skill.json names the webaudit suite;
-- everything (`--skill '*'`): every folder under skills/.
+- a suite (`--skill webaudit "webaudit-*"`): every skill whose skill.json names the webaudit suite;
+- everything (`--skill "*"`): every folder under skills/.
 
 The fetch from GitHub itself is proven once by hand after each release, not here. Needs Node 22.20 or later and the
 network (npx fetches the CLI). Skipped when npx is missing or SKIP_CLI_TEST=1, unless REQUIRE_CLI_TEST=1 (set in CI),
@@ -23,7 +23,7 @@ SKILLS = ROOT / "skills"
 # The skills CLI (https://github.com/vercel-labs/skills), pinned so the test means the same thing every run.
 SKILLS_CLI = "skills@1.11.0"
 SOURCE = "amirdallal/checked-skills"
-INSTALL_LINE = re.compile(rf"^npx skills add {re.escape(SOURCE)} (--skill .+?)(?:\s+#.*)?$", re.M)
+INSTALL_LINE = re.compile(rf"^npx skills add {re.escape(SOURCE)} (--skill .+)$", re.M)
 
 
 def all_skills():
@@ -79,6 +79,24 @@ class ReadmeFormsTest(unittest.TestCase):
         for argv in forms:
             with self.subTest(form=" ".join(argv)):
                 self.assertLessEqual(promised(argv), all_skills(), "the README names a skill that does not exist")
+
+    def test_commands_paste_into_every_common_shell(self):
+        # cmd passes single quotes on as typed, so '*' matches no skill there. An interactive zsh (the macOS default)
+        # passes a trailing comment on as arguments, and run_evals.py refuses them. Every shell reads < and > as redirects.
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        commands = [line for block in re.findall(r"^```sh\n(.*?)^```", text, re.M | re.S) for line in block.splitlines()]
+        self.assertGreater(len(commands), 5)
+        for line in commands:
+            with self.subTest(command=line):
+                self.assertNotIn("'", line, "use double quotes: cmd does not strip single ones")
+                self.assertNotIn("#", line, "say it in the text: zsh does not drop a trailing comment")
+                self.assertNotRegex(line, "[<>]", "give a real name, not a placeholder")
+
+    def test_a_clone_comes_before_the_first_command_that_needs_one(self):
+        steps = (ROOT / "README.md").read_text(encoding="utf-8").split("## Quick start", 1)[1]
+        clone = steps.find(f"git clone https://github.com/{SOURCE}\n")
+        self.assertGreaterEqual(clone, 0, "the README's Quick start has no git clone line for this repository")
+        self.assertLess(clone, steps.index("python tools/"))
 
     def test_the_suite_has_its_master_and_members(self):
         members = suite_members("webaudit")

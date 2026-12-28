@@ -17,8 +17,15 @@ Suite: `garden-check` (a member). It works on its own; the master runs the membe
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add example/fixture-pack --skill garden-check-soil
+```
+
+Or as part of the `garden-check` plugin in Claude Code:
+
+```
 claude plugin marketplace add example/fixture-pack
 claude plugin install garden-check@fixture-pack
 ```

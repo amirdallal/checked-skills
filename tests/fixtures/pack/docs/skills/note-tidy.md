@@ -18,8 +18,15 @@ Category: Writing · Version 1.1.0 · Provenance: WROTE
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add example/fixture-pack --skill note-tidy
+```
+
+Or as part of the `writing` plugin in Claude Code:
+
+```
 claude plugin marketplace add example/fixture-pack
 claude plugin install writing@fixture-pack
 ```
