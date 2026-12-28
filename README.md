@@ -55,13 +55,27 @@ Install one skill with the [`skills`](https://github.com/vercel-labs/skills) ins
 npx skills add amirdallal/checked-skills --skill migration-safety-review
 ```
 
-Then ask your agent to review a migration. To check the whole pack yourself (Python 3.10 or later, nothing to
-install):
+Run it in your project's folder. It asks which agents to install for, where (Project, the default, means that folder)
+and how; Enter accepts each suggestion. Before it installs, it shows ratings from outside security scanners. If one
+flags a skill you picked, the last question is set to No and Enter cancels: read the findings, then choose Yes if you
+accept them. At the end it may offer `find-skills`, which is not part of this pack, so you can answer No.
+
+Then ask your agent to review a migration. To check the whole pack yourself, get a copy first, in a folder outside your
+project (Git and Python 3.10 or later, nothing else to install). If your system has no `python`, as on many Macs and
+Linux machines, type `python3` wherever this page says `python`:
+
+```sh
+git clone https://github.com/amirdallal/checked-skills
+cd checked-skills
+```
 
 ```console
 $ python tools/validate.py
 validate: ok (23 skills)
 ```
+
+It also prints a `warning:` line about two test prompts that are worded alike; that is expected. Every other `python`
+command on this page runs from this folder.
 
 ## The skills
 
@@ -194,12 +208,14 @@ or two between identical runs, so a skill at 3 of 5 is not reliably below one at
 [evals/RESULTS.md](evals/RESULTS.md) lists every skill, every miss and the method's limits.
 
 To reproduce it you need the Claude Code CLI, signed in. The four sets are 2,832 model calls, about $5.80 at Haiku's
-list prices, from the token counts it records:
+list prices, from the token counts it records. Run one of these, not all three. The first only says what it would run and
+calls no model. The second runs all four sets, then rewrites `evals/RESULTS.md`. The third runs only the headline
+prompts:
 
 ```sh
-python tools/run_evals.py --dry-run          # what it would run; no model calls
-python tools/run_evals.py                    # all four sets, then rewrite evals/RESULTS.md
-python tools/run_evals.py --set heldout-v3   # only the headline prompts
+python tools/run_evals.py --dry-run
+python tools/run_evals.py
+python tools/run_evals.py --set heldout-v3
 ```
 
 The held-out prompts were written by a model, not by real users, and the workspace is one small web app built by the
@@ -210,10 +226,23 @@ signed-in CLI.
 
 ### Install one skill, a suite, or everything
 
+The scanners flag most of these skills, so expect that question. One skill, by its name in the table above, for example
+`rtl-docx`:
+
 ```sh
-npx skills add amirdallal/checked-skills --skill <name>                # one skill
-npx skills add amirdallal/checked-skills --skill webaudit 'webaudit-*' # a suite: the master and its members
-npx skills add amirdallal/checked-skills --skill '*'                   # everything
+npx skills add amirdallal/checked-skills --skill rtl-docx
+```
+
+A suite, the master and its members:
+
+```sh
+npx skills add amirdallal/checked-skills --skill webaudit "webaudit-*"
+```
+
+Everything:
+
+```sh
+npx skills add amirdallal/checked-skills --skill "*"
 ```
 
 ### Install as a Claude Code plugin
@@ -242,8 +271,8 @@ There is one plugin per suite (`webaudit`) and one per category for the rest (`e
 
 ### Copy a skill by hand
 
-Copy `skills/<name>/` into `~/.claude/skills/` (or `.claude/skills/` in a project). Each folder is complete on its own,
-and the check proves it on the copy:
+Copy `skills/<name>/` into `~/.claude/skills/` (or `.claude/skills/` in a project); create that folder if you do not have
+it yet. Each skill's folder is complete on its own, and the check proves it on the copy:
 
 ```console
 $ python tools/validate.py --skill ~/.claude/skills/migration-safety-review
@@ -288,7 +317,8 @@ steps.
   judge.
 - **It does not decide for you where a skill stops.** Each skill's "never" list says what it will not do (send,
   publish, run against production, and so on). Read it before you install.
-- **It does not publish anywhere.** There is no registry and no marketplace listing. Installs read this repository.
+- **It does not publish itself anywhere.** Every install on this page reads this repository. Two of the six plugins,
+  `career` and `webaudit`, are also in the Claude plugin directory, where the version can be older than the one here.
 - **It is not a list of other people's skills.** For that, see
   [awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills).
 

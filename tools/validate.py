@@ -24,7 +24,7 @@ def run(argv=None):
     ap.add_argument("--skill", help="check this one skill folder alone, outside any pack")
     a = ap.parse_args(argv)
     if a.skill:
-        folder = Path(a.skill)
+        folder = Path(a.skill).expanduser()  # PowerShell and cmd pass '~' on as typed
         problems = []
         s = model.load_skill(folder, problems, folder.name)
         if s.loaded:

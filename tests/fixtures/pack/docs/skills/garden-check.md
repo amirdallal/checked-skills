@@ -17,8 +17,15 @@ Suite: `garden-check` (the master skill). It works on its own; the master runs t
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add example/fixture-pack --skill garden-check
+```
+
+Or as part of the `garden-check` plugin in Claude Code:
+
+```
 claude plugin marketplace add example/fixture-pack
 claude plugin install garden-check@fixture-pack
 ```

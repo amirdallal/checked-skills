@@ -25,8 +25,15 @@ Category: Web delivery · Version 1.0.4 · Provenance: WROTE
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add amirdallal/checked-skills --skill site-harvest
+```
+
+Or as part of the `web` plugin in Claude Code:
+
+```
 claude plugin marketplace add amirdallal/checked-skills
 claude plugin install web@checked-skills
 ```

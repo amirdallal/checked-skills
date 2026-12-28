@@ -23,8 +23,15 @@ Category: Career · Version 1.0.2 · Provenance: WROTE
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add amirdallal/checked-skills --skill job-application-tailor
+```
+
+Or as part of the `career` plugin in Claude Code:
+
+```
 claude plugin marketplace add amirdallal/checked-skills
 claude plugin install career@checked-skills
 ```

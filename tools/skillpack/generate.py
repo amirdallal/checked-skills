@@ -139,8 +139,9 @@ def page(pack, s):
         tmpl = f" Template: [`{i['template']}`](../../{SKILLS}/{s.name}/{i['template']})." if i.get("template") else ""
         lines.append(f"- **{i.get('name')}** ({i.get('kind')}, {req}): {i.get('description', '')}{tmpl}")
     lines += ["", "## What it never does", ""] + [f"- {n}" for n in m["never"]]
-    lines += ["", "## Install", "", "```",
-              f"npx skills add {repo} --skill {s.name}",
+    lines += ["", "## Install", "", "With the `skills` installer:", "", "```",
+              f"npx skills add {repo} --skill {s.name}", "```", "",
+              f"Or as part of the `{plugin_of(s)}` plugin in Claude Code:", "", "```",
               f"claude plugin marketplace add {repo}",
               f"claude plugin install {plugin_of(s)}@{market}", "```", "",
               f"Or copy `skills/{s.name}/` into `~/.claude/skills/`. The folder is complete on its own.", "",

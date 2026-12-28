@@ -23,8 +23,15 @@ Suite: `webaudit` (a member). It works on its own; the master runs the members i
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add amirdallal/checked-skills --skill webaudit-code-quality
+```
+
+Or as part of the `webaudit` plugin in Claude Code:
+
+```
 claude plugin marketplace add amirdallal/checked-skills
 claude plugin install webaudit@checked-skills
 ```

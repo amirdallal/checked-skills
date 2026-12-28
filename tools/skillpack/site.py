@@ -111,7 +111,8 @@ def index(pack, d):
         "</div></header>", '<main><div class="wrap">',
         '<section class="install" aria-labelledby="install-h"><h2 id="install-h">Install</h2>',
         '<p>One skill, with the <code>skills</code> installer: every card below has its command. Or add the pack as a '
-        'Claude Code plugin marketplace, then install a plugin by the name on its card:</p>',
+        'Claude Code plugin marketplace with the command below, then install a plugin by the name on its card: '
+        f'<code>claude plugin install &lt;plugin&gt;@{name}</code>.</p>',
         f'<div class="cmd">{command(d["marketplace_add"])}<button type="button" class="copy" hidden '
         f'data-copy="{e(d["marketplace_add"])}" aria-label="Copy the marketplace command">Copy</button></div>',
         "</section>",

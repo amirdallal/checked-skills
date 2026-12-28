@@ -1,6 +1,7 @@
 """The catalog, marketplace, skill pages and shared copies are generated; stale output fails; adding a skill needs no
 edit outside its own folder and evals file."""
-import json, shutil, subprocess, unittest
+import json, os, shutil, subprocess, unittest
+from unittest import mock
 
 from helpers import REPO, PackCase, tool
 
@@ -98,6 +99,13 @@ class WorksAlone(PackCase):
         target = self.root.parent / "home" / ".claude" / "skills" / "garden-check-soil"
         shutil.copytree(self.path("skills/garden-check-soil"), target)
         code, out = tool("validate", "--skill", target)
+        self.assertEqual(code, 0, out)
+
+    def test_tilde_works_when_the_shell_does_not_expand_it(self):
+        home = self.root.parent / "home"
+        shutil.copytree(self.path("skills/note-tidy"), home / ".claude" / "skills" / "note-tidy")
+        with mock.patch.dict(os.environ, HOME=str(home), USERPROFILE=str(home)):
+            code, out = tool("validate", "--skill", "~/.claude/skills/note-tidy")
         self.assertEqual(code, 0, out)
 
     def test_member_that_reaches_a_sibling_fails_alone(self):

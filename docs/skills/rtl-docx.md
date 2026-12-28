@@ -22,8 +22,15 @@ Category: Writing · Version 1.0.2 · Provenance: WROTE
 
 ## Install
 
+With the `skills` installer:
+
 ```
 npx skills add amirdallal/checked-skills --skill rtl-docx
+```
+
+Or as part of the `writing` plugin in Claude Code:
+
+```
 claude plugin marketplace add amirdallal/checked-skills
 claude plugin install writing@checked-skills
 ```

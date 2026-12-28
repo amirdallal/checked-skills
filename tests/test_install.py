@@ -60,7 +60,7 @@ class SkillsCliInstall(PackCase):
         self.assertTrue((home / ".claude" / "skills" / "garden-check-soil" / "references" / "_shared" / "scale.md").is_file())
 
     def test_the_readme_suite_wildcard_installs_the_suite_and_nothing_else(self):
-        # README: npx skills add amirdallal/checked-skills --skill webaudit 'webaudit-*'. The quotes keep the shell
+        # README: npx skills add amirdallal/checked-skills --skill webaudit "webaudit-*". The quotes keep the shell
         # from expanding the star, so the CLI receives it as written: the same argument list as here.
         env, home = self.env()
         code, out = run(self.CLI + ["add", "./", "-g", "-a", "claude-code", "-y", "--copy", "--skill", "garden-check",

@@ -6,7 +6,8 @@ Thank you for wanting to help. Issues and pull requests are welcome.
 
 - For anything larger than a small fix, open an issue first so we can agree on the approach.
 - Keep a pull request to one change. Small pull requests are reviewed faster.
-- Run the checks in the README's Quick start, and the project tests, before you open the pull request.
+- Run the check in the README's Quick start, and the project tests (`cd tests`, then `python -m unittest`), before you
+  open the pull request.
 
 ## Adding a skill
 
@@ -24,7 +25,7 @@ Thank you for wanting to help. Issues and pull requests are welcome.
    read your description to write `evals/heldout-v3/<name>.json`, `evals/heldout-v2/<name>.json` and
    `evals/heldout/<name>.json` (five prompts each
    way, all different) from `skill.json` and the file list of `evals/workspace/` alone, and commit them before you
-   tune the description; never edit them afterwards. The validator requires both files and refuses a held-out prompt
+   tune the description; never edit them afterwards. The validator requires all three files and refuses a held-out prompt
    that is also in `evals/<name>.json` or in an older held-out set.
 5. Open a pull request with one skill in it. CI runs the same checks. To change a skill later, bump its `version`
    and add a changelog entry in `skill.json`.
