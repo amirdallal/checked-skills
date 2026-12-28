@@ -18,8 +18,9 @@
     "evidence": "Generalised from a product-specific tenant guardian written by Claude in the owner's session on 2026-05-21 (session transcript); traced in the program's provenance audit. Web searches for its distinctive sentences found no match (2026-12-14). Rewritten stack-neutral for the pack on 2026-12-14, with a scanner, profile template and worked example added.",
     "checked": "2026-12-14"
   },
-  "version": "1.0.4",
+  "version": "1.0.5",
   "changelog": [
+    {"version": "1.0.5", "date": "2026-12-28", "notes": "The worked example's SQL says at the top that it is unsafe on purpose."},
     {"version": "1.0.4", "date": "2026-12-15", "notes": "rls_scan exits 2 and names the line when a string, comment or dollar quote never closes (in --json mode too), instead of reporting SQL it never read as clean. Shared lexer: a $ inside a name no longer hides statements, DO '...' and DO E'...' bodies are read (a plv8 or plpython DO is not read as SQL), an unclosed string inside a DO block is reported. No __pycache__ beside the scanner."},
     {"version": "1.0.3", "date": "2026-12-15", "notes": "Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md)."},
     {"version": "1.0.2", "date": "2026-12-14", "notes": "Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md)."},

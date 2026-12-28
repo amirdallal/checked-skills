@@ -4,7 +4,7 @@
 
 Reviews code and schema that cross a tenant boundary, in any stack, and names the tests that prove it.
 
-Category: Engineering · Version 1.0.4 · Provenance: WROTE
+Category: Engineering · Version 1.0.5 · Provenance: WROTE
 
 ## What it needs
 
@@ -38,6 +38,7 @@ Or copy `skills/multi-tenant-guardian/` into `~/.claude/skills/`. The folder is 
 
 ## Changes
 
+- **1.0.5** (2026-12-28): The worked example's SQL says at the top that it is unsafe on purpose.
 - **1.0.4** (2026-12-15): rls_scan exits 2 and names the line when a string, comment or dollar quote never closes (in --json mode too), instead of reporting SQL it never read as clean. Shared lexer: a $ inside a name no longer hides statements, DO '...' and DO E'...' bodies are read (a plv8 or plpython DO is not read as SQL), an unclosed string inside a DO block is reported. No __pycache__ beside the scanner.
 - **1.0.3** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.2** (2026-12-14): Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md).

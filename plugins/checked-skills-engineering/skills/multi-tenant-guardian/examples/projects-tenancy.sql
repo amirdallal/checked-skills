@@ -1,6 +1,6 @@
+-- Worked example, unsafe on purpose: do not run or copy it. projects-tenancy.review.md explains each mistake.
 -- 20261205_projects.sql: projects and invoices for each workspace (the tenant).
 -- Supabase project. The app reads the tenant from the signed-in user's JWT.
-
 CREATE TABLE projects (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   tenant_id uuid NOT NULL REFERENCES tenants (id),
