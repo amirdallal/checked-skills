@@ -39,6 +39,10 @@ def rules(sql, *extra):
 
 
 class RlsScan(unittest.TestCase):
+    def test_worked_example_says_it_is_unsafe(self):
+        first = (SKILL / "examples" / "projects-tenancy.sql").read_text(encoding="utf-8").splitlines()[0]
+        self.assertIn("unsafe on purpose", first)
+
     def test_worked_example(self):
         code, out = run(SKILL / "examples" / "projects-tenancy.sql")
         got = {(int(x.split()[0].rsplit(":", 1)[1]), x.split()[1]) for x in out.splitlines() if ".sql:" in x}
