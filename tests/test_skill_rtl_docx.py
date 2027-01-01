@@ -1,40 +1,8 @@
-"""skills/rtl-docx/scripts/check_rtl.py on minimal .docx files built here with zipfile (no binary fixtures). The
-alignment rule encodes a measurement: Word 16 shows a bidi paragraph with jc=right as left-aligned."""
-import os, subprocess, sys, tempfile, unittest, zipfile
-from pathlib import Path
+"""skills/rtl-docx/scripts/check_rtl.py on minimal .docx files (built by rtl_docs.py). The alignment
+rule encodes a measurement: Word 16 shows a bidi paragraph with jc=right as left-aligned."""
+import tempfile, unittest, zipfile
 
-from helpers import REPO
-
-SCRIPT = REPO / "skills" / "rtl-docx" / "scripts" / "check_rtl.py"
-NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
-HEB = "שלום"
-ARABIC = "مرحبا"
-
-
-def para(ppr="<w:bidi/>", rpr="<w:rtl/>", text=HEB):
-    return f"<w:p><w:pPr>{ppr}</w:pPr><w:r><w:rPr>{rpr}</w:rPr><w:t>{text}</w:t></w:r></w:p>"
-
-
-def docx(body, styles=None, extra=None):
-    tmp = tempfile.NamedTemporaryFile(suffix=".docx", delete=False)
-    tmp.close()
-    with zipfile.ZipFile(tmp.name, "w") as z:
-        z.writestr("[Content_Types].xml", "<Types/>")
-        z.writestr("word/document.xml", f"<w:document {NS}><w:body>{body}</w:body></w:document>")
-        if styles is not None:
-            z.writestr("word/styles.xml", f"<w:styles {NS}>{styles}</w:styles>")
-        for name, xml in (extra or {}).items():
-            z.writestr(name, xml)
-    return tmp.name
-
-
-def check(path, *args):
-    try:
-        r = subprocess.run([sys.executable, str(SCRIPT), path, *args], capture_output=True, text=True,
-                           encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-        return r.returncode, r.stdout + r.stderr
-    finally:
-        os.unlink(path)
+from rtl_docs import ARABIC, ARABIC_SA, HEB, NS, check, docx, para
 
 
 class CheckRtl(unittest.TestCase):
@@ -56,6 +24,23 @@ class CheckRtl(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("paragraph 2: note:", out)
         self.assertIn("0 warning(s), 1 note(s)", out)
+
+    def test_allow_left_hides_nothing_but_the_alignment(self):
+        body = para(ppr='<w:bidi/><w:jc w:val="right"/>') + para(ppr="") + para(rpr="<w:b/><w:rtl/>")
+        code, out = check(docx(body), "--allow-left")
+        self.assertEqual(code, 1, out)
+        self.assertIn("1 error(s), 1 warning(s), 1 note(s)", out)
+
+    def test_runs_inherit_from_the_default_paragraph_style(self):
+        styles = ('<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:pPr><w:bidi/></w:pPr>'
+                  '<w:rPr><w:sz w:val="40"/><w:rtl/></w:rPr></w:style>')
+        code, out = check(docx(para(ppr="", rpr=""), styles))
+        self.assertNotIn("lacks w:rtl", out)
+        self.assertIn("without w:szCs", out)
+
+    def test_a_damaged_theme_does_not_stop_the_check(self):
+        code, out = check(docx(para(), extra={"word/theme/theme1.xml": "not xml"}), "--strict")
+        self.assertEqual(code, 0, out)
 
     def test_missing_bidi_is_an_error_for_hebrew_and_arabic(self):
         code, out = check(docx(para(ppr="") + para(ppr="", text=ARABIC)))
@@ -168,7 +153,7 @@ class CheckRtl(unittest.TestCase):
     def test_arabic_digits_alone_are_not_letters(self):
         body = "<w:p><w:pPr><w:bidi/></w:pPr>" + f"<w:r><w:rPr><w:rtl/></w:rPr><w:t>{ARABIC} </w:t></w:r>" \
                "<w:r><w:t>١٢٣،</w:t></w:r></w:p>"
-        code, out = check(docx(body), "--strict")
+        code, out = check(docx(body, ARABIC_SA), "--strict")
         self.assertEqual(code, 0, out)
 
     def test_strict_open_xml_exits_2_and_no_rtl_text_says_so(self):

@@ -61,5 +61,13 @@ by hand.
 
 ## Language tag
 
-`w:lang w:bidi="he-IL"` (or `ar-SA`, `fa-IR`, `ur-PK`) on right-to-left runs tells Word which proofing language to
-use. It does not change direction, but without it spelling checks run in the wrong language.
+`w:lang w:bidi="he-IL"` (or `ar-SA`, `fa-IR`, `ur-PK`) on right-to-left runs tells Word which language the text is in.
+It sets the spelling checker, and it also changes how dates are drawn. *Measured in Word 16*, on `w:rtl` runs:
+
+- **Another script's language**: the Hebrew date `12/05/2031` tagged `ar-SA` was drawn as `2031/05/12`. The stored text
+  was the same.
+- **No language**: Word used a default of its own. On the PC measured it was Hebrew, so Hebrew looked right and the
+  Arabic dates came out in another order. On another PC it may be the other way round, so always write the tag.
+- **No region** (`he`, `ar`): Word did not recognise it and fell back in the same way. Write the region.
+
+The checker warns about all three. It cannot tell Persian or Urdu from Arabic, so check that tag yourself.

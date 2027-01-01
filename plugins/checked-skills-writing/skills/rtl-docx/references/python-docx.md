@@ -97,4 +97,7 @@ Notes:
 - Lists: use a real numbered or bulleted style (`doc.add_paragraph(style="List Bullet")`) and `set_bidi` the
   paragraph. Word puts the bullet on the right of a bidi paragraph.
 - Headers and footers: `section.header.paragraphs` are paragraphs like any other; set them too.
-- Run [../scripts/check_rtl.py](../scripts/check_rtl.py) on the saved file.
+- The default template's language for right-to-left text is Arabic (`ar-SA`), so Hebrew written without `rtl_run`'s
+  `lang` gets reversed dates in Word. For Persian or Urdu pass `lang="fa-IR"` or `lang="ur-PK"`.
+- Run [../scripts/check_rtl.py](../scripts/check_rtl.py) on the saved file. For a file already built without these
+  helpers, [../scripts/fix_rtl.py](../scripts/fix_rtl.py) writes a repaired copy.
