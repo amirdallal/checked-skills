@@ -2,12 +2,14 @@
 import contextlib, io, re, shutil, sys, unittest, zipfile
 from unittest import mock
 
-from rtl_docs import (ARABIC, HEB, HEBREW, NO_LANGUAGE, NS, SCRIPTS, W_NS, FixCase, defaults, docx, para, run_xml,
+from rtl_docs import (ARABIC, HEB, HEBREW, MARKS, NO_LANGUAGE, NS, SCRIPTS, W_NS, FixCase, defaults, docx, para, run_xml,
                       script)
 
 sys.path.insert(0, str(SCRIPTS))
 import fix_rtl  # noqa: E402
 import rtl_edit  # noqa: E402
+
+RELATIONSHIPS = "http://schemas.openxmlformats.org/package/2006/relationships"
 
 
 class Kept(FixCase):
@@ -118,6 +120,19 @@ class Refusals(FixCase):
     def test_a_signed_file(self):
         self.assertRefused(self.fix(para(ppr=""), extra={"_xmlsignatures/sig1.xml": "<x/>"}), "digitally signed")
 
+    def test_a_signed_file_whose_signature_has_another_name(self):
+        # a package finds its signature by this relationship; the name of the part is free
+        for rels in ("_rels/.rels", "_RELS/.rels"):
+            for kind, code in (("digital-signature/origin", 2), ("metadata/core-properties", 0)):
+                with self.subTest(rels, kind=kind):
+                    self.out = self.dir / f"{len(list(self.dir.iterdir()))}.docx"
+                    xml = (f'<Relationships xmlns="{RELATIONSHIPS}"><Relationship Id="r1" Target="/other/part.x" '
+                           f'Type="{RELATIONSHIPS}/{kind}"/></Relationships>')
+                    result = self.fix(para(ppr=""), extra={rels: xml})
+                    self.assertEqual(result[0], code, result[1])
+                    if code:
+                        self.assertRefused(result, "digitally signed")
+
     def test_an_encrypted_or_old_doc_file(self):
         self.src.write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(600))
         self.assertRefused(self.fix(), "password-protected")
@@ -166,6 +181,8 @@ class Refusals(FixCase):
     def test_a_language_it_would_have_to_guess(self):
         self.assertRefused(self.fix(para(text=ARABIC), NO_LANGUAGE), "Persian, Urdu and other languages; add --lang")
         self.assertRefused(self.fix(para(text=ARABIC), HEBREW), "must be named")
+        for mark in MARKS:
+            self.assertRefused(self.fix(para(text=ARABIC + mark), NO_LANGUAGE), "must be named")
         # also when the need for one shows only after the direction is repaired, and when --lang names the other script
         self.assertRefused(self.fix(para("", "", ARABIC), NO_LANGUAGE), "must be named")
         self.assertRefused(self.fix(para(text=ARABIC), NO_LANGUAGE, args=("--lang", "he-IL")), "must be named")

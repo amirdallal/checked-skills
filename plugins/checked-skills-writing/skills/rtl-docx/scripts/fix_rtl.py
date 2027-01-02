@@ -47,6 +47,19 @@ OLE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 PASSES = 6  # w:rtl on a run brings its size, font and language into view: two passes repair, a third finds nothing
 
 
+def signed(z):
+    """True when the package has a digital signature: in the folder Word uses, or behind the relationship that leads to
+    one under any name."""
+    for name in z.namelist():
+        if name.lower().startswith("_xmlsignatures/"):
+            return True
+        if name.lower() == "_rels/.rels":
+            kinds = [el.get("Type", "").lower() for el in parse(name, read_part(z, name)).iter()]
+            if any(k.endswith("/digital-signature/origin") for k in kinds):
+                return True
+    return False
+
+
 def read_package(raw):
     """[(ZipInfo, bytes)], the zip comment and the inherited settings. Raises ValueError for a file not to be edited."""
     if raw.startswith(OLE):
@@ -56,10 +69,10 @@ def read_package(raw):
         names = [i.filename.lower() for i in infos]
         if any(i.flag_bits & 1 for i in infos):
             raise ValueError("it is encrypted")
-        if any(n.startswith("_xmlsignatures/") for n in names):
-            raise ValueError("it is digitally signed, and any change breaks the signature")
         if len(set(names)) != len(names):
             raise ValueError("two parts of the package have the same name")
+        if signed(z):
+            raise ValueError("it is digitally signed, and any change breaks the signature")
         styles, _ = load(z)  # refuses what check_rtl.py cannot read, with the same words
         return [(i, read_part(z, i.filename)) for i in infos], z.comment, styles
 

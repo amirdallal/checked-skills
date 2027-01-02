@@ -1,7 +1,7 @@
 {
   "name": "checked-skills-writing",
   "displayName": "checked-skills: Writing",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Draft documents a person sends under their own name, from facts they supply.",
   "author": {
     "name": "Amir Dallal"

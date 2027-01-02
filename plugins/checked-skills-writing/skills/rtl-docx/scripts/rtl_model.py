@@ -20,6 +20,7 @@ DOCTYPES = ["<!DOCTYPE".encode(e) for e in ("utf-8", "utf-16-le", "utf-16-be")]
 UNREADABLE = (OSError, EOFError, ET.ParseError, LookupError, RuntimeError, ValueError, struct.error,
               zipfile.BadZipFile, zlib.error)
 
+MARKS = "\u200e\u200f\u061c"  # LEFT-TO-RIGHT MARK, RIGHT-TO-LEFT MARK, ARABIC LETTER MARK
 HEBREW = {"he", "iw", "yi", "ji", "lad"}
 ARABIC = {"ar", "fa", "ur", "ps", "sd", "ug", "ckb", "prs", "pnb", "ks", "lrc", "mzn", "glk", "bal", "azb", "skr",
           "arz", "ary", "arq", "aeb", "apc", "acm", "ajp"}
@@ -49,10 +50,15 @@ def first_strong(text):
     return next((s for s in map(strong, text) if s), None)
 
 
+def without_marks(text):
+    """text without its invisible direction marks. They have a direction, as letters do, but no script or language."""
+    return "".join(c for c in text if c not in MARKS)
+
+
 def scripts_of(text):
     """The scripts of the right-to-left letters in text, in order of appearance: "Hebr", "Arab" or "Other"."""
     found = []
-    for ch in text:
+    for ch in without_marks(text):
         if strong(ch) == "R":
             name = unicodedata.name(ch, "")
             script = "Hebr" if name.startswith("HEBREW") else "Arab" if name.startswith("ARABIC") else "Other"
