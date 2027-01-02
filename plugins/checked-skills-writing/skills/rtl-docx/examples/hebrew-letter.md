@@ -70,8 +70,11 @@ Had the heading used `paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT`, and the t
 ```text
 word/document.xml: paragraph 1: warning: bidi paragraph aligned "right": Word shows it LEFT-aligned; remove the alignment (or use left/start) to align it right, or keep it if the left is meant: "הצעת מחיר לעבודות שיפוץ"
 word/document.xml: paragraph 2: warning: bold set (w:b) on a w:rtl run without w:bCs: Word does not apply it to this run: "סה״כ: 17,300 ₪ לפני מע״מ."
-check_rtl: 0 error(s), 2 warning(s) in 1 part(s)
+word/document.xml: paragraph 2: warning: language "ar-SA" on a w:rtl run belongs to another script: Word can reorder a date (a Hebrew 12/05/2031 showed as 2031/05/12): "סה״כ: 17,300 ₪ לפני מע״מ."
+check_rtl: 0 error(s), 3 warning(s) in 1 part(s)
 ```
 
 Word 16 agreed: it showed that heading left-aligned and that total line not bold. (The heading's own plain bold
-passes: python-docx's Heading 1 style already carries `w:bCs`, and the checker follows styles.)
+passes: python-docx's Heading 1 style already carries `w:bCs`, and the checker follows styles. The language comes from
+python-docx's template, which says Arabic.) `python scripts/fix_rtl.py quote.docx quote-fixed.docx` repairs the bold and
+the language, and leaves the alignment, because only the author knows whether the left was meant.

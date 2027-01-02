@@ -10,7 +10,7 @@ Generated Word documents in Hebrew, Arabic, Persian or Urdu often come out wrong
 code: text left-aligned, a bold heading that is not bold, a table whose first column sits on the left, an email
 address that jumps to the wrong end of the line. This skill makes a .docx right-to-left correctly, whether it is
 built with python-docx, docx-js or by editing the XML, and checks the saved file with a script that reads what Word
-reads.
+reads. A second script repairs what can be repaired without a guess, in a new file.
 
 It adds right-to-left handling to whatever builds the document. For document mechanics (page size, styles,
 images, validation), use the tools or a docx skill you already have; Anthropic's `docx` skill builds with docx-js,
@@ -40,7 +40,10 @@ Open XML standard.
    italic or size on such a run set twice: `w:b` with `w:bCs`, `w:i` with `w:iCs`, `w:sz` with `w:szCs`. Word
    formats **every character of a `w:rtl` run** (Latin too) with the `Cs` twin only: `w:b` alone shows plain and
    `w:sz` alone shows the default size (*measured* for bold and size; italic follows the standard). A run without
-   `w:rtl` uses `w:b` and `w:sz`. Set the complex-script font (`w:rFonts w:cs`) to one with the script's letters.
+   `w:rtl` uses `w:b` and `w:sz`. The same goes for the font: on a `w:rtl` run, right-to-left letters take
+   `w:rFonts w:cs`, and a font named only in `w:ascii` does not reach them (*measured*). Set `w:cs` to a font with the
+   script's letters. Set the language too, with its region (`w:lang w:bidi="he-IL"`): under an Arabic tag Word showed
+   the Hebrew date 12/05/2031 as 2031/05/12 (*measured*).
 4. **Mirrored structures**: `w:bidiVisual` on tables (first column on the right; *measured*), `w:bidi` in the
    section properties (page layout, columns and gutter), and the same paragraph settings in headers, footers and
    table cells.
@@ -70,11 +73,29 @@ Open XML standard.
 
    It reads the body, headers, footers, notes, comments and styles, and lists every right-to-left paragraph without
    direction, every one aligned `right` or `end`, every right-to-left run without `w:rtl`, every `w:rtl` run whose
-   formatting misses its `Cs` twin, and every table with right-to-left text that is not mirrored. Fix each finding
-   and run it again until it prints `0 error(s), 0 warning(s)`. When the only warnings left are paragraphs placed on
-   the left on purpose, run it with `--allow-left` and name them in your note. It does not check section direction,
-   the language tag, the complex-script font or table styles, and its alignment rule is Word's.
-6. **Look at it** if a word processor is available: open the file and check alignment, a bold heading, a table's
+   formatting misses its `Cs` twin, whose font is named for Latin letters only, or whose language is missing, of another
+   script or without a region, and every table with right-to-left text that is not mirrored. Fix each finding (step 6
+   does most of it) and run it again until it prints `0 error(s), 0 warning(s)`. When the only warnings left are
+   paragraphs placed on the left on purpose, run it with `--allow-left` and name them in your note. It does not check
+   section direction, table styles, or whether Arabic script is Arabic, Persian or Urdu, and its rules are Word's.
+6. **Repair a finished file** with [scripts/fix_rtl.py](scripts/fix_rtl.py), when the document came from somewhere
+   else or building it again is not an option:
+
+   ```bash
+   python scripts/fix_rtl.py <file.docx> <new.docx> [--lang fa-IR]
+   ```
+
+   It repairs paragraph direction, tables, size, bold and italic, font and language, and prints each change. It
+   changes settings, never text; writes a new file and refuses to overwrite any; and refuses signed, encrypted or
+   unreadable files. For Arabic letters with no language, or one of another script, it stops until `--lang` names it: ask
+   the user whether the text is Arabic, Persian or Urdu, never guess. Arabic letters already tagged as Arabic are not
+   questioned, so ask about those too. It leaves what the author may have meant and lists it: two sizes side by side, a
+   paragraph on the left, a complex-script font that a style names, a paragraph or table that is mostly English, a run
+   that mixes Hebrew and Arabic. Text can be drawn in a different font, size or weight afterwards, so tell the user,
+   then run step 5 on the new file. Both scripts share [scripts/rtl_model.py](scripts/rtl_model.py) (reads the file),
+   [scripts/rtl_rules.py](scripts/rtl_rules.py) (the rules) and [scripts/rtl_edit.py](scripts/rtl_edit.py) (edits
+   settings in place).
+7. **Look at it** if a word processor is available: open the file and check alignment, a bold heading, a table's
    first column, and a line with English in it. The checker reads markup; only a renderer shows the final order of
    mixed text. Say plainly which of these checks were done. What neither covers is listed under "Not covered" in
    [references/ooxml.md](references/ooxml.md).
@@ -85,12 +106,12 @@ Open XML standard.
   right.
 - Converts the user's digits, names or figures, or invents content the user did not give.
 - Overwrites the user's original document without asking.
-- Installs a package to do its work: it is instructions and one standard-library script (the `rtl-docx` package on PyPI is unrelated).
+- Installs a package to do its work: it is instructions and standard-library scripts (the `rtl-docx` package on PyPI is unrelated).
 - Claims a document renders correctly without the checker passing, and says so when no renderer was used.
 
 ## Output
 
-The .docx, and a short note: the route used, the checker's final line, any paragraph left on the left on purpose,
-whether the file was opened in a word processor, and anything the user should look at (mixed-text lines, fonts
-that may be missing on the reader's machine). A worked example is in
+The .docx, and a short note: the route used, the checker's final line, what the repair script changed if it ran, any
+paragraph left on the left on purpose, whether the file was opened in a word processor, and anything the user should
+look at (mixed-text lines, fonts that may be missing on the reader's machine). A worked example is in
 [examples/hebrew-letter.md](examples/hebrew-letter.md).

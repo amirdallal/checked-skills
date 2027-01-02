@@ -4,7 +4,7 @@
 
 Makes Word documents in Hebrew, Arabic, Persian or Urdu read right to left, with mixed text in order.
 
-Category: Writing · Version 1.0.2 · Provenance: WROTE
+Category: Writing · Version 1.1.0 · Provenance: WROTE
 
 ## What it needs
 
@@ -17,7 +17,7 @@ Category: Writing · Version 1.0.2 · Provenance: WROTE
 - Writes `w:jc="right"` (or a library's plain RIGHT that emits it) on a right-to-left paragraph meant to sit on the right.
 - Converts the user's digits, names or figures, or invents content the user did not give.
 - Overwrites the user's original document without asking.
-- Installs a package to do its work: it is instructions and one standard-library script (the `rtl-docx` package on PyPI is unrelated).
+- Installs a package to do its work: it is instructions and standard-library scripts (the `rtl-docx` package on PyPI is unrelated).
 - Claims a document renders correctly without the checker passing, and says so when no renderer was used.
 
 ## Install
@@ -39,6 +39,7 @@ Or copy `skills/rtl-docx/` into `~/.claude/skills/`. The folder is complete on i
 
 ## Changes
 
+- **1.1.0** (2027-01-01): The checker also warns about a font named for Latin letters only and about a complex-script language that is missing, of another script or without a region; both effects seen in Word 16. New fix_rtl.py repairs direction, tables, size, bold, italic, font and language in a new file: settings only, text compared before writing, never a guessed language.
 - **1.0.2** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.1** (2026-12-14): Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.0** (2026-12-14): First release: alignment and complex-script rules measured in Word 16 (object model and rendering), python-docx, docx-js and XML routes, mixed-text guide, a stdlib checker that follows style inheritance, with tests.

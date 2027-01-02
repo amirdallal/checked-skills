@@ -60,6 +60,14 @@ to the same value; the italic pair (`w:i`, `w:iCs`) follows the same rule in the
 Word's own object model (`Font.Bold`, rather than `Font.BoldBi`) wrote `w:b` alone, so files that Word or a Word
 macro produced can have the same gap: check them too.
 
+## Font: `w:cs` in `w:rFonts` (measured)
+
+On a `w:rtl` run, right-to-left letters take the font in `w:cs` (or `w:cstheme`), never the one in `w:ascii`. A run with
+`<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma"/>` showed its Hebrew in Arial, the font inherited for `w:cs`. Name all three.
+Without `w:rtl` the letters took the `w:ascii` font. So turning `w:rtl` on, by hand or with
+[../scripts/fix_rtl.py](../scripts/fix_rtl.py), can change the font a reader sees even when nothing else changes. The
+language tag (`w:lang w:bidi`) is in [mixed-text.md](mixed-text.md).
+
 ## Tables: `w:bidiVisual` in `w:tblPr`
 
 ```xml
@@ -72,7 +80,9 @@ macro produced can have the same gap: check them too.
 </w:tbl>
 ```
 
-Each cell paragraph still needs `w:bidi` (or a default that gives it).
+Each cell paragraph still needs `w:bidi` (or a default that gives it). Table alignment is mirrored too (measured): in a
+`w:bidiVisual` table, `<w:jc w:val="left"/>` or none puts the table on the right, and `right` on the left. The repair script
+swaps them, so the table keeps its side. It does not touch an alignment written on a row (`w:jc` in `w:trPr`).
 
 ## Section: `w:bidi` in `w:sectPr`
 
@@ -96,9 +106,10 @@ follows both ways.
 
 ## Not covered (not measured; check in a renderer)
 
-- Table details under `w:bidiVisual`: table alignment (`w:jc` in `w:tblPr`), `w:tblInd`, and left and right cell
-  borders and margins may be read from the mirrored side.
+- Table details under `w:bidiVisual`: `w:jc` on a row, `w:tblInd`, and left and right cell borders and margins may be read from the
+  mirrored side.
 - Tab stops and indents in right-to-left paragraphs (a footer with "page X of Y" on a right tab), text boxes, tables
   of contents, footnote reference styles.
 - Arabic justification with kashida (`w:jc` values `lowKashida`, `mediumKashida`, `highKashida`).
-- LibreOffice, Google Docs, Pages and older Word versions: the checker's alignment rule is Word 16's.
+- The older copy of a text box that Word keeps for old versions (`mc:Fallback`): neither script reads or repairs it.
+- LibreOffice, Google Docs, Pages and older Word versions: the checker's rules are Word 16's.
