@@ -91,8 +91,9 @@ Open XML standard.
    the user whether the text is Arabic, Persian or Urdu, never guess. Arabic letters already tagged as Arabic are not
    questioned, so ask about those too. It leaves what the author may have meant and lists it: two sizes side by side, a
    paragraph on the left, a complex-script font that a style names, a paragraph or table that is mostly English, a run
-   that mixes Hebrew and Arabic. Text can be drawn in a different font, size or weight afterwards, so tell the user,
-   then run step 5 on the new file. Both scripts share [scripts/rtl_model.py](scripts/rtl_model.py) (reads the file),
+   that mixes Hebrew and Arabic. A direction switched off on right-to-left text is switched on, like a missing one.
+   Text can be drawn in a different font, size or weight afterwards, so tell the user, then run step 5 on the new file.
+   Both scripts share [scripts/rtl_model.py](scripts/rtl_model.py) (reads the file),
    [scripts/rtl_rules.py](scripts/rtl_rules.py) (the rules) and [scripts/rtl_edit.py](scripts/rtl_edit.py) (edits
    settings in place).
 7. **Look at it** if a word processor is available: open the file and check alignment, a bold heading, a table's

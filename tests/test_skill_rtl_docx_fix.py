@@ -1,7 +1,7 @@
 """skills/rtl-docx/scripts/fix_rtl.py: each repair, and what it leaves alone."""
 import re, unittest
 
-from rtl_docs import (ARABIC, ARABIC_SA, HEB, HEBREW, NO_LANGUAGE, NS, FixCase, defaults, lang, para, run_xml, script,
+from rtl_docs import (ARABIC, ARABIC_SA, HEB, HEBREW, MARKS, NO_LANGUAGE, NS, FixCase, defaults, lang, para, run_xml, script,
                       table, theme)
 
 RTL = "<w:rtl/>"
@@ -29,6 +29,8 @@ class Repairs(FixCase):
         xml = self.fixed(para(ppr='<w:bidi w:val="0"/><w:spacing w:after="0"/>', rpr='<w:rtl w:val="false"/>'))
         self.assertIn('<w:bidi/><w:spacing w:after="0"/>', xml)
         self.assertNotIn("false", xml)
+        xml = self.part_after(table(para(), '<w:bidiVisual w:val="off"/><w:tblW w:w="0" w:type="auto"/>'))
+        self.assertIn('<w:bidiVisual/><w:tblW w:w="0" w:type="auto"/>', xml)
 
     def test_new_settings_go_where_the_schema_wants_them(self):
         ppr = '<w:pStyle w:val="X"/><w:numPr/><w:spacing w:after="0"/><w:ind w:left="720"/><w:rPr><w:b/></w:rPr>'
@@ -88,6 +90,13 @@ class Repairs(FixCase):
         body = para(text=ARABIC) + para(rpr=RTL + lang("ur"), text=ARABIC) + para(rpr=RTL + lang("fa"), text=ARABIC)
         xml = self.fixed(body, NO_LANGUAGE, args=("--lang", "fa-AF"))
         self.assertEqual(re.findall(r'w:bidi="([\w-]+)"', xml), ["fa-AF", "ur-PK", "fa-AF"])
+
+    def test_a_language_is_filled_in_beside_a_direction_mark(self):
+        for n, mark in enumerate(MARKS):
+            for text, styles, args, tag in ((HEB, ARABIC_SA, (), "he-IL"), (ARABIC, NO_LANGUAGE, ("--lang", "fa-IR"), "fa-IR")):
+                with self.subTest(ascii(mark), tag=tag):
+                    self.out = self.dir / f"{n}{tag}.docx"
+                    self.assertIn(lang(tag), self.fixed(para(text=text + mark), styles, args=args))
 
     def test_a_twin_or_theme_font_inherited_from_farther_away_is_answered_on_the_run(self):
         far = defaults('<w:rFonts w:cstheme="minorBidi"/><w:bCs w:val="0"/><w:szCs w:val="22"/>' + lang("he-IL"))

@@ -6,7 +6,7 @@ described in check_rtl.py. Standard library only.
 from typing import NamedTuple, Optional
 
 from rtl_model import (W, first_strong, has_rtl, language_script, mostly_rtl, nearest, nearest_attr, on, own_paragraphs,
-                       own_runs, para_text, run_text, scripts_of, split_language, walk)
+                       own_runs, para_text, run_text, scripts_of, split_language, walk, without_marks)
 
 TWINS = (("b", "bCs", "bold"), ("i", "iCs", "italic"), ("sz", "szCs", "size"))
 ON = {"val": None}  # an on/off element is on when it has no w:val
@@ -134,7 +134,7 @@ def language_findings(r, text, run, around, add):
     when it has digits (a date), by the one script of the text around it."""
     scripts = scripts_of(text)
     if not scripts:
-        if first_strong(text) or len(around) != 1 or not any(c.isdigit() for c in text):
+        if first_strong(without_marks(text)) or len(around) != 1 or not any(c.isdigit() for c in text):
             return
         scripts = around
     tag = nearest_attr(run, "lang", ("bidi",))[1]

@@ -9,6 +9,7 @@ W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS = f'xmlns:w="{W_NS}"'
 HEB = "שלום"
 ARABIC = "مرحبا"
+MARKS = "\u200e\u200f\u061c"  # the invisible direction marks: left-to-right, right-to-left, Arabic letter
 THEME = "word/theme/theme1.xml"
 
 

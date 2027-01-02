@@ -4,7 +4,7 @@
 
 Makes Word documents in Hebrew, Arabic, Persian or Urdu read right to left, with mixed text in order.
 
-Category: Writing · Version 1.1.0 · Provenance: WROTE
+Category: Writing · Version 1.1.1 · Provenance: WROTE
 
 ## What it needs
 
@@ -39,6 +39,7 @@ Or copy `skills/rtl-docx/` into `~/.claude/skills/`. The folder is complete on i
 
 ## Changes
 
+- **1.1.1** (2027-01-01): Invisible direction marks no longer count as letters: they made correct text warn about its language, kept fix_rtl.py from filling one in, and hid a date. fix_rtl.py also refuses a signed file whose signature is not in the folder Word uses. Both scripts stop at a part that holds more than it declares, at parts that come to more than 500 MB, and at a part packed in a way Word does not use.
 - **1.1.0** (2027-01-01): The checker also warns about a font named for Latin letters only and about a complex-script language that is missing, of another script or without a region; both effects seen in Word 16. New fix_rtl.py repairs direction, tables, size, bold, italic, font and language in a new file: settings only, text compared before writing, never a guessed language.
 - **1.0.2** (2026-12-15): Description leads with when to use it and says to load it before acting on the request; measured with tools/run_evals.py (evals/RESULTS.md).
 - **1.0.1** (2026-12-14): Description names the requests it handles, so the skill loads for them; measured with tools/run_evals.py (evals/RESULTS.md).

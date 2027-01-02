@@ -4,7 +4,8 @@ Both encode what Word 16 showed: a font named for Latin letters only does not re
 Hebrew date 12/05/2031 under an Arabic language tag came out as 2031/05/12."""
 import unittest
 
-from rtl_docs import (ARABIC, ARABIC_SA, HEB, HEBREW, NO_LANGUAGE, check, defaults, docx, lang, para, run_xml, theme)
+from rtl_docs import (ARABIC, ARABIC_SA, HEB, HEBREW, MARKS, NO_LANGUAGE, check, defaults, docx, lang, para, run_xml,
+                      theme)
 
 RTL = "<w:rtl/>"
 TAHOMA = '<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma"/>'
@@ -112,6 +113,21 @@ class LanguageRule(Case):
     def test_runs_that_need_no_language_are_left_alone(self):
         self.quiet(para(rpr=RTL + lang("he-IL")) + para(text="Acme") + para(text="..."), NO_LANGUAGE)
         self.quiet(f'<w:p>{run_xml("Signed by ", "")}{run_xml(HEB, "")}</w:p>', NO_LANGUAGE)
+
+    def test_a_direction_mark_is_not_a_letter_of_any_script(self):
+        for mark in MARKS:
+            with self.subTest(ascii(mark)):
+                for text, styles in ((HEB, HEBREW), (ARABIC, ARABIC_SA)):  # a mark with punctuation, as the guide advises
+                    self.quiet(f"<w:p><w:pPr><w:bidi/></w:pPr>{run_xml(text)}{run_xml('(C++)!' + mark)}</w:p>", styles)
+                    self.quiet(para(text=text + mark), styles)
+                self.quiet(para() + para(rpr=TAHOMA + RTL, text=mark))
+
+    def test_a_direction_mark_does_not_hide_a_date(self):
+        good = para(rpr=RTL + lang("he-IL"), text=HEB)
+        for mark in MARKS:
+            with self.subTest(ascii(mark)):
+                self.warns(LANGUAGE + ' "ar-SA"', good + para(text="12/05/2031" + mark), ARABIC_SA)
+                self.warns(LANGUAGE + ' "ar-SA"', good.replace(HEB, HEB + mark) + para(text="12/05/2031"), ARABIC_SA)
 
 
 if __name__ == "__main__":
