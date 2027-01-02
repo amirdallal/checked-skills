@@ -14,7 +14,7 @@ STRICT_NS = "http://purl.oclc.org/ooxml/wordprocessingml/main"
 MC_FALLBACK = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
 DOCUMENT, STYLES, THEME = "word/document.xml", "word/styles.xml", "word/theme/theme1.xml"
 PARTS = ("document", "header", "footer", "footnotes", "endnotes", "comments")
-MAX_PART = 200 * 1024 * 1024
+MAX_PART, MAX_TOTAL = 200 * 2**20, 500 * 2**20  # unpacked bytes: of one part, and of all the parts a script reads
 DOCTYPES = ["<!DOCTYPE".encode(e) for e in ("utf-8", "utf-16-le", "utf-16-be")]
 # What opening a damaged, encrypted or foreign file raises (RuntimeError: an encrypted entry, unknown compression).
 UNREADABLE = (OSError, EOFError, ET.ParseError, LookupError, RuntimeError, ValueError, struct.error,
@@ -204,10 +204,20 @@ def checked_part(name):
     return base.rstrip("0123456789") in PARTS
 
 
+def limit_total(z, names):
+    if sum(z.getinfo(n).file_size for n in names) > MAX_TOTAL:
+        raise ValueError(f"its parts come to more than {MAX_TOTAL // 2**20} MB")
+
+
 def read_part(z, name):
-    if z.getinfo(name).file_size > MAX_PART:
+    """The bytes of a part, unpacked a piece at a time: one that holds more than it declares fails at its first piece."""
+    info = z.getinfo(name)
+    if info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):  # the others cannot be unpacked in pieces
+        raise ValueError(f"{name} is packed in a way that Word does not use")
+    if info.file_size > MAX_PART:
         raise ValueError(f"{name} is larger than {MAX_PART // 2**20} MB")
-    return z.read(name)
+    with z.open(info) as part:
+        return b"".join(iter(lambda: part.read(2**20), b""))
 
 
 def parse(name, data):
@@ -221,6 +231,8 @@ def load(z):
     names = z.namelist()
     if DOCUMENT not in names:
         raise ValueError(f"no {DOCUMENT}")
+    others = sorted(n for n in names if checked_part(n) and n != DOCUMENT)
+    limit_total(z, [n for n in (DOCUMENT, STYLES, THEME) if n in names] + others)
     doc = parse(DOCUMENT, read_part(z, DOCUMENT))
     if doc.tag.startswith("{" + STRICT_NS):
         raise ValueError("Strict Open XML file; save it as a standard Word document (.docx) and check again")
@@ -229,5 +241,4 @@ def load(z):
         theme = parse(THEME, read_part(z, THEME))
     except UNREADABLE:  # missing or damaged: its fonts are unknown, and everything else can still be checked
         theme = None
-    others = sorted(n for n in names if checked_part(n) and n != DOCUMENT)
     return Styles(styles, theme), [(DOCUMENT, doc)] + [(n, parse(n, read_part(z, n))) for n in others]

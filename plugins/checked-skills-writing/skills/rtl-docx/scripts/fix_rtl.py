@@ -14,7 +14,8 @@ It changes settings only, never text. "left" written on a paragraph or table its
 the right; without one, or with a style's "left", it moves to the right with its direction. It leaves alone what an
 author may have meant, and lists it: two sizes written side by side, a right-to-left paragraph already placed on the
 left, a complex-script font that a style names, a paragraph or table with more Latin letters than right-to-left ones,
-a run that mixes Hebrew and Arabic.
+a run that mixes Hebrew and Arabic. One thing it overrides: a direction switched off (w:bidi, w:rtl or w:bidiVisual with
+w:val="0") on right-to-left text is switched on, like one that is missing.
 
 --lang names the language of the text. Hebrew letters default to he-IL. Arabic letters write Arabic, Persian, Urdu and
 other languages, so when one of those needs a language you must name it (ar-SA, fa-IR, ur-PK). Only runs whose language
@@ -39,7 +40,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True  # no __pycache__ inside the installed skill
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rtl_edit import apply, outline, parse_spans, splices, text_of  # noqa: E402
-from rtl_model import UNREADABLE, checked_part, language_script, load, parse, read_part, split_language  # noqa: E402
+from rtl_model import (UNREADABLE, checked_part, language_script, limit_total, load, parse, read_part,  # noqa: E402
+                       split_language)
 from rtl_rules import check  # noqa: E402
 
 LANGUAGE = r"[A-Za-z]{2,3}(-[A-Za-z]{4})?-([A-Za-z]{2}|\d{3})"
@@ -71,6 +73,7 @@ def read_package(raw):
             raise ValueError("it is encrypted")
         if len(set(names)) != len(names):
             raise ValueError("two parts of the package have the same name")
+        limit_total(z, z.namelist())
         if signed(z):
             raise ValueError("it is digitally signed, and any change breaks the signature")
         styles, _ = load(z)  # refuses what check_rtl.py cannot read, with the same words

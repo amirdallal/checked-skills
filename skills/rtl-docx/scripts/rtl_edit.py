@@ -13,7 +13,8 @@ import xml.etree.ElementTree as ET
 from rtl_model import W
 
 START_TAG = re.compile(rb"""<([^\s/>]+)(?:"[^"]*"|'[^']*'|[^"'>])*>""")
-ATTRIBUTE = re.compile(rb"""\s+([^\s=/>]+)\s*=\s*(?:"[^"]*"|'[^']*')""")
+# (?<!\s): one try for each stretch of white space, however long
+ATTRIBUTE = re.compile(rb"""(?<!\s)\s+([^\s=/>]+)\s*=\s*(?:"[^"]*"|'[^']*')""")
 CONTAINER = {W + "p": "pPr", W + "r": "rPr", W + "tbl": "tblPr"}
 # The order the schema fixes for the children of each container. Word may refuse a file that breaks it.
 ORDER = {

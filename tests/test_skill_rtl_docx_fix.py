@@ -29,6 +29,8 @@ class Repairs(FixCase):
         xml = self.fixed(para(ppr='<w:bidi w:val="0"/><w:spacing w:after="0"/>', rpr='<w:rtl w:val="false"/>'))
         self.assertIn('<w:bidi/><w:spacing w:after="0"/>', xml)
         self.assertNotIn("false", xml)
+        xml = self.part_after(table(para(), '<w:bidiVisual w:val="off"/><w:tblW w:w="0" w:type="auto"/>'))
+        self.assertIn('<w:bidiVisual/><w:tblW w:w="0" w:type="auto"/>', xml)
 
     def test_new_settings_go_where_the_schema_wants_them(self):
         ppr = '<w:pStyle w:val="X"/><w:numPr/><w:spacing w:after="0"/><w:ind w:left="720"/><w:rPr><w:b/></w:rPr>'
